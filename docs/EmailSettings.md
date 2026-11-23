@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**campaignHourlyDivisor** | **Integer** | Campaign hourly send divisor, default 8 |  [optional] |
 |**emailsPerDay** | **Integer** | Emails per day allowed |  [optional] |
 |**emailsPerHour** | **Integer** | Emails per hour allowed |  [optional] |
 |**emailsPerMonth** | **Integer** | Emails per month allowed |  [optional] |

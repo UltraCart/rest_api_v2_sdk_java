@@ -49,6 +49,10 @@ import com.ultracart.admin.v2.util.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class EmailSettings {
+  public static final String SERIALIZED_NAME_CAMPAIGN_HOURLY_DIVISOR = "campaign_hourly_divisor";
+  @SerializedName(SERIALIZED_NAME_CAMPAIGN_HOURLY_DIVISOR)
+  private Integer campaignHourlyDivisor;
+
   public static final String SERIALIZED_NAME_EMAILS_PER_DAY = "emails_per_day";
   @SerializedName(SERIALIZED_NAME_EMAILS_PER_DAY)
   private Integer emailsPerDay;
@@ -131,6 +135,29 @@ public class EmailSettings {
 
   public EmailSettings() { 
   }
+
+  public EmailSettings campaignHourlyDivisor(Integer campaignHourlyDivisor) {
+    
+    this.campaignHourlyDivisor = campaignHourlyDivisor;
+    return this;
+  }
+
+   /**
+   * Campaign hourly send divisor, default 8
+   * @return campaignHourlyDivisor
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Campaign hourly send divisor, default 8")
+
+  public Integer getCampaignHourlyDivisor() {
+    return campaignHourlyDivisor;
+  }
+
+
+  public void setCampaignHourlyDivisor(Integer campaignHourlyDivisor) {
+    this.campaignHourlyDivisor = campaignHourlyDivisor;
+  }
+
 
   public EmailSettings emailsPerDay(Integer emailsPerDay) {
     
@@ -602,7 +629,8 @@ public class EmailSettings {
       return false;
     }
     EmailSettings emailSettings = (EmailSettings) o;
-    return Objects.equals(this.emailsPerDay, emailSettings.emailsPerDay) &&
+    return Objects.equals(this.campaignHourlyDivisor, emailSettings.campaignHourlyDivisor) &&
+        Objects.equals(this.emailsPerDay, emailSettings.emailsPerDay) &&
         Objects.equals(this.emailsPerHour, emailSettings.emailsPerHour) &&
         Objects.equals(this.emailsPerMonth, emailSettings.emailsPerMonth) &&
         Objects.equals(this.machineOpenIgnore, emailSettings.machineOpenIgnore) &&
@@ -626,13 +654,14 @@ public class EmailSettings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(emailsPerDay, emailsPerHour, emailsPerMonth, machineOpenIgnore, marketingEspDomainUser, marketingEspDomainUuid, marketingEspFriendlyName, postcardFromAddress1, postcardFromAddress2, postcardFromCity, postcardFromName, postcardFromPostalCode, postcardFromState, requireOrderWithinLast, reviewsIoConfigured, smsEspTwilioUuid, smsPhoneNumber, transactionalEspDomainUser, transactionalEspDomainUuid, transactionalEspFriendlyName);
+    return Objects.hash(campaignHourlyDivisor, emailsPerDay, emailsPerHour, emailsPerMonth, machineOpenIgnore, marketingEspDomainUser, marketingEspDomainUuid, marketingEspFriendlyName, postcardFromAddress1, postcardFromAddress2, postcardFromCity, postcardFromName, postcardFromPostalCode, postcardFromState, requireOrderWithinLast, reviewsIoConfigured, smsEspTwilioUuid, smsPhoneNumber, transactionalEspDomainUser, transactionalEspDomainUuid, transactionalEspFriendlyName);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class EmailSettings {\n");
+    sb.append("    campaignHourlyDivisor: ").append(toIndentedString(campaignHourlyDivisor)).append("\n");
     sb.append("    emailsPerDay: ").append(toIndentedString(emailsPerDay)).append("\n");
     sb.append("    emailsPerHour: ").append(toIndentedString(emailsPerHour)).append("\n");
     sb.append("    emailsPerMonth: ").append(toIndentedString(emailsPerMonth)).append("\n");
@@ -675,6 +704,7 @@ public class EmailSettings {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("campaign_hourly_divisor");
     openapiFields.add("emails_per_day");
     openapiFields.add("emails_per_hour");
     openapiFields.add("emails_per_month");

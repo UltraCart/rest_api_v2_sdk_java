@@ -42456,7 +42456,7 @@ paths:
                 type: string
       security:
       - ultraCartOauth:
-        - conversation_read
+        - conversation_write
       - ultraCartSimpleApiKey: []
       summary: Insert a canned message
       tags:
@@ -42715,7 +42715,7 @@ paths:
                 type: string
       security:
       - ultraCartOauth:
-        - conversation_read
+        - conversation_write
       - ultraCartSimpleApiKey: []
       summary: Update a canned message
       tags:
@@ -44071,7 +44071,7 @@ paths:
                 type: string
       security:
       - ultraCartOauth:
-        - conversation_read
+        - conversation_write
       - ultraCartSimpleApiKey: []
       summary: Insert a department
       tags:
@@ -44243,7 +44243,7 @@ paths:
                 type: string
       security:
       - ultraCartOauth:
-        - conversation_read
+        - conversation_write
       - ultraCartSimpleApiKey: []
       summary: Update a department
       tags:
@@ -44407,7 +44407,7 @@ paths:
                 type: string
       security:
       - ultraCartOauth:
-        - conversation_read
+        - conversation_write
       - ultraCartSimpleApiKey: []
       summary: Insert a engagement
       tags:
@@ -44663,7 +44663,7 @@ paths:
                 type: string
       security:
       - ultraCartOauth:
-        - conversation_read
+        - conversation_write
       - ultraCartSimpleApiKey: []
       summary: Update a engagement
       tags:
@@ -217564,9 +217564,9 @@ components:
       example:
         postcard_from_city: postcard_from_city
         require_order_within_last: 5
-        emails_per_hour: 6
+        emails_per_hour: 1
         postcard_from_postal_code: postcard_from_postal_code
-        emails_per_day: 0
+        emails_per_day: 6
         marketing_esp_domain_uuid: marketing_esp_domain_uuid
         postcard_from_name: postcard_from_name
         sms_esp_twilio_uuid: sms_esp_twilio_uuid
@@ -217578,11 +217578,16 @@ components:
         postcard_from_address1: postcard_from_address1
         transactional_esp_friendly_name: transactional_esp_friendly_name
         machine_open_ignore: true
-        emails_per_month: 1
+        emails_per_month: 5
         reviews_io_configured: true
+        campaign_hourly_divisor: 0
         postcard_from_address2: postcard_from_address2
         transactional_esp_domain_user: transactional_esp_domain_user
       properties:
+        campaign_hourly_divisor:
+          description: "Campaign hourly send divisor, default 8"
+          format: int32
+          type: integer
         emails_per_day:
           description: Emails per day allowed
           format: int32
@@ -217639,9 +217644,9 @@ components:
         settings:
           postcard_from_city: postcard_from_city
           require_order_within_last: 5
-          emails_per_hour: 6
+          emails_per_hour: 1
           postcard_from_postal_code: postcard_from_postal_code
-          emails_per_day: 0
+          emails_per_day: 6
           marketing_esp_domain_uuid: marketing_esp_domain_uuid
           postcard_from_name: postcard_from_name
           sms_esp_twilio_uuid: sms_esp_twilio_uuid
@@ -217653,8 +217658,9 @@ components:
           postcard_from_address1: postcard_from_address1
           transactional_esp_friendly_name: transactional_esp_friendly_name
           machine_open_ignore: true
-          emails_per_month: 1
+          emails_per_month: 5
           reviews_io_configured: true
+          campaign_hourly_divisor: 0
           postcard_from_address2: postcard_from_address2
           transactional_esp_domain_user: transactional_esp_domain_user
         metadata:
