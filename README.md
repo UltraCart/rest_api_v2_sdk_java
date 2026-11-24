@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.259</version>
+    <version>4.1.260</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.259"
+     implementation "com.ultracart:rest-sdk:4.1.260"
   }
 ```
 
@@ -458,6 +458,7 @@ Class | Method | HTTP request | Description
 *OrderApi* | [**assignToAffiliate**](docs/OrderApi.md#assignToAffiliate) | **POST** /order/orders/{order_id}/assignToAffiliate | Assigns an order to an affiliate
 *OrderApi* | [**blockRefundOnOrder**](docs/OrderApi.md#blockRefundOnOrder) | **GET** /order/orders/{order_id}/refund_block | Set a refund block on an order
 *OrderApi* | [**cancelOrder**](docs/OrderApi.md#cancelOrder) | **POST** /order/orders/{order_id}/cancel | Cancel an order
+*OrderApi* | [**cancelOrderWithOptions**](docs/OrderApi.md#cancelOrderWithOptions) | **POST** /order/orders/{order_id}/cancel_with_options | Cancel an order with options
 *OrderApi* | [**deleteOrder**](docs/OrderApi.md#deleteOrder) | **DELETE** /order/orders/{order_id} | Delete an order
 *OrderApi* | [**duplicateOrder**](docs/OrderApi.md#duplicateOrder) | **POST** /order/orders/{order_id}/duplicate | Duplicate an order
 *OrderApi* | [**format**](docs/OrderApi.md#format) | **POST** /order/orders/{order_id}/format | Format order
@@ -491,6 +492,7 @@ Class | Method | HTTP request | Description
 *OrderApi* | [**replacement**](docs/OrderApi.md#replacement) | **POST** /order/orders/{order_id}/replacement | Replacement order
 *OrderApi* | [**resendReceipt**](docs/OrderApi.md#resendReceipt) | **POST** /order/orders/{order_id}/resend_receipt | Resend receipt
 *OrderApi* | [**resendShipmentConfirmation**](docs/OrderApi.md#resendShipmentConfirmation) | **POST** /order/orders/{order_id}/resend_shipment_confirmation | Resend shipment confirmation
+*OrderApi* | [**sendUpdateBillingEmail**](docs/OrderApi.md#sendUpdateBillingEmail) | **POST** /order/orders/{order_id}/send_update_billing_email | Send update billing email
 *OrderApi* | [**unblockRefundOnOrder**](docs/OrderApi.md#unblockRefundOnOrder) | **GET** /order/orders/{order_id}/refund_unblock | Remove a refund block on an order
 *OrderApi* | [**updateAccountsReceivableRetryConfig**](docs/OrderApi.md#updateAccountsReceivableRetryConfig) | **POST** /order/accountsReceivableRetryConfig | Update A/R Retry Configuration
 *OrderApi* | [**updateOrder**](docs/OrderApi.md#updateOrder) | **PUT** /order/orders/{order_id} | Update an order
@@ -1864,6 +1866,7 @@ Class | Method | HTTP request | Description
  - [OrderBilling](docs/OrderBilling.md)
  - [OrderBuysafe](docs/OrderBuysafe.md)
  - [OrderByTokenQuery](docs/OrderByTokenQuery.md)
+ - [OrderCancelRequest](docs/OrderCancelRequest.md)
  - [OrderChannelPartner](docs/OrderChannelPartner.md)
  - [OrderCheckout](docs/OrderCheckout.md)
  - [OrderCoupon](docs/OrderCoupon.md)
@@ -2634,6 +2637,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.260 | 11/24/2026 | order api - add sendUpdateBillingEmail and cancelOrderWithOptions, add rotating_transaction_gateway to processPayment request |
 | 4.1.259 | 11/24/2026 | sfvb internal testing |
 | 4.1.258 | 11/23/2026 | communications - expose the campaign hourly divisor on the settings |
 | 4.1.257 | 11/19/2026 | sfvb internal testing |

@@ -38298,6 +38298,101 @@ paths:
       tags:
       - order
       x-accepts: application/json
+  /order/orders/{order_id}/cancel_with_options:
+    post:
+      description: "Cancel an order on the UltraCart account, with the options in\
+        \ the request body.  If the success flag is false, then consult the error\
+        \ message for why it failed.  An empty request body behaves the same as cancelOrder.\n"
+      operationId: cancelOrderWithOptions
+      parameters:
+      - description: The order id to cancel.
+        in: path
+        name: order_id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderCancelRequest'
+        description: Cancel order options
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 410: Your authorized application has been disabled\
+            \ by UltraCart"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - order_write
+      - ultraCartSimpleApiKey: []
+      summary: Cancel an order with options
+      tags:
+      - order
+      x-codegen-request-body-name: cancel_request
+      x-content-type: application/json
+      x-accepts: application/json
   /order/orders/{order_id}/customer_activity:
     get:
       description: "Retrieves the customer activity associated with the email address\
@@ -40230,6 +40325,96 @@ paths:
       - order
       x-codegen-request-body-name: assign_rma_request
       x-content-type: application/json
+      x-accepts: application/json
+  /order/orders/{order_id}/send_update_billing_email:
+    post:
+      description: "Queues the update billing email to the customer on an order in\
+        \ Accounts Receivable, the same as the Send Billing Update button.  The email\
+        \ is sent within a minute.  The request is refused if the merchant has turned\
+        \ off the update billing notification, if a StoreFront communication flow\
+        \ handles unprocessed payments for the order, or if this method already sent\
+        \ the email for the order in the last 24 hours.  While the order is less than\
+        \ 7 days old, a reminder is sent every 2 days.\n"
+      operationId: sendUpdateBillingEmail
+      parameters:
+      - description: The order id to send the update billing email for.
+        in: path
+        name: order_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 410: Your authorized application has been disabled\
+            \ by UltraCart"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - order_write
+      - ultraCartSimpleApiKey: []
+      summary: Send update billing email
+      tags:
+      - order
       x-accepts: application/json
   /order/orders/{order_id}/upsell_with_cart:
     put:
@@ -240145,6 +240330,24 @@ components:
           description: Order Token
           type: string
       type: object
+    OrderCancelRequest:
+      example:
+        lock_self_ship_orders: true
+        skip_refund_and_hold: true
+        reject_reason: reject_reason
+      properties:
+        lock_self_ship_orders:
+          description: Flag to prevent a order shipping during a refund process
+          type: boolean
+        reject_reason:
+          description: "Reason stored on the order when it is rejected without a refund\
+            \ (Accounts Receivable, Pre-order, Quote or Hold), the same as the reject\
+            \ reason in the UI."
+          type: string
+        skip_refund_and_hold:
+          description: Skip refund and move order to Held Orders department
+          type: boolean
+      type: object
     OrderChannelPartner:
       example:
         auto_approve_purchase_order: true
@@ -242578,6 +242781,7 @@ components:
     OrderProcessPaymentRequest:
       example:
         amount: 0.8008281904610115
+        rotating_transaction_gateway_code: rotating_transaction_gateway_code
         card_verification_number_token: card_verification_number_token
       properties:
         amount:
@@ -242587,6 +242791,13 @@ components:
         card_verification_number_token:
           description: Card verification number token from hosted fields used during
             credit card transaction processing (optional)
+          type: string
+        rotating_transaction_gateway_code:
+          description: "Rotating transaction gateway code to process the payment through\
+            \ (optional).  Must be an active rotating transaction gateway on the account.\
+            \  The charge is attempted on that gateway only, without cascading to\
+            \ other gateways, the same as choosing a gateway on the Accounts Receivable\
+            \ Process Payment screen."
           type: string
       type: object
     OrderProcessPaymentResponse:

@@ -58,6 +58,10 @@ public class OrderProcessPaymentRequest {
   @SerializedName(SERIALIZED_NAME_CARD_VERIFICATION_NUMBER_TOKEN)
   private String cardVerificationNumberToken;
 
+  public static final String SERIALIZED_NAME_ROTATING_TRANSACTION_GATEWAY_CODE = "rotating_transaction_gateway_code";
+  @SerializedName(SERIALIZED_NAME_ROTATING_TRANSACTION_GATEWAY_CODE)
+  private String rotatingTransactionGatewayCode;
+
   public OrderProcessPaymentRequest() { 
   }
 
@@ -107,6 +111,29 @@ public class OrderProcessPaymentRequest {
   }
 
 
+  public OrderProcessPaymentRequest rotatingTransactionGatewayCode(String rotatingTransactionGatewayCode) {
+    
+    this.rotatingTransactionGatewayCode = rotatingTransactionGatewayCode;
+    return this;
+  }
+
+   /**
+   * Rotating transaction gateway code to process the payment through (optional).  Must be an active rotating transaction gateway on the account.  The charge is attempted on that gateway only, without cascading to other gateways, the same as choosing a gateway on the Accounts Receivable Process Payment screen.
+   * @return rotatingTransactionGatewayCode
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Rotating transaction gateway code to process the payment through (optional).  Must be an active rotating transaction gateway on the account.  The charge is attempted on that gateway only, without cascading to other gateways, the same as choosing a gateway on the Accounts Receivable Process Payment screen.")
+
+  public String getRotatingTransactionGatewayCode() {
+    return rotatingTransactionGatewayCode;
+  }
+
+
+  public void setRotatingTransactionGatewayCode(String rotatingTransactionGatewayCode) {
+    this.rotatingTransactionGatewayCode = rotatingTransactionGatewayCode;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -118,12 +145,13 @@ public class OrderProcessPaymentRequest {
     }
     OrderProcessPaymentRequest orderProcessPaymentRequest = (OrderProcessPaymentRequest) o;
     return Objects.equals(this.amount, orderProcessPaymentRequest.amount) &&
-        Objects.equals(this.cardVerificationNumberToken, orderProcessPaymentRequest.cardVerificationNumberToken);
+        Objects.equals(this.cardVerificationNumberToken, orderProcessPaymentRequest.cardVerificationNumberToken) &&
+        Objects.equals(this.rotatingTransactionGatewayCode, orderProcessPaymentRequest.rotatingTransactionGatewayCode);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(amount, cardVerificationNumberToken);
+    return Objects.hash(amount, cardVerificationNumberToken, rotatingTransactionGatewayCode);
   }
 
   @Override
@@ -132,6 +160,7 @@ public class OrderProcessPaymentRequest {
     sb.append("class OrderProcessPaymentRequest {\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    cardVerificationNumberToken: ").append(toIndentedString(cardVerificationNumberToken)).append("\n");
+    sb.append("    rotatingTransactionGatewayCode: ").append(toIndentedString(rotatingTransactionGatewayCode)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -156,6 +185,7 @@ public class OrderProcessPaymentRequest {
     openapiFields = new HashSet<String>();
     openapiFields.add("amount");
     openapiFields.add("card_verification_number_token");
+    openapiFields.add("rotating_transaction_gateway_code");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -185,6 +215,9 @@ public class OrderProcessPaymentRequest {
       }
       if (jsonObj.get("card_verification_number_token") != null && !jsonObj.get("card_verification_number_token").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `card_verification_number_token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("card_verification_number_token").toString()));
+      }
+      if (jsonObj.get("rotating_transaction_gateway_code") != null && !jsonObj.get("rotating_transaction_gateway_code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `rotating_transaction_gateway_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rotating_transaction_gateway_code").toString()));
       }
   }
 
