@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.258</version>
+    <version>4.1.259</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.258"
+     implementation "com.ultracart:rest-sdk:4.1.259"
   }
 ```
 
@@ -558,6 +558,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**exportSfvbNotFound**](docs/SfvbApi.md#exportSfvbNotFound) | **GET** /sfvb/storefronts/{storefront_oid}/not_found/export | Export the open 404 paths
 *SfvbApi* | [**favoriteSfvbLibraryEntry**](docs/SfvbApi.md#favoriteSfvbLibraryEntry) | **PUT** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/favorite | Favorite a library entry
 *SfvbApi* | [**fixSfvbNotFoundEntry**](docs/SfvbApi.md#fixSfvbNotFoundEntry) | **POST** /sfvb/storefronts/{storefront_oid}/not_found/{not_found_id}/fixed | Mark a 404 path fixed
+*SfvbApi* | [**flushSfvbStoreFrontCache**](docs/SfvbApi.md#flushSfvbStoreFrontCache) | **POST** /sfvb/cache/flush | Flush the StoreFront page cache
 *SfvbApi* | [**getSfvbAffiliateNetwork**](docs/SfvbApi.md#getSfvbAffiliateNetwork) | **GET** /sfvb/storefronts/{storefront_oid}/tracking/affiliate_networks/{affiliate_network_oid} | Read one affiliate network
 *SfvbApi* | [**getSfvbAffiliateNetworks**](docs/SfvbApi.md#getSfvbAffiliateNetworks) | **GET** /sfvb/storefronts/{storefront_oid}/tracking/affiliate_networks | List a storefront&#39;s affiliate networks
 *SfvbApi* | [**getSfvbApproval**](docs/SfvbApi.md#getSfvbApproval) | **GET** /sfvb/approvals/{approval_id} | Read one approval request
@@ -2633,6 +2634,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.259 | 11/24/2026 | sfvb internal testing |
 | 4.1.258 | 11/23/2026 | communications - expose the campaign hourly divisor on the settings |
 | 4.1.257 | 11/19/2026 | sfvb internal testing |
 | 4.1.256 | 11/17/2026 | sfvb internal testing |

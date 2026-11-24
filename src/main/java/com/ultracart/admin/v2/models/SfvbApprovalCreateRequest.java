@@ -141,6 +141,8 @@ public class SfvbApprovalCreateRequest {
     
     PAGE_MOVE("page.move"),
     
+    STOREFRONT_CACHE_FLUSH("storefront_cache.flush"),
+    
     CLI_LOCATION("cli.location");
 
     private String value;
