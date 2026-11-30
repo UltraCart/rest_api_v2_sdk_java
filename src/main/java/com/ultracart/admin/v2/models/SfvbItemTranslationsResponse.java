@@ -113,11 +113,11 @@ public class SfvbItemTranslationsResponse {
   }
 
    /**
-   * Over the English and every reported language of both fields.  Send it as If-Match to change a translation.
+   * Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.
    * @return hashSha256
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Over the English and every reported language of both fields.  Send it as If-Match to change a translation.")
+  @ApiModelProperty(value = "Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.")
 
   public String getHashSha256() {
     return hashSha256;

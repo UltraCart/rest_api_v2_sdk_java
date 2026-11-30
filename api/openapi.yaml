@@ -272641,8 +272641,9 @@ components:
             $ref: '#/components/schemas/SfvbItemTranslationField'
           type: array
         hash_sha256:
-          description: Over the English and every reported language of both fields.  Send
-            it as If-Match to change a translation.
+          description: "Over the English and every enabled language of both fields,\
+            \ even when one language was asked for.  Send it as If-Match to change\
+            \ a translation."
           type: string
         languages:
           description: "The languages reported - the storefront's enabled languages\
