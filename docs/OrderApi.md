@@ -413,8 +413,67 @@ Cancel an order on the UltraCart account, with the options in the request body. 
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.BaseResponse;
+import com.ultracart.admin.v2.models.OrderCancelRequest;
+import com.ultracart.admin.v2.util.ApiException;
+
+/*
+ * OrderApi.cancelOrderWithOptions() cancels an order, the same as cancelOrder(), with the options in a request body.
+ * An empty OrderCancelRequest behaves exactly like cancelOrder().
+ *
+ * Options:
+ * - reject_reason:          stored on the order when it is rejected without a refund (Accounts Receivable, Pre-order,
+ *                           Quote or Hold), the same as the reject reason in the backend.  Reasons are configured at
+ *                           Home -> Configuration -> Order Management -> Refund/Reject Reasons
+ * - lock_self_ship_orders:  prevent the order from shipping during the refund process
+ * - skip_refund_and_hold:   skip the refund and move the order to the Held Orders department
+ *
+ * Rejecting an order in Accounts Receivable:
+ * - The customer is not emailed.
+ * - A rejected auto order rebill leaves the auto order active, so it rebills on its next cycle.
+ * - Rejecting the auto order's original order cancels the auto order, because the first payment never succeeded.
+ *
+ * Restrictions (the same as cancelOrder()):
+ * 1) Cannot cancel completed orders
+ * 2) Cannot cancel already rejected orders
+ * 3) Cannot cancel orders transmitted to fulfillment center
+ * 4) Cannot cancel orders queued for distribution center transmission
+ *
+ * Requires SDK 4.1.260 or later.
+ */
+public class CancelOrderWithOptions {
+    public static void execute() {
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+
+        String orderId = "DEMO-0009104436";
+
+        OrderCancelRequest cancelRequest = new OrderCancelRequest();
+        cancelRequest.setRejectReason("Card declined");
+
+        try {
+            BaseResponse apiResponse = orderApi.cancelOrderWithOptions(orderId, cancelRequest);
+
+            if (apiResponse.getError() != null) {
+                System.err.println(apiResponse.getError().getDeveloperMessage());
+                System.err.println(apiResponse.getError().getUserMessage());
+                System.out.println("Order could not be canceled.");
+                return;
+            }
+
+            if (Boolean.TRUE.equals(apiResponse.getSuccess())) {
+                System.out.println("Order was canceled successfully.");
+            }
+        } catch (ApiException e) {
+            System.out.println("An ApiException occurred.  Please review the following error:");
+            System.out.println(e.getCode() + " " + e.getResponseBody());
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -3255,8 +3314,55 @@ Queues the update billing email to the customer on an order in Accounts Receivab
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.BaseResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+/*
+ * OrderApi.sendUpdateBillingEmail() emails the customer a link to update their billing information on an order
+ * that is in Accounts Receivable.  It is the API version of the "Send Billing Update" button on the
+ * Accounts Receivable Process Payment screen.  The email goes out within a minute.
+ *
+ * While the order is less than 7 days old, UltraCart sends a reminder every 2 days after this email.
+ *
+ * The call is refused (HTTP 400, thrown as an ApiException) when:
+ * - the order is not in Accounts Receivable
+ * - the order does not have a valid email address
+ * - the update billing email is turned off for the account
+ * - a StoreFront communication flow handles unprocessed payments for the order (the flow emails the customer instead)
+ * - this method already sent the email for the order in the last 24 hours
+ *
+ * Requires SDK 4.1.260 or later.
+ */
+public class SendUpdateBillingEmail {
+    public static void execute() {
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+
+        String orderId = "DEMO-0009104436";
+
+        try {
+            BaseResponse apiResponse = orderApi.sendUpdateBillingEmail(orderId);
+
+            if (apiResponse.getError() != null) {
+                System.err.println(apiResponse.getError().getDeveloperMessage());
+                System.err.println(apiResponse.getError().getUserMessage());
+                return;
+            }
+
+            if (Boolean.TRUE.equals(apiResponse.getSuccess())) {
+                System.out.println("Update billing email was queued.");
+            }
+        } catch (ApiException e) {
+            // The reason for a refusal is in the response body.
+            System.out.println("An ApiException occurred.  Please review the following error:");
+            System.out.println(e.getCode() + " " + e.getResponseBody());
+        }
+    }
+}
+```
 
 
 ### Parameters

@@ -33,6 +33,7 @@ import com.ultracart.admin.v2.models.SfvbItemDefaultPageRow;
 import com.ultracart.admin.v2.models.SfvbItemPreorderChildrenRequest;
 import com.ultracart.admin.v2.models.SfvbItemPreorderRequest;
 import com.ultracart.admin.v2.models.SfvbItemPricingRequest;
+import com.ultracart.admin.v2.models.SfvbItemTranslationBatchRow;
 import com.ultracart.admin.v2.models.SfvbItemVariationsRequest;
 import com.ultracart.admin.v2.models.SfvbRedirectDeleteRow;
 import com.ultracart.admin.v2.models.SfvbSiteSeoRequest;
@@ -100,6 +101,8 @@ public class SfvbApprovalCreateRequest {
     ITEM_VARIATIONS("item.variations"),
     
     ITEM_DEFAULT_PAGE("item.default_page"),
+    
+    ITEM_TRANSLATION_BATCH("item.translation_batch"),
     
     TWILIO_ACCOUNT_DELETE("twilio_account.delete"),
     
@@ -234,6 +237,10 @@ public class SfvbApprovalCreateRequest {
   public static final String SERIALIZED_NAME_ITEM_PRICING = "item_pricing";
   @SerializedName(SERIALIZED_NAME_ITEM_PRICING)
   private SfvbItemPricingRequest itemPricing;
+
+  public static final String SERIALIZED_NAME_ITEM_TRANSLATION_ROWS = "item_translation_rows";
+  @SerializedName(SERIALIZED_NAME_ITEM_TRANSLATION_ROWS)
+  private List<SfvbItemTranslationBatchRow> itemTranslationRows = null;
 
   public static final String SERIALIZED_NAME_ITEM_VARIATIONS = "item_variations";
   @SerializedName(SERIALIZED_NAME_ITEM_VARIATIONS)
@@ -593,6 +600,37 @@ public class SfvbApprovalCreateRequest {
   }
 
 
+  public SfvbApprovalCreateRequest itemTranslationRows(List<SfvbItemTranslationBatchRow> itemTranslationRows) {
+    
+    this.itemTranslationRows = itemTranslationRows;
+    return this;
+  }
+
+  public SfvbApprovalCreateRequest addItemTranslationRowsItem(SfvbItemTranslationBatchRow itemTranslationRowsItem) {
+    if (this.itemTranslationRows == null) {
+      this.itemTranslationRows = new ArrayList<>();
+    }
+    this.itemTranslationRows.add(itemTranslationRowsItem);
+    return this;
+  }
+
+   /**
+   * For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.
+   * @return itemTranslationRows
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For item.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.")
+
+  public List<SfvbItemTranslationBatchRow> getItemTranslationRows() {
+    return itemTranslationRows;
+  }
+
+
+  public void setItemTranslationRows(List<SfvbItemTranslationBatchRow> itemTranslationRows) {
+    this.itemTranslationRows = itemTranslationRows;
+  }
+
+
   public SfvbApprovalCreateRequest itemVariations(SfvbItemVariationsRequest itemVariations) {
     
     this.itemVariations = itemVariations;
@@ -854,6 +892,7 @@ public class SfvbApprovalCreateRequest {
         Objects.equals(this.itemPreorder, sfvbApprovalCreateRequest.itemPreorder) &&
         Objects.equals(this.itemPreorderChildren, sfvbApprovalCreateRequest.itemPreorderChildren) &&
         Objects.equals(this.itemPricing, sfvbApprovalCreateRequest.itemPricing) &&
+        Objects.equals(this.itemTranslationRows, sfvbApprovalCreateRequest.itemTranslationRows) &&
         Objects.equals(this.itemVariations, sfvbApprovalCreateRequest.itemVariations) &&
         Objects.equals(this.params, sfvbApprovalCreateRequest.params) &&
         Objects.equals(this.postcardTestMail, sfvbApprovalCreateRequest.postcardTestMail) &&
@@ -868,7 +907,7 @@ public class SfvbApprovalCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, affiliateNetwork, commsListImport, commsSettings, content, delegateEmail, experimentStart, flowBackfill, itemAttributeRows, itemDefaultPageRows, itemPreorder, itemPreorderChildren, itemPricing, itemVariations, params, postcardTestMail, reason, redirectRows, segmentUpdate, siteSeo, smartAttribution, trackingProvider, transactionalEmail);
+    return Objects.hash(action, affiliateNetwork, commsListImport, commsSettings, content, delegateEmail, experimentStart, flowBackfill, itemAttributeRows, itemDefaultPageRows, itemPreorder, itemPreorderChildren, itemPricing, itemTranslationRows, itemVariations, params, postcardTestMail, reason, redirectRows, segmentUpdate, siteSeo, smartAttribution, trackingProvider, transactionalEmail);
   }
 
   @Override
@@ -888,6 +927,7 @@ public class SfvbApprovalCreateRequest {
     sb.append("    itemPreorder: ").append(toIndentedString(itemPreorder)).append("\n");
     sb.append("    itemPreorderChildren: ").append(toIndentedString(itemPreorderChildren)).append("\n");
     sb.append("    itemPricing: ").append(toIndentedString(itemPricing)).append("\n");
+    sb.append("    itemTranslationRows: ").append(toIndentedString(itemTranslationRows)).append("\n");
     sb.append("    itemVariations: ").append(toIndentedString(itemVariations)).append("\n");
     sb.append("    params: ").append(toIndentedString(params)).append("\n");
     sb.append("    postcardTestMail: ").append(toIndentedString(postcardTestMail)).append("\n");
@@ -933,6 +973,7 @@ public class SfvbApprovalCreateRequest {
     openapiFields.add("item_preorder");
     openapiFields.add("item_preorder_children");
     openapiFields.add("item_pricing");
+    openapiFields.add("item_translation_rows");
     openapiFields.add("item_variations");
     openapiFields.add("params");
     openapiFields.add("postcard_test_mail");
@@ -1034,6 +1075,18 @@ public class SfvbApprovalCreateRequest {
       // validate the optional field `item_pricing`
       if (jsonObj.getAsJsonObject("item_pricing") != null) {
         SfvbItemPricingRequest.validateJsonObject(jsonObj.getAsJsonObject("item_pricing"));
+      }
+      JsonArray jsonArrayitemTranslationRows = jsonObj.getAsJsonArray("item_translation_rows");
+      if (jsonArrayitemTranslationRows != null) {
+        // ensure the json data is an array
+        if (!jsonObj.get("item_translation_rows").isJsonArray()) {
+          throw new IllegalArgumentException(String.format("Expected the field `item_translation_rows` to be an array in the JSON string but got `%s`", jsonObj.get("item_translation_rows").toString()));
+        }
+
+        // validate the optional field `item_translation_rows` (array)
+        for (int i = 0; i < jsonArrayitemTranslationRows.size(); i++) {
+          SfvbItemTranslationBatchRow.validateJsonObject(jsonArrayitemTranslationRows.get(i).getAsJsonObject());
+        };
       }
       // validate the optional field `item_variations`
       if (jsonObj.getAsJsonObject("item_variations") != null) {
