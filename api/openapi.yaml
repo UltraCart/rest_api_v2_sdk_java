@@ -61413,6 +61413,114 @@ paths:
       x-codegen-request-body-name: auto_order_add_ons_update_request
       x-content-type: application/json; charset=UTF-8
       x-accepts: application/json
+  /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency:
+    put:
+      description: |
+        Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion
+      operationId: updateAutoOrderItemFrequency
+      parameters:
+      - description: The auto order oid to update.
+        in: path
+        name: auto_order_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - description: The auto order item oid to update.
+        in: path
+        name: auto_order_item_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - description: The object expansion to perform on the result.  See documentation
+          for examples
+        in: query
+        name: _expand
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/AutoOrderItemFrequencyUpdateRequest'
+        description: Auto order item frequency update request
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutoOrderResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 410: Your authorized application has been disabled\
+            \ by UltraCart"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - auto_order_write
+      - ultraCartSimpleApiKey: []
+      summary: Update an auto order item frequency
+      tags:
+      - auto_order
+      x-codegen-request-body-name: auto_order_item_frequency_update_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
   /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/properties:
     put:
       description: |
@@ -90812,6 +90920,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -92756,6 +92874,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -94585,6 +94713,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -97076,6 +97214,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -98845,6 +98993,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -100697,6 +100855,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -103413,6 +103581,42 @@ components:
           format: dateTime
           type: string
       type: object
+    AutoOrderItemFrequencyUpdateRequest:
+      example:
+        arbitrary_schedule_days: 0
+        fire_flow_trigger: true
+        frequency: Weekly
+      properties:
+        arbitrary_schedule_days:
+          description: The number of days to rebill if the frequency is set to Every...
+          format: int32
+          type: integer
+        fire_flow_trigger:
+          description: True to fire the auto order frequency change flow trigger if
+            the frequency changed
+          type: boolean
+        frequency:
+          description: Frequency of the rebill
+          enum:
+          - Weekly
+          - Biweekly
+          - Every...
+          - Every 10 Days
+          - Every 24 Days
+          - Every 28 Days
+          - Monthly
+          - Every 45 Days
+          - Every 2 Months
+          - Every 3 Months
+          - Every 4 Months
+          - Every 5 Months
+          - Every 6 Months
+          - Yearly
+          - Every 4 Weeks
+          - Every 6 Weeks
+          - Every 8 Weeks
+          type: string
+      type: object
     AutoOrderItemFutureSchedule:
       example:
         shipment_dts: shipment_dts
@@ -103750,6 +103954,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -105519,6 +105733,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -107371,6 +107595,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -109345,6 +109579,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -111114,6 +111358,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -112966,6 +113220,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -114912,6 +115176,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -116681,6 +116955,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -118533,6 +118817,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -120457,6 +120751,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -122226,6 +122530,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -124078,6 +124392,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -126022,6 +126346,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -127791,6 +128125,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -129643,6 +129987,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -131567,6 +131921,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -133336,6 +133700,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -135188,6 +135562,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -142374,6 +142758,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -166520,6 +166914,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -168289,6 +168693,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -170141,6 +170555,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -172065,6 +172489,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -173834,6 +174268,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -175686,6 +176130,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -177614,6 +178068,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -179383,6 +179847,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -185305,6 +185779,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -187074,6 +187558,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -188926,6 +189420,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -190850,6 +191354,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -192619,6 +193133,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -194471,6 +194995,16 @@ components:
               sales_rep_code: sales_rep_code
               merchant_notes: merchant_notes
             reject_dts: reject_dts
+            workflow_tags:
+              accounts_receivable_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              preorder_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
+              hold_tags:
+              - tag_value: tag_value
+              - tag_value: tag_value
             taxes:
               tax_city_accounting_code: tax_city_accounting_code
               tax_rate_country: 2.9805393113464476
@@ -196395,6 +196929,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -198164,6 +198708,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -237986,6 +238540,16 @@ components:
           sales_rep_code: sales_rep_code
           merchant_notes: merchant_notes
         reject_dts: reject_dts
+        workflow_tags:
+          accounts_receivable_tags:
+          - tag_value: tag_value
+          - tag_value: tag_value
+          preorder_tags:
+          - tag_value: tag_value
+          - tag_value: tag_value
+          hold_tags:
+          - tag_value: tag_value
+          - tag_value: tag_value
         taxes:
           tax_city_accounting_code: tax_city_accounting_code
           tax_rate_country: 2.9805393113464476
@@ -239853,6 +240417,8 @@ components:
           items:
             $ref: '#/components/schemas/OrderUtm'
           type: array
+        workflow_tags:
+          $ref: '#/components/schemas/OrderWorkflowTags'
       type: object
     OrderAddItemsAndReleaseRequest:
       example:
@@ -243982,6 +244548,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -246040,6 +246616,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -247809,6 +248395,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -250911,6 +251507,16 @@ components:
             sales_rep_code: sales_rep_code
             merchant_notes: merchant_notes
           reject_dts: reject_dts
+          workflow_tags:
+            accounts_receivable_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            preorder_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
+            hold_tags:
+            - tag_value: tag_value
+            - tag_value: tag_value
           taxes:
             tax_city_accounting_code: tax_city_accounting_code
             tax_rate_country: 2.9805393113464476
@@ -252667,6 +253273,42 @@ components:
           description: "If true, this order was updated during the validation call.\
             \  This may happen during address standardization fixes."
           type: boolean
+      type: object
+    OrderWorkflowTags:
+      example:
+        accounts_receivable_tags:
+        - tag_value: tag_value
+        - tag_value: tag_value
+        preorder_tags:
+        - tag_value: tag_value
+        - tag_value: tag_value
+        hold_tags:
+        - tag_value: tag_value
+        - tag_value: tag_value
+      properties:
+        accounts_receivable_tags:
+          description: "Accounts receivable tags.  While the order is in accounts\
+            \ receivable the built-in tags (Bad Transaction, High Fraud Score, Test\
+            \ Order, Capture Authorization) are included.  Built-in tags are ignored\
+            \ on update.  At most one other tag may be specified and it must be configured\
+            \ on the accounts receivable tags screen."
+          items:
+            $ref: '#/components/schemas/OrderTag'
+          type: array
+        hold_tags:
+          description: "Hold tags.  While the order is in hold the built-in tags (Bad\
+            \ Transaction, High Fraud Score, Test Order, Capture Authorization) are\
+            \ included.  Built-in tags are ignored on update.  At most one other tag\
+            \ may be specified and it must be configured on the hold tags screen."
+          items:
+            $ref: '#/components/schemas/OrderTag'
+          type: array
+        preorder_tags:
+          description: Preorder tags.  At most one tag may be specified and it must
+            be configured on the preorder tags screen.
+          items:
+            $ref: '#/components/schemas/OrderTag'
+          type: array
       type: object
     Permission:
       example:

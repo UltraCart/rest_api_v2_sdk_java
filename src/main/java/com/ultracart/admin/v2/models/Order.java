@@ -49,6 +49,7 @@ import com.ultracart.admin.v2.models.OrderSummary;
 import com.ultracart.admin.v2.models.OrderTag;
 import com.ultracart.admin.v2.models.OrderTaxes;
 import com.ultracart.admin.v2.models.OrderUtm;
+import com.ultracart.admin.v2.models.OrderWorkflowTags;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -309,6 +310,10 @@ public class Order {
   public static final String SERIALIZED_NAME_UTMS = "utms";
   @SerializedName(SERIALIZED_NAME_UTMS)
   private List<OrderUtm> utms = null;
+
+  public static final String SERIALIZED_NAME_WORKFLOW_TAGS = "workflow_tags";
+  @SerializedName(SERIALIZED_NAME_WORKFLOW_TAGS)
+  private OrderWorkflowTags workflowTags;
 
   public Order() { 
   }
@@ -1297,6 +1302,29 @@ public class Order {
   }
 
 
+  public Order workflowTags(OrderWorkflowTags workflowTags) {
+    
+    this.workflowTags = workflowTags;
+    return this;
+  }
+
+   /**
+   * Get workflowTags
+   * @return workflowTags
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public OrderWorkflowTags getWorkflowTags() {
+    return workflowTags;
+  }
+
+
+  public void setWorkflowTags(OrderWorkflowTags workflowTags) {
+    this.workflowTags = workflowTags;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1346,12 +1374,13 @@ public class Order {
         Objects.equals(this.summary, order.summary) &&
         Objects.equals(this.tags, order.tags) &&
         Objects.equals(this.taxes, order.taxes) &&
-        Objects.equals(this.utms, order.utms);
+        Objects.equals(this.utms, order.utms) &&
+        Objects.equals(this.workflowTags, order.workflowTags);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(affiliates, autoOrder, billing, buysafe, channelPartner, checkout, coupons, creationDts, currencyCode, currentStage, currentStageHistories, customerProfile, digitalOrder, edi, emails, exchangeRate, fraudScore, gift, giftCertificate, internal, items, languageIsoCode, linkedShipment, marketing, merchantId, orderId, payment, pointOfSale, properties, quote, refundDts, refundReason, rejectDts, rejectReason, salesforce, shipping, summary, tags, taxes, utms);
+    return Objects.hash(affiliates, autoOrder, billing, buysafe, channelPartner, checkout, coupons, creationDts, currencyCode, currentStage, currentStageHistories, customerProfile, digitalOrder, edi, emails, exchangeRate, fraudScore, gift, giftCertificate, internal, items, languageIsoCode, linkedShipment, marketing, merchantId, orderId, payment, pointOfSale, properties, quote, refundDts, refundReason, rejectDts, rejectReason, salesforce, shipping, summary, tags, taxes, utms, workflowTags);
   }
 
   @Override
@@ -1398,6 +1427,7 @@ public class Order {
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
     sb.append("    taxes: ").append(toIndentedString(taxes)).append("\n");
     sb.append("    utms: ").append(toIndentedString(utms)).append("\n");
+    sb.append("    workflowTags: ").append(toIndentedString(workflowTags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1460,6 +1490,7 @@ public class Order {
     openapiFields.add("Tags");
     openapiFields.add("taxes");
     openapiFields.add("utms");
+    openapiFields.add("workflow_tags");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1696,6 +1727,10 @@ public class Order {
         for (int i = 0; i < jsonArrayutms.size(); i++) {
           OrderUtm.validateJsonObject(jsonArrayutms.get(i).getAsJsonObject());
         };
+      }
+      // validate the optional field `workflow_tags`
+      if (jsonObj.getAsJsonObject("workflow_tags") != null) {
+        OrderWorkflowTags.validateJsonObject(jsonObj.getAsJsonObject("workflow_tags"));
       }
   }
 

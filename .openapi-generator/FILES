@@ -50,6 +50,7 @@ docs/AutoOrderEmail.md
 docs/AutoOrderEmailsResponse.md
 docs/AutoOrderItem.md
 docs/AutoOrderItemCancelRequest.md
+docs/AutoOrderItemFrequencyUpdateRequest.md
 docs/AutoOrderItemFutureSchedule.md
 docs/AutoOrderItemOption.md
 docs/AutoOrderItemSimpleSchedule.md
@@ -892,6 +893,7 @@ docs/OrderUpsellCartRequest.md
 docs/OrderUtm.md
 docs/OrderValidationRequest.md
 docs/OrderValidationResponse.md
+docs/OrderWorkflowTags.md
 docs/OrdersResponse.md
 docs/Permission.md
 docs/PointOfSaleLocation.md
@@ -1599,6 +1601,7 @@ src/main/java/com/ultracart/admin/v2/models/AutoOrderEmail.java
 src/main/java/com/ultracart/admin/v2/models/AutoOrderEmailsResponse.java
 src/main/java/com/ultracart/admin/v2/models/AutoOrderItem.java
 src/main/java/com/ultracart/admin/v2/models/AutoOrderItemCancelRequest.java
+src/main/java/com/ultracart/admin/v2/models/AutoOrderItemFrequencyUpdateRequest.java
 src/main/java/com/ultracart/admin/v2/models/AutoOrderItemFutureSchedule.java
 src/main/java/com/ultracart/admin/v2/models/AutoOrderItemOption.java
 src/main/java/com/ultracart/admin/v2/models/AutoOrderItemSimpleSchedule.java
@@ -2426,6 +2429,7 @@ src/main/java/com/ultracart/admin/v2/models/OrderUpsellCartRequest.java
 src/main/java/com/ultracart/admin/v2/models/OrderUtm.java
 src/main/java/com/ultracart/admin/v2/models/OrderValidationRequest.java
 src/main/java/com/ultracart/admin/v2/models/OrderValidationResponse.java
+src/main/java/com/ultracart/admin/v2/models/OrderWorkflowTags.java
 src/main/java/com/ultracart/admin/v2/models/OrdersResponse.java
 src/main/java/com/ultracart/admin/v2/models/Permission.java
 src/main/java/com/ultracart/admin/v2/models/PointOfSaleLocation.java
