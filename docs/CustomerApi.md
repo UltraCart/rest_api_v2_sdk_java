@@ -69,7 +69,7 @@ public class AddCustomerStoreCredit {
      * Zero or negative store credit -> "store_credit_request.amount must be a positive amount."
      */
     public static void execute() {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             String email = "test@ultracart.com";
@@ -166,7 +166,7 @@ public class AdjustInternalCertificate {
      * Missing adjustment amount -> "adjust_internal_certificate_request.adjustment_amount is required and was missing"
      */
     public static void execute() {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             String email = "test@ultracart.com";
@@ -244,8 +244,97 @@ Adjusts the loyalty points for a customer by adding a record to the loyalty ledg
 
 ### Example
 
+```java
+package customer;
 
-(No example for this operation).
+import com.ultracart.admin.v2.CustomerApi;
+import com.ultracart.admin.v2.models.AdjustLoyaltyPointsRequest;
+import com.ultracart.admin.v2.models.AdjustLoyaltyPointsResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class AdjustLoyaltyPoints {
+    /*
+        adjustLoyaltyPoints adds a record to a customer's loyalty points ledger.
+
+        Loyalty points are not a field you can edit on the customer object.  They are the running sum of a
+        ledger, so the loyalty properties on Customer are read only.  This method is how you change them.
+
+        The ledger is append only.  Records are never updated or deleted.  To correct a mistake, post a
+        second adjustment with the opposite sign.  Both entries remain in the ledger as an audit trail.
+
+        This method is for merchants running a POINTS loyalty program.  If you run a CASHBACK program,
+        call adjustInternalCertificate() instead.  Calling this method on a cashback account returns an error.
+
+        This call changes data.  This sample creates a temporary customer, adjusts their points, then deletes them.
+
+        Possible Errors:
+        Merchant has no loyalty program -> "This merchant is not setup for Loyalty so no adjustments can be made..."
+        Merchant runs cashback, not points -> "This merchant is running a cashback loyalty program, not a points program..."
+        Missing points -> "adjust_loyalty_points_request.loyalty_points is required and was missing"
+        Zero points -> "adjust_loyalty_points_request.loyalty_points may not be zero"
+     */
+    public static void execute() {
+        try {
+            CustomerApi customerApi = new CustomerApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            // create a customer
+            int customerOid = CustomerFunctions.insertSampleCustomer();
+
+            // Credit points that are usable right away.
+            AdjustLoyaltyPointsRequest creditRequest = new AdjustLoyaltyPointsRequest();
+            creditRequest.setLoyaltyPoints(500);
+            creditRequest.setDescription("Customer called to complain about a late shipment.");
+            creditRequest.setVestingDays(0); // 0 means immediately available.  null means use the merchant default.
+            creditRequest.setOrderId(null);  // or supply an order id to tie the adjustment to a particular order.
+
+            AdjustLoyaltyPointsResponse apiResponse = customerApi.adjustLoyaltyPoints(customerOid, creditRequest);
+
+            System.out.println("Adjustment: " + apiResponse.getLoyaltyPoints());
+            System.out.println("Current Points: " + apiResponse.getCurrentPoints());
+            System.out.println("Pending Points: " + apiResponse.getPendingPoints());
+
+
+            // Credit points that have to vest before the customer can spend them.  Points carrying a vesting
+            // date count toward pending_points, not current_points, until that date passes.
+            AdjustLoyaltyPointsRequest vestingRequest = new AdjustLoyaltyPointsRequest();
+            vestingRequest.setLoyaltyPoints(250);
+            vestingRequest.setDescription("Promotional bonus, vests in 30 days.");
+            vestingRequest.setVestingDays(30);
+
+            apiResponse = customerApi.adjustLoyaltyPoints(customerOid, vestingRequest);
+
+            System.out.println("Adjustment: " + apiResponse.getLoyaltyPoints());
+            System.out.println("Current Points: " + apiResponse.getCurrentPoints());
+            System.out.println("Pending Points: " + apiResponse.getPendingPoints()); // <-- the 250 lands here, not in current
+
+
+            // Debit points by sending a negative number.  This does not delete the credits above.  It writes a
+            // third ledger record for -100.  Note the balance is allowed to go negative if you debit more than
+            // the customer has, so validate the amount yourself if that matters to you.
+            AdjustLoyaltyPointsRequest debitRequest = new AdjustLoyaltyPointsRequest();
+            debitRequest.setLoyaltyPoints(-100);
+            debitRequest.setDescription("Correcting a duplicate credit issued earlier.");
+            debitRequest.setVestingDays(0);
+
+            apiResponse = customerApi.adjustLoyaltyPoints(customerOid, debitRequest);
+
+            System.out.println("Adjustment: " + apiResponse.getLoyaltyPoints());
+            System.out.println("Current Points: " + apiResponse.getCurrentPoints());
+            System.out.println("Pending Points: " + apiResponse.getPendingPoints());
+
+            System.out.println(apiResponse);
+
+            // clean up this sample.
+            CustomerFunctions.deleteSampleCustomer(customerOid);
+
+        } catch (ApiException e) {
+            System.out.println("An ApiException occurred.  Please review the following error:");
+            e.printStackTrace(); // <-- change_me: handle gracefully
+            System.exit(1);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -374,7 +463,7 @@ public class DeleteWishListItem {
      */
     public static void execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a few items first.
             int firstItemOid = ItemFunctions.insertSampleItemAndGetOid();
@@ -484,7 +573,7 @@ public class GetCustomer {
         try {
             String email = CustomerFunctions.createRandomEmail();
             int customerOid = CustomerFunctions.insertSampleCustomer(email);
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // the _expand variable is set to return just the address fields.
             // see CustomerFunctions for a list of expansions, or consult the source: https://www.ultracart.com/api/
@@ -564,7 +653,7 @@ public class GetCustomerByEmail {
         try {
             String email = CustomerFunctions.createRandomEmail();
             int customerOid = CustomerFunctions.insertSampleCustomer(email);
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // the _expand variable is set to return just the address fields.
             // see CustomerFunctions for a list of expansions, or consult the source: https://www.ultracart.com/api/
@@ -711,8 +800,77 @@ Retrieve the loyalty points, ledger and redemptions for a customer.  This is a c
 
 ### Example
 
+```java
+package customer;
 
-(No example for this operation).
+import com.ultracart.admin.v2.CustomerApi;
+import com.ultracart.admin.v2.models.AdjustLoyaltyPointsRequest;
+import com.ultracart.admin.v2.models.CustomerLoyalty;
+import com.ultracart.admin.v2.models.CustomerLoyaltyLedger;
+import com.ultracart.admin.v2.models.CustomerLoyaltyResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class GetCustomerLoyalty {
+    /*
+        getCustomerLoyalty returns the loyalty information for a single customer, which includes:
+        currentPoints - vested points the customer can spend right now
+        pendingPoints - points that carry a vesting date still in the future
+        ledgerEntries - the full points ledger, the append only history behind those two numbers
+        redemptions - rewards the customer has already redeemed
+        loyaltyTierOid / loyaltyTierName / loyaltyTierExpirationDts - the customer's tier, if any
+        internalGiftCertificate - cashback balance, for merchants running a cashback program
+
+        This is a convenience method.  It returns the same object you get by expanding 'loyalty' on the
+        customer, but without retrieving the entire customer record.  Use it to refresh loyalty numbers
+        after calling adjustLoyaltyPoints().
+
+        getCustomerLoyalty itself is read only, but to stay self-contained this sample creates a temporary
+        customer, gives them points, reads the loyalty record, then deletes the customer.
+     */
+    public static void execute() {
+        try {
+            CustomerApi customerApi = new CustomerApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            // create a customer
+            int customerOid = CustomerFunctions.insertSampleCustomer();
+
+            // give them some points so the ledger below is not empty.
+            AdjustLoyaltyPointsRequest adjustRequest = new AdjustLoyaltyPointsRequest();
+            adjustRequest.setLoyaltyPoints(750);
+            adjustRequest.setDescription("Welcome bonus");
+            adjustRequest.setVestingDays(0);
+            customerApi.adjustLoyaltyPoints(customerOid, adjustRequest);
+
+
+            CustomerLoyaltyResponse apiResponse = customerApi.getCustomerLoyalty(customerOid);
+            CustomerLoyalty loyalty = apiResponse.getCustomerLoyalty();
+
+            System.out.println("Current Points: " + loyalty.getCurrentPoints());
+            System.out.println("Pending Points: " + loyalty.getPendingPoints());
+
+            // The ledger is the source of truth.  currentPoints and pendingPoints are just sums of it.
+            if (loyalty.getLedgerEntries() != null) {
+                for (CustomerLoyaltyLedger entry : loyalty.getLedgerEntries()) {
+                    System.out.println(entry.getLedgerDts() + " | "
+                            + entry.getLoyaltyPoints() + " points | "
+                            + entry.getCreatedBy() + " | "
+                            + entry.getDescription());
+                }
+            }
+
+            System.out.println(loyalty); // <-- There's a lot of information inside this object.
+
+            // clean up this sample.
+            CustomerFunctions.deleteSampleCustomer(customerOid);
+
+        } catch (ApiException e) {
+            System.out.println("An ApiException occurred.  Please review the following error:");
+            e.printStackTrace(); // <-- change_me: handle gracefully
+            System.exit(1);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -777,7 +935,7 @@ public class GetCustomerStoreCredit {
      */
     public static void Execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a customer
             int customerOid = CustomerFunctions.insertSampleCustomer();
@@ -883,7 +1041,7 @@ public class GetCustomerWishList {
      */
     public static void execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a few items first.
             int firstItemOid = ItemFunctions.insertSampleItemAndGetOid();
@@ -1003,7 +1161,7 @@ public class GetCustomerWishListItem {
      */
     public static void execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a few items first.
             int firstItemOid = ItemFunctions.insertSampleItemAndGetOid();
@@ -1171,7 +1329,7 @@ public class GetCustomers {
 
     public static void Execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             List<Customer> customers = new ArrayList<>();
 
             int iteration = 1;
@@ -1291,7 +1449,7 @@ public class GetCustomersByQuery {
      */
     public static void Execute() {
         // pulling all records could take a long time.
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         List<Customer> customers = new ArrayList<>();
 
@@ -1497,7 +1655,7 @@ import common.Constants;
  */
 public class GetEmailVerificationToken {
     public static void execute() {
-        CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+        CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String email = "test@ultracart.com";
         String password = "squirrel";
@@ -1587,7 +1745,7 @@ public class GetMagicLink {
          */
 
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a customer
             int customerOid = CustomerFunctions.insertSampleCustomer();
@@ -1655,8 +1813,52 @@ Typeahead search of the merchant&#39;s QuickBooks Online customers by display na
 
 ### Example
 
+```java
+package customer;
 
-(No example for this operation).
+import com.ultracart.admin.v2.CustomerApi;
+import com.ultracart.admin.v2.models.QuickBooksOnlineCustomer;
+import com.ultracart.admin.v2.models.QuickBooksOnlineCustomersResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GetQuickBooksOnlineCustomers {
+    /*
+        getQuickBooksOnlineCustomers is a typeahead search of your QuickBooks Online customers by display name.
+        UltraCart uses it in the customer profile editor to link a customer profile 1:1 with a QuickBooks Online customer.
+
+        q - text matched against the QuickBooks Online customer display name.  Optional.
+
+        Returns up to 100 matches.  Each match has customer_id (the QuickBooks Online internal id), display_name and email.
+        If your account is not connected to QuickBooks Online, the list is empty.  That is a successful response, not an error.
+        This method is read only.
+     */
+    public static void execute() {
+        try {
+            CustomerApi customerApi = new CustomerApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            QuickBooksOnlineCustomersResponse apiResponse = customerApi.getQuickBooksOnlineCustomers("smith");
+            List<QuickBooksOnlineCustomer> qboCustomers = apiResponse.getQuickbooksOnlineCustomers();
+            if (qboCustomers == null) {
+                qboCustomers = new ArrayList<>();
+            }
+
+            if (qboCustomers.isEmpty()) {
+                System.out.println("No QuickBooks Online customers matched.  Is QuickBooks Online connected to this account?");
+            }
+
+            for (QuickBooksOnlineCustomer qboCustomer : qboCustomers) {
+                System.out.println(qboCustomer.getCustomerId() + "  " + qboCustomer.getDisplayName() + "  " + qboCustomer.getEmail());
+            }
+        } catch (ApiException e) {
+            System.err.println("An ApiException occurred.  Please review the following error:");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1786,7 +1988,7 @@ public class InsertWishListItem {
      */
     public static void execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a few items first.
             int firstItemOid = ItemFunctions.insertSampleItemAndGetOid();
@@ -1915,7 +2117,7 @@ public class MergeCustomer {
             mergeRequest.setEmail(secondEmail);
             // mergeRequest.setCustomerProfileOid(customerOid);
 
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             customerApi.mergeCustomer(firstCustomerOid, mergeRequest, null);
 
             // clean up this sample.
@@ -2017,8 +2219,61 @@ Retrieves customers from the account by matching the search value against most c
 
 ### Example
 
+```java
+package customer;
 
-(No example for this operation).
+import com.ultracart.admin.v2.CustomerApi;
+import com.ultracart.admin.v2.models.Customer;
+import com.ultracart.admin.v2.models.CustomersResponse;
+import com.ultracart.admin.v2.models.ResultSet;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class SearchCustomers {
+    /*
+        searchCustomers matches a single search value against most customer fields (email, name, company, phone, etc.).
+
+        searchString      - the value to search for.  The server rejects the call with "search_string is required" if omitted.
+        signupDtsStart    - optional, only return customers that signed up on or after this date
+        signupDtsEnd      - optional, only return customers that signed up on or before this date
+        limit / offset    - pagination.  limit defaults to 100 and may not exceed 200.  offset is zero based.
+        since, sort       - optional, see the UltraCart REST API documentation
+        expand            - optional, object expansion such as "billing,shipping"
+
+        Results come from a cache, so do not update a customer using these objects.  Re-query the customer with
+        getCustomer or getCustomerByEmail before making changes.
+
+        For complex queries on specific fields, use getCustomersByQuery instead.
+        This method is read only.
+     */
+    public static void execute() {
+        try {
+            CustomerApi customerApi = new CustomerApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            String searchString = "smith";
+            int limit = 50;
+            int offset = 0;
+            boolean more = true;
+
+            while (more) {
+                CustomersResponse apiResponse = customerApi.searchCustomers(searchString, null, null, limit, offset, null, null, "billing");
+
+                if (apiResponse.getCustomers() != null) {
+                    for (Customer customer : apiResponse.getCustomers()) {
+                        System.out.println(customer.getCustomerProfileOid() + "  " + customer.getEmail());
+                    }
+                }
+
+                ResultSet resultSet = apiResponse.getMetadata().getResultSet();
+                more = Boolean.TRUE.equals(resultSet.getMore());
+                offset = resultSet.getNextOffset() == null ? 0 : resultSet.getNextOffset();
+            }
+        } catch (ApiException e) {
+            System.err.println("An ApiException occurred.  Please review the following error:");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2081,7 +2336,7 @@ public class UpdateCustomer {
         try {
             int customerOid = CustomerFunctions.insertSampleCustomer();
 
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             // just want address fields.  see https://www.ultracart.com/api/#resource_customer.html for all expansion values
             String expand = "billing,shipping";
             Customer customer = customerApi.getCustomer(customerOid, expand).getCustomer();
@@ -2195,8 +2450,66 @@ Clears global unsubscribe, spam complaint and/or bounce suppression for a custom
 
 ### Example
 
+```java
+package customer;
 
-(No example for this operation).
+import com.ultracart.admin.v2.CustomerApi;
+import com.ultracart.admin.v2.models.CustomerEmailSuppressionRequest;
+import com.ultracart.admin.v2.models.CustomerEmailSuppressionResponse;
+import com.ultracart.admin.v2.models.CustomerEmailSuppressionResult;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateCustomerEmailSuppression {
+    /*
+        updateCustomerEmailSuppression clears email suppression for a customer so they can receive email again.
+        It is clear only.  It cannot set a suppression flag.
+
+        customerProfileOid - the customer to change.  Look it up with getCustomerByEmail or getCustomersByQuery.
+        suppressionChanges - a CustomerEmailSuppressionRequest:
+            clearGlobalUnsubscribe - clear the global unsubscribe flag (no-op if already clear)
+            clearSpamComplaint     - clear the spam complaint flag (no-op if already clear).  Requires a reason.
+            clearBounce            - clear bounce suppression for the address
+            consentSource          - how the customer gave consent: phone, email, chat, in_person, written, other
+            reason                 - justification, kept on the audit record.  Required when clearing a spam complaint.
+
+        Caveats:
+          This CHANGES DATA on the customer profile.  Only clear a suppression when the customer has asked you to.
+          Clearing does not subscribe the customer to any list.  Their existing list memberships become deliverable again.
+          If the flags were cleared but removing the suppression at the email service provider failed, the call still
+          succeeds and returns a warning.  Check getEspSuppressionRemoved() and getEspWarning().
+     */
+    public static void execute() {
+        try {
+            CustomerApi customerApi = new CustomerApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            // Replace with a real customer_profile_oid.  Find one with getCustomerByEmail.
+            int customerProfileOid = 123456789;
+
+            CustomerEmailSuppressionRequest suppressionChanges = new CustomerEmailSuppressionRequest()
+                    .clearGlobalUnsubscribe(true)
+                    .clearSpamComplaint(true)
+                    .clearBounce(false)
+                    .consentSource(CustomerEmailSuppressionRequest.ConsentSourceEnum.EMAIL)
+                    .reason("Customer emailed support and asked to receive our emails again.");
+
+            CustomerEmailSuppressionResponse apiResponse = customerApi.updateCustomerEmailSuppression(customerProfileOid, suppressionChanges);
+            CustomerEmailSuppressionResult result = apiResponse.getEmailSuppression();
+
+            System.out.println("Email: " + result.getEmail());
+            System.out.println("Global unsubscribe cleared: " + result.getGlobalUnsubscribeCleared());
+            System.out.println("Spam complaint cleared: " + result.getSpamComplaintCleared());
+            System.out.println("Bounce cleared: " + result.getBounceCleared());
+            System.out.println("ESP suppression removed: " + result.getEspSuppressionRemoved());
+            if (result.getEspWarning() != null) {
+                System.out.println("ESP warning: " + result.getEspWarning());
+            }
+        } catch (ApiException e) {
+            System.err.println("An ApiException occurred.  Please review the following error:");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2267,7 +2580,7 @@ public class UpdateWishListItem {
      */
     public static void execute() {
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // create a few items first.
             int firstItemOid = ItemFunctions.insertSampleItemAndGetOid();
@@ -2381,7 +2694,7 @@ public class ValidateEmailVerificationToken {
             Notice that GetEmailVerificationToken requires both the email and password.
          */
         try {
-            CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+            CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String email = "test@ultracart.com";
             String password = "squirrel";

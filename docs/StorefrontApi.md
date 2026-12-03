@@ -1399,8 +1399,9 @@ Enrolls a single real customer (by email) into the communication sequence.  A cu
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -1960,8 +1961,9 @@ Get email merchant specific editor values
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -2437,8 +2439,9 @@ Paginated, date-boundable journey of every flow/campaign step a customer moved t
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -2661,8 +2664,9 @@ Entry-hop resolver for the customer-journey screen (AP0). Returns the esp_custom
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -3734,8 +3738,9 @@ Get the review status of an email
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -3778,8 +3783,9 @@ Returns one entry per requested email, in the order requested, so a caller polli
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -4206,8 +4212,9 @@ Fetches and gunzips the full detail payload of one dispatch-log record (AP5 dril
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -4253,8 +4260,9 @@ Paginated per-step dispatch activity with 90-day depth (AP3/AP4). Rows are lean 
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters

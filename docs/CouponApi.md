@@ -56,7 +56,7 @@ public class DeleteCoupon {
     public static void execute() {
         System.out.println("--- " + DeleteCoupon.class.getSimpleName() + " ---");
         
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expand = null; // coupons do not have expansions.
         
         Coupon coupon = new Coupon();
@@ -153,7 +153,7 @@ public class DeleteCouponsByCode {
     public static void execute() {
         System.out.println("--- " + DeleteCouponsByCode.class.getSimpleName() + " ---");
 
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expand = null; // coupons do not have expansions.
 
         String merchantCode = UUID.randomUUID().toString().substring(0, 8);
@@ -252,7 +252,7 @@ public class DeleteCouponsByOid {
     public static void execute() {
         System.out.println("--- " + DeleteCouponsByOid.class.getSimpleName() + " ---");
 
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String expand = null; // coupons do not have expansions.
 
         String merchantCode = UUID.randomUUID().toString().substring(0, 8);
@@ -346,7 +346,7 @@ public class DoesCouponCodeExist {
         System.out.println("--- " + DoesCouponCodeExist.class.getSimpleName() + " ---");
 
         try {
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().substring(0, 8);
 
@@ -450,7 +450,7 @@ public class GenerateCouponCodes {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().substring(0, 8);
                 
@@ -553,7 +553,7 @@ public class GenerateOneTimeCodesByMerchantCode {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().substring(0, 8);
                 
@@ -658,7 +658,7 @@ public class GetAutoApply {
     public static void execute() {
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             // Get auto apply coupons information
             CouponAutoApplyConditions apiResponse = couponApi.getAutoApply();
@@ -736,7 +736,7 @@ import java.util.UUID;
 public class GetCoupon {
     public static void execute() {
         try {
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8);
             
@@ -831,7 +831,7 @@ import java.util.UUID;
 public class GetCouponByMerchantCode {
     public static void execute() {
         try {
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8);
             
@@ -964,7 +964,7 @@ public class GetCoupons {
      */
     public static List<Coupon> getCouponsChunk(int offset, int limit) throws ApiException {
         // Create coupon API instance using API key
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         
         // TODO: consider using getCouponsByQuery() as it does not require all search parameters
         String merchantCode = null;
@@ -1107,7 +1107,7 @@ public class GetCouponsByQuery {
      */
     public static List<Coupon> getCouponChunk(int offset, int limit) throws ApiException {
         // Create coupon API instance using API key
-        CouponApi couponApi = new CouponApi(Constants.API_KEY);
+        CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         
         CouponQuery query = new CouponQuery();
         query.setMerchantCode("10OFF"); // supports partial matching
@@ -1232,7 +1232,7 @@ public class InsertCoupon {
     public static void execute() {
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             // Create a new coupon
             Coupon coupon = new Coupon();
@@ -1329,7 +1329,7 @@ public class InsertCoupons {
         System.out.println("--- " + InsertCoupons.class.getSimpleName() + " ---");
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             Coupon coupon1 = new Coupon();
             coupon1.setMerchantCode("PennyOff");
@@ -1482,7 +1482,7 @@ public class UpdateAutoApply {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             // Create auto apply conditions
             CouponAutoApplyConditions autoApply = new CouponAutoApplyConditions();
@@ -1578,7 +1578,7 @@ public class UpdateCoupon {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8);
             
@@ -1674,7 +1674,7 @@ public class UpdateCoupons {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8);
             
@@ -1787,7 +1787,7 @@ public class UploadCouponCodes {
         
         try {
             // Create coupon API instance using API key
-            CouponApi couponApi = new CouponApi(Constants.API_KEY);
+            CouponApi couponApi = new CouponApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String merchantCode = UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8);
             

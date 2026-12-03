@@ -42,7 +42,7 @@ public class DeleteWebhook {
         * Returns status code 204 (No Content) on success
         */
 
-       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int webhookOid = 123456789; // call getWebhooks if you don't know this.
        webhookApi.deleteWebhook(webhookOid);
    }
@@ -113,7 +113,7 @@ public class DeleteWebhookByUrl {
         * Returns status code 204 (No Content) on success
         */
 
-       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String webhookUrl = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php";
        Webhook webhook = new Webhook();
@@ -164,8 +164,50 @@ Retrieves the available webhook event categories and events with backend-owned m
 
 ### Example
 
+```java
+package webhook;
 
-(No example for this operation).
+import com.ultracart.admin.v2.WebhookApi;
+import com.ultracart.admin.v2.models.WebhookEventCategoriesResponse;
+import com.ultracart.admin.v2.models.WebhookEventCategory;
+import com.ultracart.admin.v2.models.WebhookEventSubscription;
+import com.ultracart.admin.v2.util.ApiException;
+import common.Constants;
+
+public class GetWebhookEventCategories {
+    /*
+     * getWebhookEventCategories returns the catalog of webhook event categories and the events in each
+     * category, with their OIDs, names, descriptions, available expansions and flags.  The catalog is
+     * returned even if the merchant has no webhooks saved, so it is useful for building a "new webhook"
+     * screen or for finding the event names to use with insertWebhook.
+     *
+     * This call takes no parameters and is read-only.
+     */
+    public static void execute() {
+        System.out.println("--- " + GetWebhookEventCategories.class.getSimpleName() + " ---");
+
+        try {
+            WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
+
+            WebhookEventCategoriesResponse apiResponse = webhookApi.getWebhookEventCategories();
+
+            for (WebhookEventCategory eventCategory : apiResponse.getEventCategories()) {
+                System.out.println("Category: " + eventCategory.getEventCategory());
+                System.out.println("  available expansions: " + (eventCategory.getAvailableExpansions() == null ? "" : String.join(", ", eventCategory.getAvailableExpansions())));
+                if (eventCategory.getEvents() != null) {
+                    for (WebhookEventSubscription event : eventCategory.getEvents()) {
+                        System.out.println("  " + event.getEventName() + ": " + event.getEventDescription());
+                    }
+                }
+            }
+        } catch (ApiException ex) {
+            System.out.println("Error: " + ex.getMessage());
+            System.out.println(ex.getResponseBody());
+            ex.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -221,7 +263,7 @@ public class GetWebhookLog {
         * if needed.
         */
 
-       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        int webhookOid = 123456789; // call getWebhooks if you don't know this.
        String requestId = "987654321";  // call getWebhookLogSummaries if you don't know this.
@@ -335,7 +377,7 @@ public class GetWebhookLogSummaries {
    }
 
    public static void execute() {
-       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+       WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        
        List<WebhookLogSummary> summaries = new ArrayList<WebhookLogSummary>();
 
@@ -459,7 +501,7 @@ public class GetWebhooks {
   }
 
   public static void execute() {
-    WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+    WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     List<Webhook> webhooks = new ArrayList<>();
 
@@ -573,7 +615,7 @@ public class InsertWebhook {
          * Possible Errors:
          */
 
-        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         Webhook webhook = new Webhook();
         webhook.setWebhookUrl("https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php");  // Must be HTTPS if customer related information is being delivered.
@@ -700,7 +742,7 @@ public class ResendEvent {
          * You will need the webhook_oid to call this method.  Call getWebhooks() if you don't know your oid.
          */
 
-        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         int webhookOid = 123456789; // call getWebhooks if you don't know this.
         String eventName = "item_update"; // or "order_create", but for this sample, we want all items.
@@ -785,7 +827,7 @@ public class UpdateWebhook {
          * For this example, we are just updating the basic password.
          */
 
-        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY);
+        WebhookApi webhookApi = new WebhookApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // you should have stored this when you created the webhook.  If you don't know it, call getWebhooks and iterate through
         // them to find you target webhook (add useful comments to each webhook really helps in this endeavor) and get the

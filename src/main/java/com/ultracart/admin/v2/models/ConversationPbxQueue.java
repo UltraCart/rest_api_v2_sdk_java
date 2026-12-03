@@ -270,6 +270,10 @@ public class ConversationPbxQueue {
   @SerializedName(SERIALIZED_NAME_RECORD_CALL)
   private Boolean recordCall;
 
+  public static final String SERIALIZED_NAME_RING_ALL_AVAILABLE_AGENTS = "ring_all_available_agents";
+  @SerializedName(SERIALIZED_NAME_RING_ALL_AVAILABLE_AGENTS)
+  private Boolean ringAllAvailableAgents;
+
   public static final String SERIALIZED_NAME_SAY = "say";
   @SerializedName(SERIALIZED_NAME_SAY)
   private String say;
@@ -1073,6 +1077,29 @@ public class ConversationPbxQueue {
   }
 
 
+  public ConversationPbxQueue ringAllAvailableAgents(Boolean ringAllAvailableAgents) {
+    
+    this.ringAllAvailableAgents = ringAllAvailableAgents;
+    return this;
+  }
+
+   /**
+   * If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.
+   * @return ringAllAvailableAgents
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.")
+
+  public Boolean getRingAllAvailableAgents() {
+    return ringAllAvailableAgents;
+  }
+
+
+  public void setRingAllAvailableAgents(Boolean ringAllAvailableAgents) {
+    this.ringAllAvailableAgents = ringAllAvailableAgents;
+  }
+
+
   public ConversationPbxQueue say(String say) {
     
     this.say = say;
@@ -1344,6 +1371,7 @@ public class ConversationPbxQueue {
         Objects.equals(this.noAgentAvailableSayVoice, conversationPbxQueue.noAgentAvailableSayVoice) &&
         Objects.equals(this.playAudioUuid, conversationPbxQueue.playAudioUuid) &&
         Objects.equals(this.recordCall, conversationPbxQueue.recordCall) &&
+        Objects.equals(this.ringAllAvailableAgents, conversationPbxQueue.ringAllAvailableAgents) &&
         Objects.equals(this.say, conversationPbxQueue.say) &&
         Objects.equals(this.sayVoice, conversationPbxQueue.sayVoice) &&
         Objects.equals(this.twilioTaskrouterWorkflowSid, conversationPbxQueue.twilioTaskrouterWorkflowSid) &&
@@ -1358,7 +1386,7 @@ public class ConversationPbxQueue {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aiPriority, aiSummaryEnabled, aiSummaryInstructions, aiTimeoutSeconds, announceQueuePosition, automaticCoachAgentUuid, callbackAnnounceAudioUuid, callbackAnnounceSay, callbackConfirmAudioUuid, callbackConfirmSay, callbackEnabled, callbackHoursOnly, callbackMaxAttempts, callbackMaxOffers, callbackMaxPending, callbackOfferAfterSeconds, callbackOfferIntervalSeconds, callbackRetryDelaySeconds, contextMerchantId, conversationPbxQueueUuid, conversationVoicemailMailboxUuid, holdConversationPbxAudioUuid, maxHoldSeconds, members, merchantId, name, noAgentAvailablePlayAudioUuid, noAgentAvailableSay, noAgentAvailableSayVoice, playAudioUuid, recordCall, say, sayVoice, twilioTaskrouterWorkflowSid, twilioWorkspaceQueueSid, voicemail, waitCriticalSeconds, waitWarningSeconds, wrapUpSeconds, zohoDeskDepartmentId, zohoDeskTicketEnabled);
+    return Objects.hash(aiPriority, aiSummaryEnabled, aiSummaryInstructions, aiTimeoutSeconds, announceQueuePosition, automaticCoachAgentUuid, callbackAnnounceAudioUuid, callbackAnnounceSay, callbackConfirmAudioUuid, callbackConfirmSay, callbackEnabled, callbackHoursOnly, callbackMaxAttempts, callbackMaxOffers, callbackMaxPending, callbackOfferAfterSeconds, callbackOfferIntervalSeconds, callbackRetryDelaySeconds, contextMerchantId, conversationPbxQueueUuid, conversationVoicemailMailboxUuid, holdConversationPbxAudioUuid, maxHoldSeconds, members, merchantId, name, noAgentAvailablePlayAudioUuid, noAgentAvailableSay, noAgentAvailableSayVoice, playAudioUuid, recordCall, ringAllAvailableAgents, say, sayVoice, twilioTaskrouterWorkflowSid, twilioWorkspaceQueueSid, voicemail, waitCriticalSeconds, waitWarningSeconds, wrapUpSeconds, zohoDeskDepartmentId, zohoDeskTicketEnabled);
   }
 
   @Override
@@ -1396,6 +1424,7 @@ public class ConversationPbxQueue {
     sb.append("    noAgentAvailableSayVoice: ").append(toIndentedString(noAgentAvailableSayVoice)).append("\n");
     sb.append("    playAudioUuid: ").append(toIndentedString(playAudioUuid)).append("\n");
     sb.append("    recordCall: ").append(toIndentedString(recordCall)).append("\n");
+    sb.append("    ringAllAvailableAgents: ").append(toIndentedString(ringAllAvailableAgents)).append("\n");
     sb.append("    say: ").append(toIndentedString(say)).append("\n");
     sb.append("    sayVoice: ").append(toIndentedString(sayVoice)).append("\n");
     sb.append("    twilioTaskrouterWorkflowSid: ").append(toIndentedString(twilioTaskrouterWorkflowSid)).append("\n");
@@ -1459,6 +1488,7 @@ public class ConversationPbxQueue {
     openapiFields.add("no_agent_available_say_voice");
     openapiFields.add("play_audio_uuid");
     openapiFields.add("record_call");
+    openapiFields.add("ring_all_available_agents");
     openapiFields.add("say");
     openapiFields.add("say_voice");
     openapiFields.add("twilio_taskrouter_workflow_sid");

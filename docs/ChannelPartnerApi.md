@@ -85,7 +85,7 @@ public class CancelOrderByChannelPartnerOrderId {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             String channelPartnerOrderId = "BLAH-BLAH-123";
             ChannelPartnerCancelResponse cancelResult = channelPartnerApi.cancelOrderByChannelPartnerOrderId(channelPartnerOrderId);
@@ -198,7 +198,7 @@ public class CancelOrderByUltraCartOrderId {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             String ultracartOrderId = "DEMO-12345678980";
             ChannelPartnerCancelResponse cancelResult = channelPartnerApi.cancelOrderByUltraCartOrderId(ultracartOrderId);
@@ -271,7 +271,7 @@ public class DeleteChannelPartnerShipToPreference {
 
    Possible Errors:
    Attempting to interact with a channel partner other than the one tied to your API Key:
-      "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+      "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
    Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
   */
   public static void execute() {
@@ -279,10 +279,10 @@ public class DeleteChannelPartnerShipToPreference {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
       int channelPartnerShiptoPreferenceOid = 67890; // you will usually get this by calling getChannelPartnerShipToPreferences()
-      int channelPartnerOid = 12345;
+      int channelPartnerOid = 18413;
 
       channelPartnerApi.deleteChannelPartnerShipToPreference(channelPartnerOid, channelPartnerShiptoPreferenceOid);
       System.out.println("Channel partner ship to preference deleted successfully");
@@ -365,7 +365,7 @@ public class EstimateShippingForChannelPartnerOrder {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
       ChannelPartnerOrder order = new ChannelPartnerOrder();
       order.setChannelPartnerOrderId("widget-1245-abc-1");
@@ -507,7 +507,7 @@ public class EstimateTaxForChannelPartnerOrder {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
       ChannelPartnerOrder order = new ChannelPartnerOrder();
       order.setChannelPartnerOrderId("widget-1245-abc-1");
@@ -629,7 +629,7 @@ public class GetChannelPartnerOrder {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             // The expansion variable instructs UltraCart how much information to return.  The order object is large and
             // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -734,7 +734,7 @@ public class GetChannelPartnerOrderByChannelPartnerOrderId {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             // The expansion variable instructs UltraCart how much information to return.  The order object is large and
             // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -839,7 +839,7 @@ public class GetChannelPartnerReasonCodes {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             ChanelPartnerReasonCodesResponse apiResponse = channelPartnerApi.getChannelPartnerReasonCodes(18413);
 
@@ -918,7 +918,7 @@ public class GetChannelPartnerShipToPreference {
 
      Possible Errors:
      Attempting to interact with a channel partner other than the one tied to your API Key:
-        "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+        "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
      Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
      Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
     */
@@ -927,9 +927,9 @@ public class GetChannelPartnerShipToPreference {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
-            int channelPartnerOid = 12345;
+            int channelPartnerOid = 18413;
             int channelPartnerShiptoPreferenceOid = 67890;
 
             ChannelPartnerShipToPreferenceResponse apiResponse = channelPartnerApi.getChannelPartnerShipToPreference(channelPartnerOid, channelPartnerShiptoPreferenceOid);
@@ -1009,7 +1009,7 @@ public class GetChannelPartnerShipToPreferences {
 
    Possible Errors:
    Attempting to interact with a channel partner other than the one tied to your API Key:
-      "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+      "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
    Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
   */
   public static void execute() {
@@ -1017,9 +1017,9 @@ public class GetChannelPartnerShipToPreferences {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
-      int channelPartnerOid = 12345;
+      int channelPartnerOid = 18413;
       ChannelPartnerShipToPreferencesResponse apiResponse = channelPartnerApi.getChannelPartnerShipToPreferences(channelPartnerOid);
 
       if (apiResponse.getError() != null) {
@@ -1102,7 +1102,7 @@ public class GetChannelPartners {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
       ChannelPartnersResponse apiResponse = channelPartnerApi.getChannelPartners();
 
       if (apiResponse.getError() != null) {
@@ -1187,7 +1187,7 @@ public class ImportChannelPartnerOrder {
 
     try {
       // Create channel partner API instance using API key
-      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+      ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
       // NOTICE:
       // The real difficulty with using this API is the hosted fields requirement for credit card information.
@@ -1581,7 +1581,7 @@ public class InsertChannelPartnerShipToPreference {
 
      Possible Errors:
      Attempting to interact with a channel partner other than the one tied to your API Key:
-        "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+        "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
      Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
     */
     public static void execute() {
@@ -1589,9 +1589,9 @@ public class InsertChannelPartnerShipToPreference {
 
         try {
             // Create channel partner API instance using API key
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
-            int channelPartnerOid = 12345;
+            int channelPartnerOid = 18413;
 
             ChannelPartnerShipToPreference preference = new ChannelPartnerShipToPreference();
             preference.setChannelPartnerOid(channelPartnerOid);
@@ -1696,7 +1696,7 @@ public class RefundChannelPartnerOrder {
     public static void execute() {
         try {
             // Create channel partner API instance
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
             // For a comment on this expansion, see getChannelPartnerOrder sample.
             String expansion = "item,summary,shipping";
@@ -1838,13 +1838,13 @@ public class UpdateChannelPartnerShipToPreference {
      *
      * Possible Errors:
      * Attempting to interact with a channel partner other than the one tied to your API Key:
-     *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+     *    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
      * Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
      */
     public static void execute() {
         try {
-            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY);
-            int channelPartnerOid = 12345;
+            ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(common.Constants.CHANNEL_PARTNER_API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+            int channelPartnerOid = 18413;
             int channelPartnerShipToPreferenceOid = 67890;
 
             ChannelPartnerShipToPreferenceResponse apiResponse = channelPartnerApi.getChannelPartnerShipToPreference(

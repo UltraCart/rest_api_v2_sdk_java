@@ -164339,6 +164339,7 @@ components:
           max_hold_seconds: 2
           ai_summary_instructions: ai_summary_instructions
           callback_enabled: true
+          ring_all_available_agents: true
           say: say
           callback_max_attempts: 5
           ai_priority: neutral
@@ -164386,6 +164387,7 @@ components:
           max_hold_seconds: 2
           ai_summary_instructions: ai_summary_instructions
           callback_enabled: true
+          ring_all_available_agents: true
           say: say
           callback_max_attempts: 5
           ai_priority: neutral
@@ -183341,6 +183343,7 @@ components:
         max_hold_seconds: 2
         ai_summary_instructions: ai_summary_instructions
         callback_enabled: true
+        ring_all_available_agents: true
         say: say
         callback_max_attempts: 5
         ai_priority: neutral
@@ -183480,6 +183483,12 @@ components:
         record_call:
           description: "If true, any calls in this queue are recorded"
           type: boolean
+        ring_all_available_agents:
+          description: "If true, a call to this queue rings every available agent\
+            \ at the same time and the first to answer gets it. If false, agents are\
+            \ offered the call one at a time, longest idle first. Not allowed on a\
+            \ queue with an AI agent."
+          type: boolean
         say:
           description: Say text when a customer enters queue
           type: string
@@ -183599,6 +183608,7 @@ components:
           max_hold_seconds: 2
           ai_summary_instructions: ai_summary_instructions
           callback_enabled: true
+          ring_all_available_agents: true
           say: say
           callback_max_attempts: 5
           ai_priority: neutral
@@ -183671,6 +183681,7 @@ components:
           max_hold_seconds: 2
           ai_summary_instructions: ai_summary_instructions
           callback_enabled: true
+          ring_all_available_agents: true
           say: say
           callback_max_attempts: 5
           ai_priority: neutral
@@ -183718,6 +183729,7 @@ components:
           max_hold_seconds: 2
           ai_summary_instructions: ai_summary_instructions
           callback_enabled: true
+          ring_all_available_agents: true
           say: say
           callback_max_attempts: 5
           ai_priority: neutral

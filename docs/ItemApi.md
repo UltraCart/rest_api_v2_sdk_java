@@ -45,8 +45,38 @@ Removes every gated access code currently configured for the item.
 
 ### Example
 
+```java
+package item;
 
-(No example for this operation).
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.BaseResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class DeleteAllGatedCodes {
+    /*
+     * Delete every gated access code configured for an item.
+     *
+     * This call changes data and cannot be undone: all of the item's codes are removed at once.
+     * If you only want to remove some codes, use deleteGatedCode() or replaceGatedCodes() instead.
+     *
+     * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+     * call ItemApi.getItemByMerchantItemId() and read item.getMerchantItemOid() from the result.
+     */
+    public static void execute() {
+        ItemApi itemApi = new ItemApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        try {
+            BaseResponse apiResponse = itemApi.deleteAllGatedCodes(merchantItemOid);
+            System.out.println(apiResponse);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ItemApi#deleteAllGatedCodes");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -146,8 +176,41 @@ Delete a specific gated access code by its OID.
 
 ### Example
 
+```java
+package item;
 
-(No example for this operation).
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.BaseResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class DeleteGatedCode {
+    /*
+     * Delete a single gated access code from an item by its oid.
+     *
+     * This call changes data: the code is removed and customers can no longer use it at checkout.
+     *
+     * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+     * call ItemApi.getItemByMerchantItemId() and read item.getMerchantItemOid() from the result.
+     *
+     * merchantItemGatedCodeOid identifies the code.  Call ItemApi.getGatedCodes() to list the codes
+     * for an item and read getMerchantItemGatedCodeOid() from the one you want to remove.
+     */
+    public static void execute() {
+        ItemApi itemApi = new ItemApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int merchantItemOid = 794919; // Baseball1 on the DEMO account
+        int merchantItemGatedCodeOid = 6; // from getGatedCodes()
+
+        try {
+            BaseResponse apiResponse = itemApi.deleteGatedCode(merchantItemOid, merchantItemGatedCodeOid);
+            System.out.println(apiResponse);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ItemApi#deleteGatedCode");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -262,7 +325,7 @@ public class DeleteReview {
     *
     */
    public static void execute() throws ApiException {
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int merchantItemOid = 123456;
        int reviewOid = 987654;
        itemApi.deleteReview(reviewOid, merchantItemOid);
@@ -310,8 +373,55 @@ Returns randomly generated codes using a profanity-safe charset (vowel-free, 0/1
 
 ### Example
 
+```java
+package item;
 
-(No example for this operation).
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.ItemGatedCode;
+import com.ultracart.admin.v2.models.ItemGatedCodesResponse;
+import com.ultracart.admin.v2.models.ItemGenerateGatedCodesRequest;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class GenerateGatedCodes {
+    /*
+     * Generate a batch of random gated access codes for an item.
+     *
+     * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+     * The codes use a profanity-safe character set (no vowels, no 0 or 1).
+     *
+     * IMPORTANT: the generated codes are NOT saved.  To commit them, pass them to replaceGatedCodes()
+     * (PUT, replaces the full list) or insertGatedCode() (POST, one code at a time).
+     *
+     * ItemGenerateGatedCodesRequest fields:
+     *   count                   number of codes to generate (1-1000)
+     *   length                  length of each code (8-32)
+     *   additionalExistingCodes optional list of codes to also dedupe against (for example, an unsaved draft)
+     *
+     * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+     * call ItemApi.getItemByMerchantItemId() and read item.getMerchantItemOid() from the result.
+     */
+    public static void execute() {
+        ItemApi itemApi = new ItemApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        ItemGenerateGatedCodesRequest generateRequest = new ItemGenerateGatedCodesRequest();
+        generateRequest.setCount(10);
+        generateRequest.setLength(12);
+
+        try {
+            ItemGatedCodesResponse apiResponse = itemApi.generateGatedCodes(merchantItemOid, generateRequest);
+
+            for (ItemGatedCode gatedCode : apiResponse.getGatedCodes()) {
+                System.out.println(gatedCode.getCode());
+            }
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ItemApi#generateGatedCodes");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -370,7 +480,7 @@ public class GetDigitalItem {
    public static void execute() {
        try {
            int digitalItemOid = ItemFunctions.insertSampleDigitalItem(null);
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
            ItemDigitalItemResponse apiResponse = itemApi.getDigitalItem(digitalItemOid);
            ItemDigitalItem digitalItem = apiResponse.getDigitalItem();
 
@@ -447,7 +557,7 @@ public class GetDigitalItems {
             */
 
            int digitalItemOid = ItemFunctions.insertSampleDigitalItem(null);
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            int limit = 100;
            int offset = 0;
@@ -539,7 +649,7 @@ public class GetDigitalItemsByExternalId {
            String externalId = UUID.randomUUID().toString().replace("-", "");
            System.out.println("My external id is " + externalId);
            int digitalItemOid = ItemFunctions.insertSampleDigitalItem(externalId);
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
            ItemDigitalItemsResponse apiResponse = itemApi.getDigitalItemsByExternalId(externalId);
            List<ItemDigitalItem> digitalItems = apiResponse.getDigitalItems();
 
@@ -596,8 +706,44 @@ Retrieve all unredeemed gated access codes configured for an item.
 
 ### Example
 
+```java
+package item;
 
-(No example for this operation).
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.ItemGatedCode;
+import com.ultracart.admin.v2.models.ItemGatedCodesResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class GetGatedCodes {
+    /*
+     * Retrieve all unredeemed gated access codes configured for an item.
+     *
+     * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+     * This call is read-only.
+     *
+     * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+     * call ItemApi.getItemByMerchantItemId() and read item.getMerchantItemOid() from the result.
+     *
+     * Each ItemGatedCode contains: code, created_dts, merchant_item_gated_code_oid, merchant_item_oid
+     */
+    public static void execute() {
+        ItemApi itemApi = new ItemApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        try {
+            ItemGatedCodesResponse apiResponse = itemApi.getGatedCodes(merchantItemOid);
+
+            for (ItemGatedCode gatedCode : apiResponse.getGatedCodes()) {
+                System.out.println(gatedCode);
+            }
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ItemApi#getGatedCodes");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -640,7 +786,43 @@ Retrieve a list of item inventories.  This method may be called once every 15 mi
 ### Example
 
 ```java
+package item;
 
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.ItemInventorySnapshot;
+import com.ultracart.admin.v2.models.ItemInventorySnapshotResponse;
+import com.ultracart.admin.v2.util.ApiException;
+import common.Constants;
+
+public class GetInventorySnapshot {
+    /*
+     * Retrieves a snapshot of inventory levels for all items in the account.
+     * Each entry contains the merchant item id and its inventory level per distribution center.
+     *
+     * Caveat: this method may be called once every 15 minutes. Calling it more often
+     * than that will result in a 429 (Too Many Requests) response.
+     *
+     * This call takes no parameters and is read-only.
+     */
+    public static void execute() {
+        System.out.println("--- " + GetInventorySnapshot.class.getSimpleName() + " ---");
+
+        try {
+            ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
+
+            ItemInventorySnapshotResponse snapshotResponse = itemApi.getInventorySnapshot();
+
+            for (ItemInventorySnapshot inventory : snapshotResponse.getInventories()) {
+                System.out.println(inventory);
+            }
+        } catch (ApiException ex) {
+            System.out.println("An ApiException occurred. Please review the following error:");
+            System.out.println(ex.getMessage());
+            System.out.println(ex.getResponseBody());
+            ex.printStackTrace();
+        }
+    }
+}
 ```
 
 
@@ -695,9 +877,9 @@ import java.util.List;
 public class GetItem {
    public static void execute() {
        try {
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
            int itemOid = ItemFunctions.insertSampleItemAndGetOid();
-           CustomerApi customerApi = new CustomerApi(Constants.API_KEY);
+           CustomerApi customerApi = new CustomerApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            String itemId = itemApi.getItem(itemOid, null, false).getItem().getMerchantItemId();
            
@@ -796,7 +978,7 @@ public class GetItemByMerchantItemId {
 
     try {
       String itemId = ItemFunctions.insertSampleItem();
-      ItemApi itemApi = new ItemApi(Constants.API_KEY);
+      ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
       // The real devil in the getItem calls is the expansion, making sure you return everything you need without
       // returning everything since these objects are extremely large.
@@ -934,7 +1116,7 @@ public class GetItems {
         * If you provide neither of these values, all items are returned.
         */
 
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        List<Item> items = new ArrayList<>();
        
        int iteration = 1;
@@ -1062,7 +1244,7 @@ public class GetPricingTiers {
     /// Execute method containing all business logic
     /// </summary>
     public static void execute() {
-        ItemApi itemApi = new ItemApi(Constants.API_KEY);
+        ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             /*
@@ -1153,7 +1335,7 @@ public class GetReview {
         * ItemApi.GetReviews() to get all reviews where you can then grab the oid from an item.
         */
 
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int merchantItemOid = 123456;
        int reviewOid = 987654;
        ItemReviewResponse apiResponse = itemApi.getReview(reviewOid, merchantItemOid);
@@ -1235,7 +1417,7 @@ public class GetReviews {
         * ItemApi.GetItemByMerchantItemId() to retrieve the item, and then it's oid item.MerchantItemOid
         */
 
-       ItemApi itemApi = new ItemApi(Constants.API_KEY);
+       ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
        int merchantItemOid = 123456;
        ItemReviewsResponse apiResponse = itemApi.getReviews(merchantItemOid);
 
@@ -1325,7 +1507,7 @@ public class GetUnassociatedDigitalItems {
             */
 
            int digitalItemOid = ItemFunctions.insertSampleDigitalItem(null); // create an item that will be unassociated.
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            int limit = 100;
            int offset = 0;
@@ -1457,8 +1639,45 @@ Insert a single gated access code; the server assigns the OID and created_dts.
 
 ### Example
 
+```java
+package item;
 
-(No example for this operation).
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.ItemGatedCode;
+import com.ultracart.admin.v2.models.ItemGatedCodeResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class InsertGatedCode {
+    /*
+     * Add a single gated access code to an item.
+     *
+     * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+     * The server assigns merchant_item_gated_code_oid and created_dts, so only the code itself is needed.
+     * This call changes data: the new code is saved on the item immediately.
+     *
+     * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+     * call ItemApi.getItemByMerchantItemId() and read item.getMerchantItemOid() from the result.
+     *
+     * Need random codes?  See GenerateGatedCodes.java.
+     */
+    public static void execute() {
+        ItemApi itemApi = new ItemApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        ItemGatedCode gatedCode = new ItemGatedCode();
+        gatedCode.setCode("SAMPLECODE123");
+
+        try {
+            ItemGatedCodeResponse apiResponse = itemApi.insertGatedCode(merchantItemOid, gatedCode);
+            System.out.println(apiResponse.getGatedCode());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ItemApi#insertGatedCode");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1581,7 +1800,7 @@ public class InsertReview {
            System.out.println("<pre>");
            String itemId = ItemFunctions.insertSampleItem();
            System.out.println("</pre>");
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            String expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
            // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html
@@ -1596,8 +1815,8 @@ public class InsertReview {
            // We're using a review template from our development system and it will not work for you.
            // Once you have a review template, update your item either via our gui or the rest api.
            // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
-           // Since we're using a sample item we just created above (line 17), we'll update via the rest api.
-           // The rest api requires the review template oid, which is found on the template screen (url on line 25 above)
+           // Since we're using a sample item we just created above, we'll update via the rest api.
+           // The rest api requires the review template oid, which is found on the template screen (url above)
 
            int reviewTemplateOid = 402;
            ItemReviews reviews = new ItemReviews();
@@ -1710,7 +1929,7 @@ public class InsertUpdateItemContentAttribute {
             Success will return back a status code of 204 (No Content)
         */
 
-        ItemApi itemApi = new ItemApi(Constants.API_KEY);
+        ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         int merchantItemOid = 12345;
 
         ItemContentAttribute attribute = new ItemContentAttribute();
@@ -1763,8 +1982,53 @@ Existing codes not present in the request body are deleted. New codes are insert
 
 ### Example
 
+```java
+package item;
 
-(No example for this operation).
+import com.ultracart.admin.v2.ItemApi;
+import com.ultracart.admin.v2.models.ItemGatedCode;
+import com.ultracart.admin.v2.models.ItemGatedCodesRequest;
+import com.ultracart.admin.v2.models.ItemGatedCodesResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class ReplaceGatedCodes {
+    /*
+     * Replace the full list of gated access codes for an item.
+     *
+     * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+     * This call changes data:
+     *   - existing codes that are not in the request are DELETED
+     *   - new codes are inserted
+     *   - unchanged codes keep their merchant_item_gated_code_oid and created_dts
+     *
+     * To add codes without losing the current ones, call getGatedCodes() first and include those codes
+     * in the request.  To create random codes, see GenerateGatedCodes.java.
+     *
+     * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+     * call ItemApi.getItemByMerchantItemId() and read item.getMerchantItemOid() from the result.
+     */
+    public static void execute() {
+        ItemApi itemApi = new ItemApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+        ItemGatedCodesRequest gatedCodesRequest = new ItemGatedCodesRequest();
+        gatedCodesRequest.addGatedCodesItem(new ItemGatedCode().code("SAMPLECODE123"));
+        gatedCodesRequest.addGatedCodesItem(new ItemGatedCode().code("SAMPLECODE456"));
+
+        try {
+            ItemGatedCodesResponse apiResponse = itemApi.replaceGatedCodes(merchantItemOid, gatedCodesRequest);
+
+            for (ItemGatedCode gatedCode : apiResponse.getGatedCodes()) {
+                System.out.println(gatedCode);
+            }
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ItemApi#replaceGatedCodes");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1821,7 +2085,7 @@ public class UpdateDigitalItem {
        try {
            int digitalItemOid = ItemFunctions.insertSampleDigitalItem(null);
 
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
            ItemDigitalItemResponse apiResponse = itemApi.getDigitalItem(digitalItemOid);
            ItemDigitalItem digitalItem = apiResponse.getDigitalItem();
 
@@ -1899,7 +2163,7 @@ public class UpdateItem {
        try {
            String itemId = ItemFunctions.insertSampleItem();
 
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            // See one of the getItem or getItems samples for possible expansion values
            // See also: https://www.ultracart.com/api/#resource_item.html
@@ -1993,7 +2257,7 @@ public class UpdateItems {
            String itemId1 = ItemFunctions.insertSampleItem();
            String itemId2 = ItemFunctions.insertSampleItem();
 
-           ItemApi itemApi = new ItemApi(Constants.API_KEY);
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
            // See one of the getItem or getItems samples for possible expansion values 
            // See also: https://www.ultracart.com/api/#resource_item.html
@@ -2084,7 +2348,7 @@ public class UpdateReview {
            int merchantItemOid = 99998888; // if you don't know your oid, call GetItemByMerchantItemId() to get your item, then get the oid.
            int reviewOid = 123456; // this is the particular oid you wish to update.
 
-           ItemApi itemApi = new ItemApi(Constants.API_KEY); // convenience function for getting an api handle.
+           ItemApi itemApi = new ItemApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE); // convenience function for getting an api handle.
            ItemReview review = itemApi.getReview(merchantItemOid, reviewOid).getReview();
 
            // You will need to know what your product review looks like.

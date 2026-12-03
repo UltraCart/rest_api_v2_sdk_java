@@ -37,8 +37,53 @@ Attempts to rebill an auto order using the payment information already on the or
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class AttemptAutoOrderRebill {
+    /*
+     * attemptAutoOrderRebill attempts to rebill an auto order right now, using the payment information already
+     * on the original order.  This is typically used after a rebill failed (for example a declined card) and the
+     * customer has since resolved the problem.
+     *
+     * WARNING: this charges the customer.  It creates a rebill order when the charge succeeds.
+     *
+     * The attempt is refused if the auto order is scheduled to charge within the next five minutes, or if it was
+     * already billed within the last 24 hours.  Both rules guard against double charging.
+     * The call runs synchronously and may take some time while the payment gateway is contacted.
+     * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+     * failure_reason on the response to learn what happened.
+     *
+     * If the card needs to be replaced first, see updateAutoOrderPayment (which can also attempt the rebill).
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+        try {
+            AutoOrderRebillResponse apiResponse = autoOrderApi.attemptAutoOrderRebill(autoOrderOid, expand);
+
+            System.out.println("Rebill attempted: " + apiResponse.getRebillAttempted());
+            System.out.println("Rebill success: " + apiResponse.getRebillSuccess());
+            if (Boolean.TRUE.equals(apiResponse.getRebillSuccess())) {
+                System.out.println("Rebill order id: " + apiResponse.getRebillOrderId());
+            } else {
+                System.out.println("Failure reason: " + apiResponse.getFailureReason());
+            }
+            System.out.println(apiResponse.getAutoOrder());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#attemptAutoOrderRebill");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -89,7 +134,7 @@ import com.ultracart.admin.v2.models.*;
 import com.ultracart.admin.v2.util.ApiException;
 
 // NOTE: requires rest-sdk version that ships cancelAutoOrderItemByReferenceOrderId.
-// At the time this sample was written Maven Central only had 4.1.13 — a newer publish is required.
+// At the time this sample was written Maven Central only had 4.1.13; a newer publish is required.
 public class CancelAutoOrderItemByReferenceOrderId {
     /*
      * Cancel a single item on an auto order, identified by the reference (original) order id
@@ -97,7 +142,7 @@ public class CancelAutoOrderItemByReferenceOrderId {
      * you know the original UltraCart order id rather than the auto_order_oid.
      */
     public static void execute() {
-        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY);
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         String referenceOrderId = "DEMO-12345678"; // the UltraCart order id that placed the auto order
         String originalItemId   = "ITEM001";       // the merchant item id on that original order
@@ -185,7 +230,7 @@ public class ConsolidateAutoOrders {
 
     try {
       // Create auto order API instance using API key
-      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
       String expand = "items,items.future_schedules,original_order,rebill_orders"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
 
@@ -275,7 +320,7 @@ public class EstablishAutoOrderByReferenceOrderId {
 
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String expand = "items,items.future_schedules,original_order,rebill_orders"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
 
@@ -366,7 +411,7 @@ public class GetAutoOrder {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             String expand = "items,items.future_schedules,original_order,rebill_orders"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
             int autoOrderOid = 123456789; // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
@@ -503,7 +548,7 @@ public class GetAutoOrderByCode {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             String expand = "items,items.future_schedules,original_order,rebill_orders"; // contact us if you're unsure what you need
             String code = "RT2A9CBSX9";
@@ -634,7 +679,7 @@ public class GetAutoOrderByReferenceOrderId {
 
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String expand =
                 "items,items.future_schedules,original_order,rebill_orders"; // contact us if you're unsure what you need
@@ -693,8 +738,43 @@ Retrieves auto order cancel reasons.
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.AutoOrderCancelReason;
+import com.ultracart.admin.v2.models.AutoOrderCancelReasonsResponse;
+import com.ultracart.admin.v2.util.ApiException;
+import common.Constants;
+
+public class GetAutoOrderCancelReasons {
+    /*
+     * Retrieves the list of cancel reasons that can be presented to customers when
+     * cancelling an auto order (e.g., in MyAccount). Each reason includes the reason
+     * text, an optional MyAccount alternate description, and whether the reason is
+     * visible in MyAccount.
+     *
+     * This call takes no parameters and is read-only.
+     */
+    public static void execute() {
+        System.out.println("--- " + GetAutoOrderCancelReasons.class.getSimpleName() + " ---");
+
+        try {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
+
+            AutoOrderCancelReasonsResponse response = autoOrderApi.getAutoOrderCancelReasons();
+
+            for (AutoOrderCancelReason cancelReason : response.getCancelReasons()) {
+                System.out.println(cancelReason);
+            }
+        } catch (ApiException ex) {
+            System.out.println("Error: " + ex.getMessage());
+            System.out.println(ex.getResponseBody());
+            ex.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -733,8 +813,44 @@ Retrieves email delivery records associated with the specified auto order.
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+import java.util.List;
+
+public class GetAutoOrderEmails {
+    /*
+     * getAutoOrderEmails retrieves the email delivery records associated with an auto order.
+     * Each record describes one email sent for the auto order: the recipient, subject, send date and
+     * delivery details (delivered, opened, clicked, bounced or skipped, with the reason when available).
+     *
+     * This call is read-only.
+     *
+     * auto_order_oid: the unique identifier of the auto order.  Use getAutoOrdersByQuery or getAutoOrder to find it.
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        int autoOrderOid = 8516476; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+        try {
+            AutoOrderEmailsResponse apiResponse = autoOrderApi.getAutoOrderEmails(autoOrderOid);
+            List<AutoOrderEmail> emails = apiResponse.getEmails();
+
+            for (AutoOrderEmail email : emails) {
+                System.out.println(email);
+            }
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#getAutoOrderEmails");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -794,7 +910,7 @@ public class GetAutoOrderUpdateBillingUrl {
 
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             int autoOrderOid = 123456789; // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
 
@@ -882,7 +998,7 @@ public class GetAutoOrders {
             boolean moreRecordsToFetch = true;
             
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             while (moreRecordsToFetch) {
                 System.out.println("executing iteration " + iteration);
@@ -1113,7 +1229,7 @@ public class GetAutoOrdersBatch {
 
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String expand =
                 "items,items.future_schedules,original_order,rebill_orders"; // contact us if you're unsure what you need
@@ -1267,7 +1383,7 @@ public class GetAutoOrdersByQuery {
       boolean moreRecordsToFetch = true;
 
       // Create auto order API instance using API key
-      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+      AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
       while (moreRecordsToFetch) {
         System.out.println("executing iteration " + iteration);
@@ -1413,7 +1529,7 @@ public class PauseAutoOrder {
      *
      */
     public static void execute() {
-        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY);
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
         int autoOrderOid = 123456789; // get an auto order and update it. There are many ways to retrieve an auto order.
@@ -1496,7 +1612,7 @@ public class UpdateAutoOrder {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             String expand = "items,items.future_schedules,original_order,rebill_orders"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
             int autoOrderOid = 123456789; // get an auto order and update it. There are many ways to retrieve an auto order.
@@ -1562,8 +1678,57 @@ Update an auto order item add ons.  Returns the auto order based upon expansion
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateAutoOrderItemAddOns {
+    /*
+     * updateAutoOrderItemAddOns updates the add on items attached to a single item of an auto order.
+     * Add ons are additional items that ship along with the auto order item on upcoming rebills.
+     * Returns the updated auto order, populated according to the expansion requested.
+     *
+     * Each add on item (AutoOrderAddonItem) has:
+     *   item_id: the merchant item id of the add on item
+     *   quantity: how many to include
+     *   next_x_orders: how many upcoming rebills the add on is included in
+     *   free_shipping: true to ship the add on for free
+     *   arbitrary_unit_cost: optional unit cost override
+     *   options: optional item options as label/value pairs (AutoOrderAddonItemOption)
+     *
+     * This changes the auto order.  The SDK docs do not say whether add ons left out of the request are kept,
+     * so review the item's current add_ons with getAutoOrder first and send the complete list you want.
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        int autoOrderItemOid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+        AutoOrderAddonItem addOnItem = new AutoOrderAddonItem();
+        addOnItem.setItemId("Bone");
+        addOnItem.setQuantity(1);
+        addOnItem.setNextXOrders(3);
+        addOnItem.setFreeShipping(false);
+
+        AutoOrderAddonItemsUpdateRequest addOnsRequest = new AutoOrderAddonItemsUpdateRequest();
+        addOnsRequest.addAddOnItemsItem(addOnItem);
+
+        try {
+            AutoOrderResponse apiResponse = autoOrderApi.updateAutoOrderItemAddOns(autoOrderOid, autoOrderItemOid, addOnsRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.getAutoOrder();
+            System.out.println(updatedAutoOrder);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#updateAutoOrderItemAddOns");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1608,8 +1773,48 @@ Update the frequency of an existing auto order item.  Set fire_flow_trigger to t
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateAutoOrderItemFrequency {
+    /*
+     * updateAutoOrderItemFrequency changes the rebill frequency of a single auto order item.
+     *
+     * frequency: the same values accepted by updateAutoOrder.  Use "Every..." with arbitrary_schedule_days
+     *            for a custom number of days (for example every 60 days).
+     * fire_flow_trigger: true fires the auto order frequency change flow trigger (StoreFront Communications),
+     *            which can send the customer a frequency change email.  It only fires if the frequency changed.
+     *
+     * The item's auto order schedule must repeat forever (the last step is an item step with no repeat count).
+     * Otherwise a 400 is returned.  Sending the current frequency is a no-op and fires nothing.
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        int autoOrderItemOid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+        AutoOrderItemFrequencyUpdateRequest frequencyRequest = new AutoOrderItemFrequencyUpdateRequest();
+        frequencyRequest.setFrequency(AutoOrderItemFrequencyUpdateRequest.FrequencyEnum.fromValue("Every..."));
+        frequencyRequest.setArbitraryScheduleDays(60);
+        frequencyRequest.setFireFlowTrigger(true);
+
+        try {
+            AutoOrderResponse apiResponse = autoOrderApi.updateAutoOrderItemFrequency(autoOrderOid, autoOrderItemOid, frequencyRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.getAutoOrder();
+            System.out.println(updatedAutoOrder);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#updateAutoOrderItemFrequency");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1654,8 +1859,47 @@ Update an auto order item properties.  Returns the auto order based upon expansi
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateAutoOrderItemProperties {
+    /*
+     * updateAutoOrderItemProperties updates the properties (name/value pairs) on a single item of an auto order.
+     * Item properties are custom data kept with the auto order item, for example a reference from an
+     * external system.  Returns the updated auto order, populated according to the expansion requested.
+     *
+     * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+     * so review the item's current properties with getAutoOrder first and send the complete list you want.
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+        int autoOrderItemOid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+        AutoOrderProperty property = new AutoOrderProperty();
+        property.setName("engraving");
+        property.setValue("Happy Birthday");
+
+        AutoOrderPropertiesUpdateRequest propertiesRequest = new AutoOrderPropertiesUpdateRequest();
+        propertiesRequest.addPropertiesItem(property);
+
+        try {
+            AutoOrderResponse apiResponse = autoOrderApi.updateAutoOrderItemProperties(autoOrderOid, autoOrderItemOid, propertiesRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.getAutoOrder();
+            System.out.println(updatedAutoOrder);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#updateAutoOrderItemProperties");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1700,8 +1944,65 @@ Updates the credit card on the original order behind an auto order, along with a
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateAutoOrderPayment {
+    /*
+     * updateAutoOrderPayment updates the credit card on the original order behind an auto order, along with any
+     * rebills sitting in accounts receivable, and reactivates the auto order.
+     *
+     * Card data is accepted as hosted field tokens only.  Raw card numbers and card verification numbers are rejected.
+     * Create the tokens with UltraCart Hosted Fields in the customer's browser.  Tokens are valid for two hours.
+     *
+     *   card_number_token: hosted field token for the credit card number
+     *   card_verification_number_token: hosted field token for the CVV.  Required when the order has a vaulted
+     *                                   card that must be re-vaulted.
+     *   card_expiration_month: 1-12
+     *   card_expiration_year: four digit year
+     *   card_type: optional.  When the hosted field token carries the card type, the token wins.
+     *   attempt_rebill: true to also attempt the rebill immediately.  Defaults to false.
+     *
+     * WARNING: this changes payment data, and with attempt_rebill=true it also charges the customer.
+     * The rebill attempt runs synchronously and may take some time while the gateway is contacted.
+     * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+     * failure_reason on the response.
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        String expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+        AutoOrderPaymentUpdateRequest paymentRequest = new AutoOrderPaymentUpdateRequest();
+        paymentRequest.setCardNumberToken("replace_with_hosted_fields_card_number_token");
+        paymentRequest.setCardVerificationNumberToken("replace_with_hosted_fields_cvv_token");
+        paymentRequest.setCardExpirationMonth(12);
+        paymentRequest.setCardExpirationYear(2030);
+        paymentRequest.setCardType(AutoOrderPaymentUpdateRequest.CardTypeEnum.VISA);
+        paymentRequest.setAttemptRebill(false);
+
+        try {
+            AutoOrderRebillResponse apiResponse = autoOrderApi.updateAutoOrderPayment(autoOrderOid, paymentRequest, expand);
+
+            System.out.println("Rebill attempted: " + apiResponse.getRebillAttempted());
+            if (Boolean.TRUE.equals(apiResponse.getRebillAttempted())) {
+                System.out.println("Rebill success: " + apiResponse.getRebillSuccess());
+                System.out.println("Rebill order id: " + apiResponse.getRebillOrderId());
+                System.out.println("Failure reason: " + apiResponse.getFailureReason());
+            }
+            System.out.println(apiResponse.getAutoOrder());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#updateAutoOrderPayment");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1745,8 +2046,46 @@ Update an auto order properties.  Returns the auto order based upon expansion
 
 ### Example
 
+```java
+package auto_order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AutoOrderApi;
+import com.ultracart.admin.v2.models.*;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateAutoOrderProperties {
+    /*
+     * updateAutoOrderProperties updates the properties (name/value pairs) on an auto order.
+     * Auto order properties are custom data kept with the auto order, for example a reference from an
+     * external system.  Returns the updated auto order, populated according to the expansion requested.
+     *
+     * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+     * so review the current properties with getAutoOrder first and send the complete list you want.
+     */
+    public static void execute() {
+        AutoOrderApi autoOrderApi = new AutoOrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+        String expand = "properties"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+        int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+        AutoOrderProperty property = new AutoOrderProperty();
+        property.setName("crm_customer_id");
+        property.setValue("CRM-10001");
+
+        AutoOrderPropertiesUpdateRequest propertiesRequest = new AutoOrderPropertiesUpdateRequest();
+        propertiesRequest.addPropertiesItem(property);
+
+        try {
+            AutoOrderResponse apiResponse = autoOrderApi.updateAutoOrderProperties(autoOrderOid, propertiesRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.getAutoOrder();
+            System.out.println(updatedAutoOrder);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AutoOrderApi#updateAutoOrderProperties");
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1817,7 +2156,7 @@ public class UpdateAutoOrdersBatch {
         
         try {
             // Create auto order API instance using API key
-            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY);
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
             
             // The _async parameter is what it seems.  True if async.
             // The max records allowed depends on the async flag.  Synch max is 20, Asynch max is 100.

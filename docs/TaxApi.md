@@ -270,8 +270,9 @@ Retrieves the Anrok tax provider.
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -310,8 +311,9 @@ Attempts to connect to Anrok and returns back the response, including the produc
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters
@@ -977,8 +979,9 @@ Update the Anrok tax provider.
 
 ### Example
 
-
-(No example for this operation).
+```java
+// (Internal API).  No sample for this method as a merchant will never need call it.
+```
 
 
 ### Parameters

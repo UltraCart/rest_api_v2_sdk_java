@@ -177,7 +177,7 @@ Delete a custom report on the UltraCart account.
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 
@@ -309,7 +309,7 @@ Execute a custom report on the UltraCart account.
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 
@@ -566,7 +566,7 @@ Retrieve a custom report
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 
@@ -610,7 +610,7 @@ Retrieve a custom report account configuration
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 
@@ -1036,7 +1036,7 @@ Create a new custom report on the UltraCart account.
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 
@@ -1213,7 +1213,7 @@ Update a custom report on the UltraCart account.
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 
@@ -1258,7 +1258,7 @@ Update custom report account config.
 ### Example
 
 ```java
-
+// (Internal API).  No sample for this method as a merchant will never need call it.
 ```
 
 

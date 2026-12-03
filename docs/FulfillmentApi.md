@@ -63,7 +63,7 @@ public class AcknowledgeOrders {
      */
     public static void execute() {
         String distributionCenterCode = "RAMI";
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         List<String> orderIds = new ArrayList<>();
         orderIds.add("DEMO-12345");
@@ -156,7 +156,7 @@ public class GeneratePackingSlip {
      * print_r($result);
      */
     public static void execute() {
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String distributionCenterCode = "RAMI";
         String orderId = "DEMO-12345";
@@ -254,7 +254,7 @@ public class GetDistributionCenterOrders {
     */
 
     public static void execute() {
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             List<String> acknowledgedOrders = new ArrayList<>();
@@ -344,7 +344,7 @@ public class GetDistributionCenters {
     */
 
   public static void execute() {
-    FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+    FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     try {
       DistributionCentersResponse result = fulfillmentApi.getDistributionCenters();
@@ -435,7 +435,7 @@ public class ShipOrders {
 
     public static void execute() {
         String distributionCenterCode = "RAMI";
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         FulfillmentShipment shipment = new FulfillmentShipment();
         shipment.setOrderId("DEMO-12345");
@@ -536,7 +536,7 @@ public class UpdateInventory {
 
     public static void execute() {
         String distributionCenterCode = "RAMI";
-        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY);
+        FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String sku = "9780982021361";
         BigDecimal quantity = BigDecimal.valueOf(9);

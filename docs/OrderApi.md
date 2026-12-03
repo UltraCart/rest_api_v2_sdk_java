@@ -77,7 +77,7 @@ public class AdjustOrderTotal {
     * taxes to match the desired total.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        String desiredTotal = "21.99";
@@ -161,7 +161,7 @@ public class AssignRma {
        before it can be found with that call.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        String expansion = "item,summary,billing,shipping"; // see www.ultracart.com/api/ for all expansion fields
@@ -226,8 +226,61 @@ Assigns an order to an affiliate.
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.OrderAssignToAffiliateRequest;
+import com.ultracart.admin.v2.models.OrderResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class AssignToAffiliate {
+    /*
+     * OrderApi.assignToAffiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+     * You may do this manually in the backend here:
+     * At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
+     * click on a single order, then from the left menu, choose Tools -> Assign to Affiliate
+     *
+     * This will only work if you have affiliates turned on for your merchant account.  Affiliates are not
+     * active by default because they require setup and configuration.
+     *
+     * This call changes the order.  The affiliate may be identified by affiliate_id (the affiliate oid)
+     * or by affiliate_email.
+     */
+    public static void execute() {
+        try {
+            OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            String orderId = "DEMO-0009105981";
+            String expand = "affiliate";
+
+            OrderAssignToAffiliateRequest req = new OrderAssignToAffiliateRequest();
+            req.setAffiliateId(94822);
+            req.setAffiliateSubId("bobby");
+
+            OrderResponse apiResponse = orderApi.assignToAffiliate(orderId, req, expand);
+            System.out.println(apiResponse);
+
+            // Check for errors
+            if (apiResponse.getError() != null) {
+                System.err.println(apiResponse.getError().getDeveloperMessage());
+                System.err.println(apiResponse.getError().getUserMessage());
+                System.out.println("Assignment could not be made. See error log.");
+                return;
+            }
+
+            // Check success
+            if (Boolean.TRUE.equals(apiResponse.getSuccess())) {
+                System.out.println("Order was assigned successfully.");
+            }
+
+        } catch (ApiException e) {
+            System.err.println("API Exception: " + e.getMessage());
+            System.out.println("Order could not be assigned due to an API error.");
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -285,7 +338,7 @@ public class BlockRefundOnOrder {
    * upon it within BigQuery for audit purposes.
    */
   public static void execute() throws ApiException {
-    OrderApi orderApi = new OrderApi(Constants.API_KEY);
+    OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     String orderId = "DEMO-0009105222";
     orderApi.blockRefundOnOrder(orderId, "Chargeback");
@@ -352,7 +405,7 @@ public class CancelOrder {
     * 4) If the order is queued for transmission to a distribution center, this call will fail.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        BaseResponse apiResponse = orderApi.cancelOrder(orderId, false, false);
@@ -447,7 +500,7 @@ import com.ultracart.admin.v2.util.ApiException;
  */
 public class CancelOrderWithOptions {
     public static void execute() {
-        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         String orderId = "DEMO-0009104436";
 
@@ -531,7 +584,7 @@ public class DeleteOrder {
     * may be deleted.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0008104390";
        orderApi.deleteOrder(orderId);
@@ -716,7 +769,7 @@ public class Format {
         * see on a receipt page.
         */
 
-       OrderApi orderApi = new OrderApi(Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
        OrderFormat formatOptions = new OrderFormat();
        formatOptions.setContext("receipt"); // unknown,receipt,shipment,refund,quote-request,quote
@@ -815,7 +868,7 @@ public class GenerateInvoice {
            generateInvoice returns back a base64 encoded byte array of the given order's Invoice in PDF format.
        */
 
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderInvoiceResponse apiResponse = orderApi.generateInvoice(orderId);
@@ -903,7 +956,7 @@ public class GenerateOrderToken {
         * This method works in tandem with OrderApi.getOrderByToken()
         */
 
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104436";
        OrderTokenResponse orderTokenResponse = orderApi.generateOrderToken(orderId);
@@ -978,7 +1031,7 @@ public class GeneratePackingSlipAllDC {
         *
         */
 
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
 
@@ -1070,7 +1123,7 @@ public class GeneratePackingSlipSpecificDC {
         * See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377114/Distribution+Center
         */
 
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        String dc = "DFLT";
@@ -1143,8 +1196,47 @@ For the calling merchant&#39;s Accounts Receivable orders, returns a value -&gt;
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class GetAccountsReceivableDetailValueHistogram {
+   /*
+       OrderApi.getAccountsReceivableDetailValueHistogram() looks at the merchant's orders in the Accounts Receivable
+       stage and counts how many times each value of one payment transaction detail appears.  For example, the detail
+       "ucTransactionType" might produce {"Sale": 12, "Auth": 3}.
+
+       This is primarily an internal API call.  It drives the autocomplete on the detail value input of the
+       Accounts Receivable filter screen.  It is doubtful you would ever need to use it.
+
+       Parameters:
+         detail   (required) the name of a payment transaction detail, as found in order.payment.transactions[].details[].name
+         gateway  (optional) limit the histogram to transactions on this gateway.  Valid gateway and detail names are
+                  returned by getAccountsReceivableGatewayDetailNames().
+
+       Caveats:
+         - Read only.  Requires the order_read scope.
+         - The SDK does not define a response model for this call, so the method returns void.  A successful call
+           (no ApiException) is all the SDK reports back.
+    */
+   public static void execute() {
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+       String detail = "ucTransactionType";
+       String gateway = null; // optional, set to a gateway name to limit the histogram to that gateway
+
+       try {
+           orderApi.getAccountsReceivableDetailValueHistogram(detail, gateway);
+           System.out.println("Histogram for transaction detail '" + detail + "' retrieved successfully.");
+       } catch (ApiException e) {
+           System.err.println("Error retrieving the detail value histogram: " + e.getMessage());
+           e.printStackTrace();
+       }
+   }
+}
+```
 
 
 ### Parameters
@@ -1186,8 +1278,40 @@ For the calling merchant&#39;s Accounts Receivable orders, returns the distinct 
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class GetAccountsReceivableGatewayDetailNames {
+   /*
+       OrderApi.getAccountsReceivableGatewayDetailNames() looks at the merchant's orders in the Accounts Receivable
+       stage and returns each payment gateway name found on their transactions, paired with the transaction detail
+       names seen on that gateway.
+
+       This is primarily an internal API call.  It drives the cascading gateway / detail name pickers on the
+       Accounts Receivable filter screen.  The names it returns are the valid inputs for
+       getAccountsReceivableDetailValueHistogram().  It is doubtful you would ever need to use it.
+
+       Caveats:
+         - Read only.  No parameters.  Requires the order_read scope.
+         - The SDK does not define a response model for this call, so the method returns void.  A successful call
+           (no ApiException) is all the SDK reports back.
+    */
+   public static void execute() {
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+       try {
+           orderApi.getAccountsReceivableGatewayDetailNames();
+           System.out.println("Accounts receivable gateway / detail names retrieved successfully.");
+       } catch (ApiException e) {
+           System.err.println("Error retrieving the gateway / detail names: " + e.getMessage());
+           e.printStackTrace();
+       }
+   }
+}
+```
 
 
 ### Parameters
@@ -1326,7 +1450,7 @@ public class GetOrder {
     * OrderApi.getOrder() retrieves a single order for a given order_id.
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        // The expansion variable instructs UltraCart how much information to return.  The order object is large and
        // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -1425,7 +1549,7 @@ public class GetOrderByToken {
     * to get the order object.
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        // The expansion variable instructs UltraCart how much information to return.  The order object is large and
        // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -1539,7 +1663,7 @@ public class GetOrderCustomerActivity {
        order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderCustomerActivityResponse response = orderApi.getOrderCustomerActivity(orderId);
@@ -1624,7 +1748,7 @@ public class GetOrderEdiDocuments {
        Order.channelPartnerOid is null -> "Order is not associated with an EDI channel partner."
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderEdiDocumentsResponse response = orderApi.getOrderEdiDocuments(orderId);
@@ -1706,7 +1830,7 @@ public class GetOrderEmails {
        order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderEmailsResponse response = orderApi.getOrderEmails(orderId);
@@ -1795,7 +1919,7 @@ public class GetOrderPageViewHistory {
        order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104976";
        OrderPageViewHistoryResponse response = orderApi.getOrderPageViewHistory(orderId);
@@ -1858,8 +1982,67 @@ Creates a new cart using cloned information from the order, but with a specific 
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.CartItem;
+import com.ultracart.admin.v2.models.OrderResponse;
+import com.ultracart.admin.v2.models.OrderUpsellCartRequest;
+import com.ultracart.admin.v2.util.ApiException;
+
+import java.math.BigDecimal;
+
+public class GetOrderUpsellCart {
+   /*
+       OrderApi.getOrderUpsellCart() creates a new shopping cart using cloned information from an existing order, but
+       with the items and coupons you specify.  Use it to build a post-purchase upsell offer for a customer.
+
+       Parameters:
+         orderId             (required) the order to clone the cart information from
+         upsellCartRequest   (required) the cart contents:
+             items          the items (item id and quantity) to put in the new cart
+             couponCodes    coupons to apply to the new cart
+             checkoutUrl    (optional) a checkout URL to return the customer to
+         expand              (optional) the expansion to apply to the returned object.  See https://www.ultracart.com/api/
+
+       Caveats:
+         - Despite the "get" in the name, this is a PUT that creates a new cart every time it is called.
+         - Requires the order_read scope.
+    */
+   public static void execute() {
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+       String orderId = "DEMO-0009106442";
+
+       CartItem cartItem = new CartItem();
+       cartItem.setItemId("SHIRT");
+       cartItem.setQuantity(BigDecimal.ONE);
+
+       OrderUpsellCartRequest upsellCartRequest = new OrderUpsellCartRequest();
+       upsellCartRequest.addItemsItem(cartItem);
+       upsellCartRequest.addCouponCodesItem("10POFF");
+
+       try {
+           OrderResponse apiResponse = orderApi.getOrderUpsellCart(orderId, upsellCartRequest, null);
+
+           if (apiResponse.getError() != null) {
+               System.err.println(apiResponse.getError().getDeveloperMessage());
+               System.err.println(apiResponse.getError().getUserMessage());
+               return;
+           }
+
+           Gson gson = new GsonBuilder().setPrettyPrinting().create();
+           System.out.println(gson.toJson(apiResponse));
+       } catch (ApiException e) {
+           System.err.println("Error creating the upsell cart: " + e.getMessage());
+           e.printStackTrace();
+       }
+   }
+}
+```
 
 
 ### Parameters
@@ -1926,7 +2109,7 @@ public class GetOrders {
     * illustrates using a date range to filter and select orders.
     */
    public void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        List<Order> orders = new ArrayList<>();
 
@@ -2103,7 +2286,7 @@ public class GetOrdersBatch {
      * one at a time.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "item,summary,billing,shipping,shipping.tracking_number_details";
         // see www.ultracart.com/api/ for all the expansion fields available (this list below may become stale)
@@ -2254,7 +2437,7 @@ public class GetOrdersByQuery {
      * So we will simply use a large time frame to ensure we query all rejections.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         List<Order> orders = new ArrayList<>();
 
@@ -2384,7 +2567,7 @@ public class GetOrdersByRma {
        Requires the order_read scope.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String rma = "RMA-12345";
        String expansion = "item,summary,billing,shipping"; // see www.ultracart.com/api/ for all expansion fields
@@ -2471,7 +2654,7 @@ public class GetUpdateBillingUrl {
        Requires the order_write scope because the url carries a customer access token.
     */
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104390";
        OrderAutoOrderUpdateBillingUrlResponse apiResponse = orderApi.getUpdateBillingUrl(orderId);
@@ -2529,8 +2712,67 @@ This method adds items to an order in the hold stage and releases it
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.Order;
+import com.ultracart.admin.v2.models.OrderAddItemsAndReleaseRequest;
+import com.ultracart.admin.v2.models.OrderItem;
+import com.ultracart.admin.v2.models.OrderResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+import java.math.BigDecimal;
+
+public class HeldOrderAddItemsAndRelease {
+   /*
+       OrderApi.heldOrderAddItemsAndRelease() adds items to an order that is in the Hold stage and then releases the
+       order from Hold so it continues on (normally to the Shipping Department).
+
+       Parameters:
+         orderId                     (required) an order currently in the Hold stage
+         addItemsAndReleaseRequest   (required) items to add.  Each needs at least the merchant item id and quantity.
+         expand                      (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+
+       Caveats:
+         - This changes the order.  The added items are FREE items, because payment has already been taken.
+         - The order must be in the Hold stage.  Once released it is no longer held, so this only works once per order.
+         - Requires the order_write scope.
+    */
+   public static void execute() {
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+       String orderId = "DEMO-0009105942"; // an order in the Hold stage
+       String expansion = "item";
+
+       OrderItem item = new OrderItem();
+       item.setMerchantItemId("PDF");
+       item.setQuantity(BigDecimal.ONE);
+
+       OrderAddItemsAndReleaseRequest addItemsAndReleaseRequest = new OrderAddItemsAndReleaseRequest();
+       addItemsAndReleaseRequest.addItemsItem(item);
+
+       try {
+           OrderResponse apiResponse = orderApi.heldOrderAddItemsAndRelease(orderId, addItemsAndReleaseRequest, expansion);
+
+           if (apiResponse.getError() != null) {
+               System.err.println(apiResponse.getError().getDeveloperMessage());
+               System.err.println(apiResponse.getError().getUserMessage());
+               return;
+           }
+
+           Order order = apiResponse.getOrder();
+           System.out.println(order.getOrderId() + " is now in stage: " + order.getCurrentStage());
+           for (OrderItem orderItem : order.getItems()) {
+               System.out.println("  " + orderItem.getItemIndex() + ": " + orderItem.getMerchantItemId() + " x " + orderItem.getQuantity());
+           }
+       } catch (ApiException e) {
+           System.err.println("Error adding items and releasing the order: " + e.getMessage());
+           e.printStackTrace();
+       }
+   }
+}
+```
 
 
 ### Parameters
@@ -2574,8 +2816,51 @@ This method releases an order from the hold stage
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.Order;
+import com.ultracart.admin.v2.models.OrderResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class HeldOrderRelease {
+   /*
+       OrderApi.heldOrderRelease() releases an order from the Hold stage so it continues on (normally to the
+       Shipping Department).  To add free items to the order at the same time, see HeldOrderAddItemsAndRelease.
+
+       Parameters:
+         orderId  (required) an order currently in the Hold stage
+         expand   (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+
+       Caveats:
+         - This changes the order stage.  Once released the order is no longer held, so this only works once per order.
+         - Requires the order_write scope.
+    */
+   public static void execute() {
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+       String orderId = "DEMO-0009105942"; // an order in the Hold stage
+       String expansion = "summary";
+
+       try {
+           OrderResponse apiResponse = orderApi.heldOrderRelease(orderId, expansion);
+
+           if (apiResponse.getError() != null) {
+               System.err.println(apiResponse.getError().getDeveloperMessage());
+               System.err.println(apiResponse.getError().getUserMessage());
+               return;
+           }
+
+           Order order = apiResponse.getOrder();
+           System.out.println(order.getOrderId() + " is now in stage: " + order.getCurrentStage());
+       } catch (ApiException e) {
+           System.err.println("Error releasing the order: " + e.getMessage());
+           e.printStackTrace();
+       }
+   }
+}
+```
 
 
 ### Parameters
@@ -2699,7 +2984,7 @@ public class IsRefundableOrder {
         that this merchant account is configured to require a reason for a return or refund.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String orderId = "DEMO-0009104976";
         OrderRefundableResponse refundableResponse = orderApi.isRefundableOrder(orderId);
@@ -2780,7 +3065,7 @@ public class ProcessPayment {
      * The OrderApi is for managing existing orders.
      */
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "items";   // for this example, we're going to change the items after we duplicate the order, so
                                      // the only expansion properties we need are the items.
@@ -2926,7 +3211,7 @@ import com.ultracart.admin.v2.util.ApiException;
  */
 public class RefundOrder {
     public static void execute() throws ApiException {
-        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         // for the refund, I only need the items expanded to adjust their quantities.
         // See: https://www.ultracart.com/api/ for a list of all expansions.
@@ -3018,8 +3303,66 @@ Replaces a single order item id with another merchant_item_id, leaving all other
 
 ### Example
 
+```java
+package order;
 
-(No example for this operation).
+import com.ultracart.admin.v2.OrderApi;
+import com.ultracart.admin.v2.models.OrderItem;
+import com.ultracart.admin.v2.models.OrderResponse;
+import com.ultracart.admin.v2.models.ReplaceOrderItemIdRequest;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class ReplaceOrderItemMerchantItemId {
+   /*
+       OrderApi.replaceOrderItemMerchantItemId() swaps the item id on one order item for another merchant item id,
+       leaving every other attribute and property of that item unchanged.
+       It is a custom method created for a merchant who needed to correct item ids after shipping errors.
+       It is doubtful you will ever need this method.
+
+       Parameters:
+         orderId                     (required) the order to change
+         replaceOrderItemIdRequest   (required):
+             orderId                      the same order id
+             itemIndex                    which order item to change.  Must match order.items[].item_index
+             merchantItemId               the item id currently on that order item
+             replacementMerchantItemId    the item id to put in its place
+         expand                      (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+
+       Caveats:
+         - This changes the order.
+         - Requires the order_write scope.
+    */
+   public static void execute() {
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+       String orderId = "DEMO-0009106442";
+       String expansion = "item";
+
+       ReplaceOrderItemIdRequest replaceRequest = new ReplaceOrderItemIdRequest();
+       replaceRequest.setOrderId(orderId);
+       replaceRequest.setItemIndex(1);
+       replaceRequest.setMerchantItemId("BONE");
+       replaceRequest.setReplacementMerchantItemId("SHIRT");
+
+       try {
+           OrderResponse apiResponse = orderApi.replaceOrderItemMerchantItemId(orderId, replaceRequest, expansion);
+
+           if (apiResponse.getError() != null) {
+               System.err.println(apiResponse.getError().getDeveloperMessage());
+               System.err.println(apiResponse.getError().getUserMessage());
+               return;
+           }
+
+           for (OrderItem item : apiResponse.getOrder().getItems()) {
+               System.out.println(item.getItemIndex() + ": " + item.getMerchantItemId());
+           }
+       } catch (ApiException e) {
+           System.err.println("Error replacing the order item id: " + e.getMessage());
+           e.printStackTrace();
+       }
+   }
+}
+```
 
 
 ### Parameters
@@ -3086,7 +3429,7 @@ import java.util.List;
 */
 public class Replacement {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        // Step 1. Replace the order
        String orderIdToReplace = "DEMO-0009104436";
@@ -3178,7 +3521,7 @@ import com.ultracart.admin.v2.util.ApiException;
 */
 public class ResendReceipt {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104436";
 
@@ -3252,7 +3595,7 @@ import com.ultracart.admin.v2.util.ApiException;
 */
 public class ResendShipmentConfirmation {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String orderId = "DEMO-0009104436";
 
@@ -3339,7 +3682,7 @@ import com.ultracart.admin.v2.util.ApiException;
  */
 public class SendUpdateBillingEmail {
     public static void execute() {
-        OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+        OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
         String orderId = "DEMO-0009104436";
 
@@ -3418,7 +3761,7 @@ public class UnblockRefundOnOrder {
    * upon it within BigQuery for audit purposes.
    */
   public static void execute() throws ApiException {
-    OrderApi orderApi = new OrderApi(Constants.API_KEY);
+    OrderApi orderApi = new OrderApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
     String orderId = "DEMO-0009105222";
     orderApi.unblockRefundOnOrder(orderId);
@@ -3520,7 +3863,7 @@ import com.ultracart.admin.v2.util.ApiException;
 
 public class UpdateOrder {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String expansion = "checkout"; // see the getOrder sample for expansion discussion
 
@@ -3633,7 +3976,7 @@ import com.ultracart.admin.v2.util.ApiException;
 */
 public class ValidateOrder {
    public static void execute() throws ApiException {
-       OrderApi orderApi = new OrderApi(common.Constants.API_KEY);
+       OrderApi orderApi = new OrderApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
 
        String expansion = "checkout"; // see the getOrder sample for expansion discussion
 

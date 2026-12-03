@@ -24,8 +24,51 @@ Delete an affiliate on the UltraCart account.  The affiliate is disabled within 
 
 ### Example
 
+```java
+package affiliate;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AffiliateApi;
+import com.ultracart.admin.v2.models.Affiliate;
+import com.ultracart.admin.v2.models.AffiliateResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class DeleteAffiliate {
+    /*
+     * deleteAffiliate disables an affiliate within the active affiliate program (a soft delete). The
+     * affiliate's click and ledger history is preserved; they simply stop appearing in the default
+     * active-only listings.
+     *
+     * To stay self-contained this sample first inserts a throwaway affiliate, then deletes it using the
+     * oid returned from the insert. In your own code you would already have the oid.
+     * This call changes data. Requires the affiliate_write permission.
+     */
+    public static void execute() {
+        System.out.println("--- " + DeleteAffiliate.class.getSimpleName() + " ---");
+
+        try {
+            AffiliateApi affiliateApi = new AffiliateApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            // Insert an affiliate so we have something to delete.
+            Affiliate affiliate = new Affiliate();
+            affiliate.setFirstName("Delete");
+            affiliate.setLastName("Sample");
+            affiliate.setEmail("delete.sample@example.com");
+            affiliate.setStatus(Affiliate.StatusEnum.ACTIVE);
+
+            AffiliateResponse insertResponse = affiliateApi.insertAffiliate(affiliate, null, null);
+            Integer affiliateOid = insertResponse.getAffiliate().getAffiliateOid();
+            System.out.println("Inserted temporary affiliate, oid = " + affiliateOid);
+
+            // Now disable (soft delete) it.
+            affiliateApi.deleteAffiliate(affiliateOid);
+            System.out.println("Deleted (disabled) affiliate oid = " + affiliateOid);
+        } catch (ApiException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -67,8 +110,60 @@ Retrieves a single affiliate using the specified affiliate oid.
 
 ### Example
 
+```java
+package affiliate;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AffiliateApi;
+import com.ultracart.admin.v2.models.Affiliate;
+import com.ultracart.admin.v2.models.AffiliateQuery;
+import com.ultracart.admin.v2.models.AffiliateResponse;
+import com.ultracart.admin.v2.models.AffiliatesResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+import java.util.List;
+
+public class GetAffiliate {
+    /*
+     * getAffiliate retrieves a single affiliate by its oid. Use the optional expand parameter to
+     * control which child objects are returned.
+     *
+     * To stay self-contained this sample first queries for an affiliate, then re-reads it by oid. In
+     * your own code you would already have the oid.
+     * Requires the affiliate_read permission.
+     */
+    public static void execute() {
+        System.out.println("--- " + GetAffiliate.class.getSimpleName() + " ---");
+
+        try {
+            AffiliateApi affiliateApi = new AffiliateApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            // Find an affiliate to read.
+            AffiliateQuery query = new AffiliateQuery();
+            query.setStatus(AffiliateQuery.StatusEnum.ACTIVE);
+            AffiliatesResponse queryResponse = affiliateApi.getAffiliatesByQuery(query, 1, 0, "affiliate_oid");
+
+            List<Affiliate> affiliates = queryResponse.getAffiliates();
+            if (affiliates == null || affiliates.isEmpty()) {
+                System.out.println("No affiliates found to retrieve. Run InsertAffiliate first.");
+                return;
+            }
+
+            Integer affiliateOid = affiliates.get(0).getAffiliateOid();
+
+            AffiliateResponse apiResponse = affiliateApi.getAffiliate(affiliateOid, null);
+            Affiliate affiliate = apiResponse.getAffiliate();
+
+            System.out.println("Affiliate oid " + affiliate.getAffiliateOid());
+            System.out.println("  Name:   " + affiliate.getFirstName() + " " + affiliate.getLastName());
+            System.out.println("  Email:  " + affiliate.getEmail());
+            System.out.println("  Status: " + affiliate.getStatus());
+        } catch (ApiException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -111,8 +206,55 @@ Retrieves a group of affiliates from the account based on a query object.  If no
 
 ### Example
 
+```java
+package affiliate;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AffiliateApi;
+import com.ultracart.admin.v2.models.Affiliate;
+import com.ultracart.admin.v2.models.AffiliateQuery;
+import com.ultracart.admin.v2.models.AffiliatesResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GetAffiliatesByQuery {
+    /*
+     * getAffiliatesByQuery returns the affiliates that match the supplied criteria. Every field on the
+     * AffiliateQuery is optional, but you must supply at least one; an empty query returns a 400 bad
+     * request. Pagination and sort are passed as the limit, offset, and sort parameters.
+     *
+     * This sample searches for active affiliates and prints the first page of results.
+     * Requires the affiliate_read permission.
+     */
+    public static void execute() {
+        System.out.println("--- " + GetAffiliatesByQuery.class.getSimpleName() + " ---");
+
+        try {
+            AffiliateApi affiliateApi = new AffiliateApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            AffiliateQuery query = new AffiliateQuery();
+            query.setStatus(AffiliateQuery.StatusEnum.ACTIVE);
+
+            int limit = 100;
+            int offset = 0;
+            String sort = "affiliate_oid";
+
+            AffiliatesResponse apiResponse = affiliateApi.getAffiliatesByQuery(query, limit, offset, sort);
+
+            List<Affiliate> affiliates = apiResponse.getAffiliates() != null ? apiResponse.getAffiliates() : new ArrayList<>();
+            System.out.println("Found " + affiliates.size() + " active affiliate(s)");
+            for (Affiliate affiliate : affiliates) {
+                System.out.println("  oid " + affiliate.getAffiliateOid() + " - " + affiliate.getFirstName() + " "
+                        + affiliate.getLastName() + " <" + affiliate.getEmail() + ">");
+            }
+        } catch (ApiException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -263,8 +405,51 @@ Insert an affiliate on the UltraCart account.  The affiliate is created within t
 
 ### Example
 
+```java
+package affiliate;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AffiliateApi;
+import com.ultracart.admin.v2.models.Affiliate;
+import com.ultracart.admin.v2.models.AffiliateResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class InsertAffiliate {
+    /*
+     * insertAffiliate creates a single affiliate within the merchant's active affiliate program. Only
+     * a handful of fields are required to get started; the rest default sensibly (status defaults to
+     * Active).
+     *
+     * This sample inserts a new affiliate and prints the oid assigned by the server.
+     * This call changes data. Requires the affiliate_write permission.
+     */
+    public static void execute() {
+        System.out.println("--- " + InsertAffiliate.class.getSimpleName() + " ---");
+
+        Affiliate affiliate = new Affiliate();
+        affiliate.setFirstName("Sample");
+        affiliate.setLastName("Affiliate");
+        affiliate.setCompanyName("Sample Affiliate LLC");
+        affiliate.setEmail("sample.affiliate@example.com");
+        affiliate.setCity("Atlanta");
+        affiliate.setState("GA");
+        affiliate.setPostalCode("30303");
+        affiliate.setCountryCode("US");
+        affiliate.setStatus(Affiliate.StatusEnum.ACTIVE);
+
+        try {
+            AffiliateApi affiliateApi = new AffiliateApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            AffiliateResponse apiResponse = affiliateApi.insertAffiliate(affiliate, null, null);
+            Affiliate created = apiResponse.getAffiliate();
+            System.out.println("Inserted affiliate, oid = " + created.getAffiliateOid());
+            System.out.println("  " + created.getFirstName() + " " + created.getLastName() + " <" + created.getEmail() + ">");
+        } catch (ApiException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -308,8 +493,43 @@ Sends a welcome email to the specified affiliate using the welcome letter config
 
 ### Example
 
+```java
+package affiliate;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AffiliateApi;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class SendAffiliateWelcomeEmail {
+    /*
+     * sendAffiliateWelcomeEmail sends a welcome email to the specified affiliate using the welcome letter
+     * configured on the merchant's active affiliate program. The only parameter is the affiliate oid.
+     * Nothing is returned on success.
+     *
+     * Caveats:
+     * - This sends a real email to the affiliate's email address every time it is called.
+     * - Requires the affiliate_write permission.
+     * - If you are creating a new affiliate, insertAffiliate accepts an optional send_welcome_email flag
+     *   that does the same thing as part of the insert.
+     *
+     * Replace the affiliate oid below with one of your own. To find one, call getAffiliatesByQuery.
+     */
+    public static void execute() {
+        System.out.println("--- " + SendAffiliateWelcomeEmail.class.getSimpleName() + " ---");
+
+        try {
+            AffiliateApi affiliateApi = new AffiliateApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            int affiliateOid = 94822;
+
+            affiliateApi.sendAffiliateWelcomeEmail(affiliateOid);
+            System.out.println("Welcome email sent to affiliate oid = " + affiliateOid);
+        } catch (ApiException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -351,8 +571,54 @@ Update an affiliate on the UltraCart account.  This is a full replacement of the
 
 ### Example
 
+```java
+package affiliate;
 
-(No example for this operation).
+import com.ultracart.admin.v2.AffiliateApi;
+import com.ultracart.admin.v2.models.Affiliate;
+import com.ultracart.admin.v2.models.AffiliateResponse;
+import com.ultracart.admin.v2.util.ApiException;
+
+public class UpdateAffiliate {
+    /*
+     * updateAffiliate replaces an existing affiliate. This is a full replacement (PUT): any field you
+     * omit is reset to its default, with the single exception of password, which is left unchanged when
+     * not supplied. The safe pattern is therefore get -> modify -> update.
+     *
+     * To stay self-contained this sample first inserts an affiliate, then updates its company name.
+     * This call changes data. Requires the affiliate_write permission.
+     */
+    public static void execute() {
+        System.out.println("--- " + UpdateAffiliate.class.getSimpleName() + " ---");
+
+        try {
+            AffiliateApi affiliateApi = new AffiliateApi(common.Constants.API_KEY, common.Constants.VERIFY_SSL_FLAG, common.Constants.DEBUG_MODE);
+
+            // Insert one so we have something to update.
+            Affiliate newAffiliate = new Affiliate();
+            newAffiliate.setFirstName("Update");
+            newAffiliate.setLastName("Sample");
+            newAffiliate.setEmail("update.sample@example.com");
+            newAffiliate.setStatus(Affiliate.StatusEnum.ACTIVE);
+
+            AffiliateResponse insertResponse = affiliateApi.insertAffiliate(newAffiliate, null, null);
+            Integer affiliateOid = insertResponse.getAffiliate().getAffiliateOid();
+            System.out.println("Inserted affiliate oid = " + affiliateOid);
+
+            // Re-read it, change a field, and write the whole object back.
+            Affiliate existing = affiliateApi.getAffiliate(affiliateOid, null).getAffiliate();
+            existing.setCompanyName("Updated Company Name LLC");
+
+            Affiliate updated = affiliateApi.updateAffiliate(affiliateOid, existing, null).getAffiliate();
+            System.out.println("Updated affiliate oid = " + updated.getAffiliateOid());
+            System.out.println("  Company is now: " + updated.getCompanyName());
+        } catch (ApiException e) {
+            System.err.println("Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 
 ### Parameters

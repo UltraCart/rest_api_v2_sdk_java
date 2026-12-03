@@ -51,7 +51,7 @@ public class CityState {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String cartId = "123456789123456789123456789123456789";  // you should have the cart id from session or cookie.
         Cart cart = new Cart();
@@ -131,7 +131,7 @@ public class FinalizeOrder {
      * will exclude the customer checkout from a vast and powerful suite of functionality provided free by UltraCart.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables documented at https://www.ultracart.com/api/#resource_checkout.html
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -220,7 +220,7 @@ public class GetAffirmCheckout {
      * See https://www.affirm.com/ for Affirm details
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
         String cartId = "123456789123456789123456789123456789"; // retrieve from session or cookie
 
         try {
@@ -300,7 +300,7 @@ public class GetAllowedCountries {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         try {
             CheckoutAllowedCountriesResponse apiResponse = checkoutApi.getAllowedCountries();
@@ -376,7 +376,7 @@ public class GetCart {
      * carts, getCartByCartId($cart_id) is used.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
         /*
@@ -475,7 +475,7 @@ public class GetCartByCartId {
      * carts, getCartByCartId($cart_id) is used.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // for this example, we're just getting a cart to insert some items into it.
         String expansion = "items";
@@ -565,7 +565,7 @@ public class GetCartByReturnCode {
      * return_code to retrieve the customer's cart.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
         /*
@@ -666,7 +666,7 @@ public class GetCartByReturnToken {
      * provide a link to this script where you may use the token to retrieve the customer's cart.
      */
     public static void execute() {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
         /*
@@ -766,7 +766,7 @@ public class GetStateProvincesForCountry {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() throws ApiException {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String countryCode = "US";
 
@@ -847,7 +847,7 @@ public class HandoffCart {
         // "checkout": finalize the transaction using a customer's personal credit card (traditional checkout)
         // "paypal": finalize the transaction by sending the customer to PayPal
 
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 
@@ -950,7 +950,7 @@ public class Login {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() throws ApiException {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Note: customer_profile is a required expansion for login to work properly
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -1041,7 +1041,7 @@ public class Logout {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() throws ApiException {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Note: customer_profile is a required expansion for login to work properly
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -1130,7 +1130,7 @@ public class Register {
      * Reference Implementation: https://github.com/UltraCart/responsive_checkout
      */
     public static void execute() throws ApiException {
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         // Note: customer_profile is a required expansion for login to work properly
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -1218,7 +1218,7 @@ public class RegisterAffiliateClick {
         // Reference Implementation: https://github.com/UltraCart/responsive_checkout
         // Records an affiliate click.
 
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         RegisterAffiliateClickRequest clickRequest = new RegisterAffiliateClickRequest();
         
@@ -1308,7 +1308,7 @@ public class RelatedItemsForCart {
         // Note: The returned items have a fixed expansion (only so many item properties are returned). The item expansion is:
         // content, content.assignments, content.attributes, content.multimedia, content.multimedia.thumbnails, options, pricing, and pricing.tiers
 
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -1439,7 +1439,7 @@ public class RelatedItemsForItem {
         // Note: The returned items have a fixed expansion (only so many item properties are returned). The item expansion is:
         // content, content.assignments, content.attributes, content.multimedia, content.multimedia.thumbnails, options, pricing, and pricing.tiers
 
-        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+        CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
         String expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
         // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -1567,7 +1567,7 @@ public class SetupBrowserKey {
          */
 
         try {
-            CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+            CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             CheckoutSetupBrowserKeyRequest keyRequest = new CheckoutSetupBrowserKeyRequest();
             keyRequest.setAllowedReferrers(Collections.singletonList("https://www.mywebsite.com"));
@@ -1648,7 +1648,7 @@ public class UpdateCart {
         // For existing carts, getCartByCartId(cart_id) is used.
 
         try {
-            CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+            CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
 
             String expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 
@@ -1780,7 +1780,7 @@ public class ValidateCart {
          */
 
     try {
-      CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY);
+      CheckoutApi checkoutApi = new CheckoutApi(Constants.API_KEY, Constants.VERIFY_SSL_FLAG, Constants.DEBUG_MODE);
       String cartId = "123456789123456789123456789123456789"; // usually this would be retrieved from a session variable or cookie.
 
       String expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes";

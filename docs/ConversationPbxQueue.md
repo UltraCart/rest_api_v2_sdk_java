@@ -38,6 +38,7 @@
 |**noAgentAvailableSayVoice** | [**NoAgentAvailableSayVoiceEnum**](#NoAgentAvailableSayVoiceEnum) | The type of voice used to say text when no agent is available |  [optional] |
 |**playAudioUuid** | **String** | Audio played when customer enters a queue |  [optional] |
 |**recordCall** | **Boolean** | If true, any calls in this queue are recorded |  [optional] |
+|**ringAllAvailableAgents** | **Boolean** | If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent. |  [optional] |
 |**say** | **String** | Say text when a customer enters queue |  [optional] |
 |**sayVoice** | [**SayVoiceEnum**](#SayVoiceEnum) | The type of voice to use when say text is spoken |  [optional] |
 |**twilioTaskrouterWorkflowSid** | **String** | Twilio taskrouter workflow sid |  [optional] |
