@@ -81,6 +81,10 @@ public class ConversationVirtualAgentCapabilities {
   @SerializedName(SERIALIZED_NAME_GENERATE_COUPON)
   private Boolean generateCoupon;
 
+  public static final String SERIALIZED_NAME_HOLD_IMMINENT_REBILL = "hold_imminent_rebill";
+  @SerializedName(SERIALIZED_NAME_HOLD_IMMINENT_REBILL)
+  private Boolean holdImminentRebill;
+
   public static final String SERIALIZED_NAME_LOOKUP_ORDER_INFORMATION = "lookup_order_information";
   @SerializedName(SERIALIZED_NAME_LOOKUP_ORDER_INFORMATION)
   private Boolean lookupOrderInformation;
@@ -357,6 +361,29 @@ public class ConversationVirtualAgentCapabilities {
 
   public void setGenerateCoupon(Boolean generateCoupon) {
     this.generateCoupon = generateCoupon;
+  }
+
+
+  public ConversationVirtualAgentCapabilities holdImminentRebill(Boolean holdImminentRebill) {
+    
+    this.holdImminentRebill = holdImminentRebill;
+    return this;
+  }
+
+   /**
+   * Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.
+   * @return holdImminentRebill
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.")
+
+  public Boolean getHoldImminentRebill() {
+    return holdImminentRebill;
+  }
+
+
+  public void setHoldImminentRebill(Boolean holdImminentRebill) {
+    this.holdImminentRebill = holdImminentRebill;
   }
 
 
@@ -661,6 +688,7 @@ public class ConversationVirtualAgentCapabilities {
         Objects.equals(this.customCollections, conversationVirtualAgentCapabilities.customCollections) &&
         Objects.equals(this.delaySubscription, conversationVirtualAgentCapabilities.delaySubscription) &&
         Objects.equals(this.generateCoupon, conversationVirtualAgentCapabilities.generateCoupon) &&
+        Objects.equals(this.holdImminentRebill, conversationVirtualAgentCapabilities.holdImminentRebill) &&
         Objects.equals(this.lookupOrderInformation, conversationVirtualAgentCapabilities.lookupOrderInformation) &&
         Objects.equals(this.lookupSubscriptionInformation, conversationVirtualAgentCapabilities.lookupSubscriptionInformation) &&
         Objects.equals(this.openSupportTicket, conversationVirtualAgentCapabilities.openSupportTicket) &&
@@ -677,7 +705,7 @@ public class ConversationVirtualAgentCapabilities {
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessCustomCollections, accessStorefrontAndItem, cancelSubscription, customCollectionOids, customCollections, delaySubscription, generateCoupon, lookupOrderInformation, lookupSubscriptionInformation, openSupportTicket, openSupportTicketChannel, openSupportTicketChannelEmail, openSupportTicketZohoDeskDepartmentId, pauseSubscription, resumeSubscription, transferChatToLiveAgent, updateSubscriptionCreditCard, zohoDeskAvailable, zohoDeskDepartments);
+    return Objects.hash(accessCustomCollections, accessStorefrontAndItem, cancelSubscription, customCollectionOids, customCollections, delaySubscription, generateCoupon, holdImminentRebill, lookupOrderInformation, lookupSubscriptionInformation, openSupportTicket, openSupportTicketChannel, openSupportTicketChannelEmail, openSupportTicketZohoDeskDepartmentId, pauseSubscription, resumeSubscription, transferChatToLiveAgent, updateSubscriptionCreditCard, zohoDeskAvailable, zohoDeskDepartments);
   }
 
   @Override
@@ -691,6 +719,7 @@ public class ConversationVirtualAgentCapabilities {
     sb.append("    customCollections: ").append(toIndentedString(customCollections)).append("\n");
     sb.append("    delaySubscription: ").append(toIndentedString(delaySubscription)).append("\n");
     sb.append("    generateCoupon: ").append(toIndentedString(generateCoupon)).append("\n");
+    sb.append("    holdImminentRebill: ").append(toIndentedString(holdImminentRebill)).append("\n");
     sb.append("    lookupOrderInformation: ").append(toIndentedString(lookupOrderInformation)).append("\n");
     sb.append("    lookupSubscriptionInformation: ").append(toIndentedString(lookupSubscriptionInformation)).append("\n");
     sb.append("    openSupportTicket: ").append(toIndentedString(openSupportTicket)).append("\n");
@@ -732,6 +761,7 @@ public class ConversationVirtualAgentCapabilities {
     openapiFields.add("custom_collections");
     openapiFields.add("delay_subscription");
     openapiFields.add("generate_coupon");
+    openapiFields.add("hold_imminent_rebill");
     openapiFields.add("lookup_order_information");
     openapiFields.add("lookup_subscription_information");
     openapiFields.add("open_support_ticket");
