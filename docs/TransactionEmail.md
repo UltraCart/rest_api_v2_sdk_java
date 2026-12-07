@@ -21,6 +21,11 @@
 |**options** | [**List&lt;TransactionEmailOption&gt;**](TransactionEmailOption.md) | Options that help govern how and when this template is used |  [optional] |
 |**path** | **String** | directory path where template is stored in file system |  [optional] |
 |**size** | **String** | Size of file in friendly description |  [optional] |
+|**smsContent** | **String** | SMS message body.  Supports the same handlebar variables as the email template. |  [optional] |
+|**smsEnabled** | **Boolean** | True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged. |  [optional] |
+|**smsEspTwilioUuid** | **String** | The uuid of the Twilio account used to send the SMS message |  [optional] |
+|**smsPhoneNumber** | **String** | The Twilio phone number (E.164 format) the SMS message is sent from |  [optional] |
+|**smsSupported** | **Boolean** | True if this notification can send SMS messages |  [optional] |
 |**storeFrontFsDirectoryOid** | **Integer** | Internal identifier used to store and retrieve template from filesystem |  [optional] |
 |**storeFrontFsFileOid** | **Integer** | Internal identifier used to store and retrieve template from filesystem |  [optional] |
 |**subject** | **String** | Subject |  [optional] |

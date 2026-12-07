@@ -224788,6 +224788,7 @@ components:
           share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
           individual_reviews:
           - featured: true
+            merchant_reply_dts: merchant_reply_dts
             rating_score10: 5.573385265048522
             helperful_no_votes: 3
             recommend_store_to_friend: 3
@@ -224826,6 +224827,7 @@ components:
             rating_score1: 1.9626702727164813
             status: approved
           - featured: true
+            merchant_reply_dts: merchant_reply_dts
             rating_score10: 5.573385265048522
             helperful_no_votes: 3
             recommend_store_to_friend: 3
@@ -229255,6 +229257,7 @@ components:
             share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
             individual_reviews:
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -229293,6 +229296,7 @@ components:
               rating_score1: 1.9626702727164813
               status: approved
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -230664,6 +230668,7 @@ components:
     ItemReview:
       example:
         featured: true
+        merchant_reply_dts: merchant_reply_dts
         rating_score10: 5.573385265048522
         helperful_no_votes: 3
         recommend_store_to_friend: 3
@@ -230717,6 +230722,10 @@ components:
         merchant_reply:
           description: Merchant Reply (set to an empty string to remove)
           maxLength: 10000
+          type: string
+        merchant_reply_dts:
+          description: Date/time the merchant reply was last changed
+          format: dateTime
           type: string
         order_id:
           type: string
@@ -230840,6 +230849,7 @@ components:
             next_offset: 4
         review:
           featured: true
+          merchant_reply_dts: merchant_reply_dts
           rating_score10: 5.573385265048522
           helperful_no_votes: 3
           recommend_store_to_friend: 3
@@ -230908,6 +230918,7 @@ components:
         share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
         individual_reviews:
         - featured: true
+          merchant_reply_dts: merchant_reply_dts
           rating_score10: 5.573385265048522
           helperful_no_votes: 3
           recommend_store_to_friend: 3
@@ -230946,6 +230957,7 @@ components:
           rating_score1: 1.9626702727164813
           status: approved
         - featured: true
+          merchant_reply_dts: merchant_reply_dts
           rating_score10: 5.573385265048522
           helperful_no_votes: 3
           recommend_store_to_friend: 3
@@ -231040,6 +231052,7 @@ components:
             next_offset: 4
         reviews:
         - featured: true
+          merchant_reply_dts: merchant_reply_dts
           rating_score10: 5.573385265048522
           helperful_no_votes: 3
           recommend_store_to_friend: 3
@@ -231078,6 +231091,7 @@ components:
           rating_score1: 1.9626702727164813
           status: approved
         - featured: true
+          merchant_reply_dts: merchant_reply_dts
           rating_score10: 5.573385265048522
           helperful_no_votes: 3
           recommend_store_to_friend: 3
@@ -231766,6 +231780,7 @@ components:
             share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
             individual_reviews:
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -231804,6 +231819,7 @@ components:
               rating_score1: 1.9626702727164813
               status: approved
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -233076,6 +233092,7 @@ components:
             share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
             individual_reviews:
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -233114,6 +233131,7 @@ components:
               rating_score1: 1.9626702727164813
               status: approved
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -234416,6 +234434,7 @@ components:
             share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
             individual_reviews:
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -234454,6 +234473,7 @@ components:
               rating_score1: 1.9626702727164813
               status: approved
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -235726,6 +235746,7 @@ components:
             share_reviews_with_merchant_item_id: share_reviews_with_merchant_item_id
             individual_reviews:
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -235764,6 +235785,7 @@ components:
               rating_score1: 1.9626702727164813
               status: approved
             - featured: true
+              merchant_reply_dts: merchant_reply_dts
               rating_score10: 5.573385265048522
               helperful_no_votes: 3
               recommend_store_to_friend: 3
@@ -290761,21 +290783,17 @@ components:
       type: object
     TransactionEmail:
       example:
-        store_front_fs_directory_oid: 5
-        file_name: file_name
+        sms_enabled: true
+        sms_supported: true
         subject: subject
-        store_front_fs_file_oid: 5
+        sms_esp_twilio_uuid: sms_esp_twilio_uuid
         handlebar_variables:
         - handlebar_variables
         - handlebar_variables
         content: content
-        esp_domain_uuid: esp_domain_uuid
         path: path
-        template_path_relative_path: template_path_relative_path
-        size: size
-        file_exists: true
-        esp_friendly_name: esp_friendly_name
-        invalid: true
+        sms_phone_number: sms_phone_number
+        sms_content: sms_content
         options:
         - templateType: templateType
           merchantEmailDeliveryOptionOid: 6
@@ -290794,11 +290812,20 @@ components:
           storeFrontOid: 1
           selected: true
         syntax_errors: syntax_errors
-        theme_relative_path: theme_relative_path
-        esp_user: esp_user
         last_modified: last_modified
         library_item_oid: 0
         group: group
+        store_front_fs_directory_oid: 5
+        file_name: file_name
+        store_front_fs_file_oid: 5
+        esp_domain_uuid: esp_domain_uuid
+        template_path_relative_path: template_path_relative_path
+        size: size
+        file_exists: true
+        esp_friendly_name: esp_friendly_name
+        invalid: true
+        theme_relative_path: theme_relative_path
+        esp_user: esp_user
       properties:
         content:
           description: Actual template contents
@@ -290852,6 +290879,25 @@ components:
         size:
           description: Size of file in friendly description
           type: string
+        sms_content:
+          description: SMS message body.  Supports the same handlebar variables as
+            the email template.
+          type: string
+        sms_enabled:
+          description: "True if an SMS message should be sent for this notification.\
+            \  Defaults to false.  If omitted on update, the SMS settings are left\
+            \ unchanged."
+          type: boolean
+        sms_esp_twilio_uuid:
+          description: The uuid of the Twilio account used to send the SMS message
+          type: string
+        sms_phone_number:
+          description: The Twilio phone number (E.164 format) the SMS message is sent
+            from
+          type: string
+        sms_supported:
+          description: True if this notification can send SMS messages
+          type: boolean
         store_front_fs_directory_oid:
           description: Internal identifier used to store and retrieve template from
             filesystem
@@ -290968,21 +291014,17 @@ components:
           error_code: error_code
           object_id: object_id
         email:
-          store_front_fs_directory_oid: 5
-          file_name: file_name
+          sms_enabled: true
+          sms_supported: true
           subject: subject
-          store_front_fs_file_oid: 5
+          sms_esp_twilio_uuid: sms_esp_twilio_uuid
           handlebar_variables:
           - handlebar_variables
           - handlebar_variables
           content: content
-          esp_domain_uuid: esp_domain_uuid
           path: path
-          template_path_relative_path: template_path_relative_path
-          size: size
-          file_exists: true
-          esp_friendly_name: esp_friendly_name
-          invalid: true
+          sms_phone_number: sms_phone_number
+          sms_content: sms_content
           options:
           - templateType: templateType
             merchantEmailDeliveryOptionOid: 6
@@ -291001,11 +291043,20 @@ components:
             storeFrontOid: 1
             selected: true
           syntax_errors: syntax_errors
-          theme_relative_path: theme_relative_path
-          esp_user: esp_user
           last_modified: last_modified
           library_item_oid: 0
           group: group
+          store_front_fs_directory_oid: 5
+          file_name: file_name
+          store_front_fs_file_oid: 5
+          esp_domain_uuid: esp_domain_uuid
+          template_path_relative_path: template_path_relative_path
+          size: size
+          file_exists: true
+          esp_friendly_name: esp_friendly_name
+          invalid: true
+          theme_relative_path: theme_relative_path
+          esp_user: esp_user
       properties:
         email:
           $ref: '#/components/schemas/TransactionEmail'

@@ -70,6 +70,10 @@ public class ItemReview {
   @SerializedName(SERIALIZED_NAME_MERCHANT_REPLY)
   private String merchantReply;
 
+  public static final String SERIALIZED_NAME_MERCHANT_REPLY_DTS = "merchant_reply_dts";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_REPLY_DTS)
+  private String merchantReplyDts;
+
   public static final String SERIALIZED_NAME_ORDER_ID = "order_id";
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   private String orderId;
@@ -368,6 +372,29 @@ public class ItemReview {
 
   public void setMerchantReply(String merchantReply) {
     this.merchantReply = merchantReply;
+  }
+
+
+  public ItemReview merchantReplyDts(String merchantReplyDts) {
+    
+    this.merchantReplyDts = merchantReplyDts;
+    return this;
+  }
+
+   /**
+   * Date/time the merchant reply was last changed
+   * @return merchantReplyDts
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Date/time the merchant reply was last changed")
+
+  public String getMerchantReplyDts() {
+    return merchantReplyDts;
+  }
+
+
+  public void setMerchantReplyDts(String merchantReplyDts) {
+    this.merchantReplyDts = merchantReplyDts;
   }
 
 
@@ -1145,6 +1172,7 @@ public class ItemReview {
         Objects.equals(this.helperfulNoVotes, itemReview.helperfulNoVotes) &&
         Objects.equals(this.helpfulYesVotes, itemReview.helpfulYesVotes) &&
         Objects.equals(this.merchantReply, itemReview.merchantReply) &&
+        Objects.equals(this.merchantReplyDts, itemReview.merchantReplyDts) &&
         Objects.equals(this.orderId, itemReview.orderId) &&
         Objects.equals(this.overall, itemReview.overall) &&
         Objects.equals(this.ratingName1, itemReview.ratingName1) &&
@@ -1182,7 +1210,7 @@ public class ItemReview {
 
   @Override
   public int hashCode() {
-    return Objects.hash(customerProfileOid, featured, helperfulNoVotes, helpfulYesVotes, merchantReply, orderId, overall, ratingName1, ratingName10, ratingName2, ratingName3, ratingName4, ratingName5, ratingName6, ratingName7, ratingName8, ratingName9, ratingScore1, ratingScore10, ratingScore2, ratingScore3, ratingScore4, ratingScore5, ratingScore6, ratingScore7, ratingScore8, ratingScore9, recommendStoreToFriend, recommendToFriend, review, reviewOid, reviewedNickname, reviewerEmail, reviewerLocation, status, storeFeedback, submittedDts, title);
+    return Objects.hash(customerProfileOid, featured, helperfulNoVotes, helpfulYesVotes, merchantReply, merchantReplyDts, orderId, overall, ratingName1, ratingName10, ratingName2, ratingName3, ratingName4, ratingName5, ratingName6, ratingName7, ratingName8, ratingName9, ratingScore1, ratingScore10, ratingScore2, ratingScore3, ratingScore4, ratingScore5, ratingScore6, ratingScore7, ratingScore8, ratingScore9, recommendStoreToFriend, recommendToFriend, review, reviewOid, reviewedNickname, reviewerEmail, reviewerLocation, status, storeFeedback, submittedDts, title);
   }
 
   @Override
@@ -1194,6 +1222,7 @@ public class ItemReview {
     sb.append("    helperfulNoVotes: ").append(toIndentedString(helperfulNoVotes)).append("\n");
     sb.append("    helpfulYesVotes: ").append(toIndentedString(helpfulYesVotes)).append("\n");
     sb.append("    merchantReply: ").append(toIndentedString(merchantReply)).append("\n");
+    sb.append("    merchantReplyDts: ").append(toIndentedString(merchantReplyDts)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
     sb.append("    overall: ").append(toIndentedString(overall)).append("\n");
     sb.append("    ratingName1: ").append(toIndentedString(ratingName1)).append("\n");
@@ -1254,6 +1283,7 @@ public class ItemReview {
     openapiFields.add("helperful_no_votes");
     openapiFields.add("helpful_yes_votes");
     openapiFields.add("merchant_reply");
+    openapiFields.add("merchant_reply_dts");
     openapiFields.add("order_id");
     openapiFields.add("overall");
     openapiFields.add("rating_name1");
@@ -1316,6 +1346,9 @@ public class ItemReview {
       }
       if (jsonObj.get("merchant_reply") != null && !jsonObj.get("merchant_reply").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `merchant_reply` to be a primitive type in the JSON string but got `%s`", jsonObj.get("merchant_reply").toString()));
+      }
+      if (jsonObj.get("merchant_reply_dts") != null && !jsonObj.get("merchant_reply_dts").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `merchant_reply_dts` to be a primitive type in the JSON string but got `%s`", jsonObj.get("merchant_reply_dts").toString()));
       }
       if (jsonObj.get("order_id") != null && !jsonObj.get("order_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `order_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("order_id").toString()));

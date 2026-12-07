@@ -108,6 +108,26 @@ public class TransactionEmail {
   @SerializedName(SERIALIZED_NAME_SIZE)
   private String size;
 
+  public static final String SERIALIZED_NAME_SMS_CONTENT = "sms_content";
+  @SerializedName(SERIALIZED_NAME_SMS_CONTENT)
+  private String smsContent;
+
+  public static final String SERIALIZED_NAME_SMS_ENABLED = "sms_enabled";
+  @SerializedName(SERIALIZED_NAME_SMS_ENABLED)
+  private Boolean smsEnabled;
+
+  public static final String SERIALIZED_NAME_SMS_ESP_TWILIO_UUID = "sms_esp_twilio_uuid";
+  @SerializedName(SERIALIZED_NAME_SMS_ESP_TWILIO_UUID)
+  private String smsEspTwilioUuid;
+
+  public static final String SERIALIZED_NAME_SMS_PHONE_NUMBER = "sms_phone_number";
+  @SerializedName(SERIALIZED_NAME_SMS_PHONE_NUMBER)
+  private String smsPhoneNumber;
+
+  public static final String SERIALIZED_NAME_SMS_SUPPORTED = "sms_supported";
+  @SerializedName(SERIALIZED_NAME_SMS_SUPPORTED)
+  private Boolean smsSupported;
+
   public static final String SERIALIZED_NAME_STORE_FRONT_FS_DIRECTORY_OID = "store_front_fs_directory_oid";
   @SerializedName(SERIALIZED_NAME_STORE_FRONT_FS_DIRECTORY_OID)
   private Integer storeFrontFsDirectoryOid;
@@ -473,6 +493,121 @@ public class TransactionEmail {
   }
 
 
+  public TransactionEmail smsContent(String smsContent) {
+    
+    this.smsContent = smsContent;
+    return this;
+  }
+
+   /**
+   * SMS message body.  Supports the same handlebar variables as the email template.
+   * @return smsContent
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "SMS message body.  Supports the same handlebar variables as the email template.")
+
+  public String getSmsContent() {
+    return smsContent;
+  }
+
+
+  public void setSmsContent(String smsContent) {
+    this.smsContent = smsContent;
+  }
+
+
+  public TransactionEmail smsEnabled(Boolean smsEnabled) {
+    
+    this.smsEnabled = smsEnabled;
+    return this;
+  }
+
+   /**
+   * True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.
+   * @return smsEnabled
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.")
+
+  public Boolean getSmsEnabled() {
+    return smsEnabled;
+  }
+
+
+  public void setSmsEnabled(Boolean smsEnabled) {
+    this.smsEnabled = smsEnabled;
+  }
+
+
+  public TransactionEmail smsEspTwilioUuid(String smsEspTwilioUuid) {
+    
+    this.smsEspTwilioUuid = smsEspTwilioUuid;
+    return this;
+  }
+
+   /**
+   * The uuid of the Twilio account used to send the SMS message
+   * @return smsEspTwilioUuid
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The uuid of the Twilio account used to send the SMS message")
+
+  public String getSmsEspTwilioUuid() {
+    return smsEspTwilioUuid;
+  }
+
+
+  public void setSmsEspTwilioUuid(String smsEspTwilioUuid) {
+    this.smsEspTwilioUuid = smsEspTwilioUuid;
+  }
+
+
+  public TransactionEmail smsPhoneNumber(String smsPhoneNumber) {
+    
+    this.smsPhoneNumber = smsPhoneNumber;
+    return this;
+  }
+
+   /**
+   * The Twilio phone number (E.164 format) the SMS message is sent from
+   * @return smsPhoneNumber
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The Twilio phone number (E.164 format) the SMS message is sent from")
+
+  public String getSmsPhoneNumber() {
+    return smsPhoneNumber;
+  }
+
+
+  public void setSmsPhoneNumber(String smsPhoneNumber) {
+    this.smsPhoneNumber = smsPhoneNumber;
+  }
+
+
+  public TransactionEmail smsSupported(Boolean smsSupported) {
+    
+    this.smsSupported = smsSupported;
+    return this;
+  }
+
+   /**
+   * True if this notification can send SMS messages
+   * @return smsSupported
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True if this notification can send SMS messages")
+
+  public Boolean getSmsSupported() {
+    return smsSupported;
+  }
+
+
+  public void setSmsSupported(Boolean smsSupported) {
+    this.smsSupported = smsSupported;
+  }
+
+
   public TransactionEmail storeFrontFsDirectoryOid(Integer storeFrontFsDirectoryOid) {
     
     this.storeFrontFsDirectoryOid = storeFrontFsDirectoryOid;
@@ -635,6 +770,11 @@ public class TransactionEmail {
         Objects.equals(this.options, transactionEmail.options) &&
         Objects.equals(this.path, transactionEmail.path) &&
         Objects.equals(this.size, transactionEmail.size) &&
+        Objects.equals(this.smsContent, transactionEmail.smsContent) &&
+        Objects.equals(this.smsEnabled, transactionEmail.smsEnabled) &&
+        Objects.equals(this.smsEspTwilioUuid, transactionEmail.smsEspTwilioUuid) &&
+        Objects.equals(this.smsPhoneNumber, transactionEmail.smsPhoneNumber) &&
+        Objects.equals(this.smsSupported, transactionEmail.smsSupported) &&
         Objects.equals(this.storeFrontFsDirectoryOid, transactionEmail.storeFrontFsDirectoryOid) &&
         Objects.equals(this.storeFrontFsFileOid, transactionEmail.storeFrontFsFileOid) &&
         Objects.equals(this.subject, transactionEmail.subject) &&
@@ -645,7 +785,7 @@ public class TransactionEmail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, espDomainUuid, espFriendlyName, espUser, fileExists, fileName, group, handlebarVariables, invalid, lastModified, libraryItemOid, options, path, size, storeFrontFsDirectoryOid, storeFrontFsFileOid, subject, syntaxErrors, templatePathRelativePath, themeRelativePath);
+    return Objects.hash(content, espDomainUuid, espFriendlyName, espUser, fileExists, fileName, group, handlebarVariables, invalid, lastModified, libraryItemOid, options, path, size, smsContent, smsEnabled, smsEspTwilioUuid, smsPhoneNumber, smsSupported, storeFrontFsDirectoryOid, storeFrontFsFileOid, subject, syntaxErrors, templatePathRelativePath, themeRelativePath);
   }
 
   @Override
@@ -666,6 +806,11 @@ public class TransactionEmail {
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
+    sb.append("    smsContent: ").append(toIndentedString(smsContent)).append("\n");
+    sb.append("    smsEnabled: ").append(toIndentedString(smsEnabled)).append("\n");
+    sb.append("    smsEspTwilioUuid: ").append(toIndentedString(smsEspTwilioUuid)).append("\n");
+    sb.append("    smsPhoneNumber: ").append(toIndentedString(smsPhoneNumber)).append("\n");
+    sb.append("    smsSupported: ").append(toIndentedString(smsSupported)).append("\n");
     sb.append("    storeFrontFsDirectoryOid: ").append(toIndentedString(storeFrontFsDirectoryOid)).append("\n");
     sb.append("    storeFrontFsFileOid: ").append(toIndentedString(storeFrontFsFileOid)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
@@ -708,6 +853,11 @@ public class TransactionEmail {
     openapiFields.add("options");
     openapiFields.add("path");
     openapiFields.add("size");
+    openapiFields.add("sms_content");
+    openapiFields.add("sms_enabled");
+    openapiFields.add("sms_esp_twilio_uuid");
+    openapiFields.add("sms_phone_number");
+    openapiFields.add("sms_supported");
     openapiFields.add("store_front_fs_directory_oid");
     openapiFields.add("store_front_fs_file_oid");
     openapiFields.add("subject");
@@ -783,6 +933,15 @@ public class TransactionEmail {
       }
       if (jsonObj.get("size") != null && !jsonObj.get("size").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `size` to be a primitive type in the JSON string but got `%s`", jsonObj.get("size").toString()));
+      }
+      if (jsonObj.get("sms_content") != null && !jsonObj.get("sms_content").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sms_content` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sms_content").toString()));
+      }
+      if (jsonObj.get("sms_esp_twilio_uuid") != null && !jsonObj.get("sms_esp_twilio_uuid").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sms_esp_twilio_uuid` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sms_esp_twilio_uuid").toString()));
+      }
+      if (jsonObj.get("sms_phone_number") != null && !jsonObj.get("sms_phone_number").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sms_phone_number` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sms_phone_number").toString()));
       }
       if (jsonObj.get("subject") != null && !jsonObj.get("subject").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `subject` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject").toString()));

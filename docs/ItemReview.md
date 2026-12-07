@@ -12,6 +12,7 @@
 |**helperfulNoVotes** | **Integer** |  |  [optional] |
 |**helpfulYesVotes** | **Integer** |  |  [optional] |
 |**merchantReply** | **String** | Merchant Reply (set to an empty string to remove) |  [optional] |
+|**merchantReplyDts** | **String** | Date/time the merchant reply was last changed |  [optional] |
 |**orderId** | **String** |  |  [optional] |
 |**overall** | **BigDecimal** |  |  [optional] |
 |**ratingName1** | **String** | Rating Name 1 |  [optional] |

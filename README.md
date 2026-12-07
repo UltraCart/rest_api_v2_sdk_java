@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.265</version>
+    <version>4.1.266</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.265"
+     implementation "com.ultracart:rest-sdk:4.1.266"
   }
 ```
 
@@ -2652,6 +2652,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.266 | 12/07/2026 | review commented dts field |
 | 4.1.265 | 12/04/2026 | sfvb internal testing |
 | 4.1.264 | 12/03/2026 | conversation - queue ring_all_available_agents attribute |
 | 4.1.263 | 12/01/2026 | auto order update frequency method and order.workflow tags |
