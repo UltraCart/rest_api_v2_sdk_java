@@ -60,6 +60,59 @@ public class SfvbThemeFont {
   @SerializedName(SERIALIZED_NAME_SIZE)
   private String size;
 
+  /**
+   * CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply.
+   */
+  @JsonAdapter(StyleEnum.Adapter.class)
+  public enum StyleEnum {
+    EMPTY(""),
+    
+    NORMAL("normal"),
+    
+    ITALIC("italic");
+
+    private String value;
+
+    StyleEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static StyleEnum fromValue(String value) {
+      for (StyleEnum b : StyleEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<StyleEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final StyleEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public StyleEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return StyleEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_STYLE = "style";
+  @SerializedName(SERIALIZED_NAME_STYLE)
+  private StyleEnum style;
+
   public static final String SERIALIZED_NAME_WEIGHT = "weight";
   @SerializedName(SERIALIZED_NAME_WEIGHT)
   private String weight;
@@ -121,6 +174,29 @@ public class SfvbThemeFont {
   }
 
 
+  public SfvbThemeFont style(StyleEnum style) {
+    
+    this.style = style;
+    return this;
+  }
+
+   /**
+   * CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply.
+   * @return style
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.")
+
+  public StyleEnum getStyle() {
+    return style;
+  }
+
+
+  public void setStyle(StyleEnum style) {
+    this.style = style;
+  }
+
+
   public SfvbThemeFont weight(String weight) {
     
     this.weight = weight;
@@ -156,12 +232,13 @@ public class SfvbThemeFont {
     SfvbThemeFont sfvbThemeFont = (SfvbThemeFont) o;
     return Objects.equals(this.families, sfvbThemeFont.families) &&
         Objects.equals(this.size, sfvbThemeFont.size) &&
+        Objects.equals(this.style, sfvbThemeFont.style) &&
         Objects.equals(this.weight, sfvbThemeFont.weight);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(families, size, weight);
+    return Objects.hash(families, size, style, weight);
   }
 
   @Override
@@ -170,6 +247,7 @@ public class SfvbThemeFont {
     sb.append("class SfvbThemeFont {\n");
     sb.append("    families: ").append(toIndentedString(families)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
+    sb.append("    style: ").append(toIndentedString(style)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -195,6 +273,7 @@ public class SfvbThemeFont {
     openapiFields = new HashSet<String>();
     openapiFields.add("families");
     openapiFields.add("size");
+    openapiFields.add("style");
     openapiFields.add("weight");
 
     // a set of required properties/fields (JSON key names)
@@ -237,6 +316,9 @@ public class SfvbThemeFont {
       }
       if (jsonObj.get("size") != null && !jsonObj.get("size").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `size` to be a primitive type in the JSON string but got `%s`", jsonObj.get("size").toString()));
+      }
+      if (jsonObj.get("style") != null && !jsonObj.get("style").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `style` to be a primitive type in the JSON string but got `%s`", jsonObj.get("style").toString()));
       }
       if (jsonObj.get("weight") != null && !jsonObj.get("weight").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `weight` to be a primitive type in the JSON string but got `%s`", jsonObj.get("weight").toString()));
