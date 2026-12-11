@@ -294,6 +294,14 @@ public class Customer {
   @SerializedName(SERIALIZED_NAME_SIGNUP_DTS)
   private String signupDts;
 
+  public static final String SERIALIZED_NAME_SIGNUP_STOREFRONT_HOST_NAME = "signup_storefront_host_name";
+  @SerializedName(SERIALIZED_NAME_SIGNUP_STOREFRONT_HOST_NAME)
+  private String signupStorefrontHostName;
+
+  public static final String SERIALIZED_NAME_SIGNUP_STOREFRONT_OID = "signup_storefront_oid";
+  @SerializedName(SERIALIZED_NAME_SIGNUP_STOREFRONT_OID)
+  private Integer signupStorefrontOid;
+
   public static final String SERIALIZED_NAME_SOFTWARE_ENTITLEMENTS = "software_entitlements";
   @SerializedName(SERIALIZED_NAME_SOFTWARE_ENTITLEMENTS)
   private List<CustomerSoftwareEntitlement> softwareEntitlements = null;
@@ -1701,6 +1709,52 @@ public class Customer {
   }
 
 
+  public Customer signupStorefrontHostName(String signupStorefrontHostName) {
+    
+    this.signupStorefrontHostName = signupStorefrontHostName;
+    return this;
+  }
+
+   /**
+   * StoreFront host name the customer signed up through (wholesale signup)
+   * @return signupStorefrontHostName
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "StoreFront host name the customer signed up through (wholesale signup)")
+
+  public String getSignupStorefrontHostName() {
+    return signupStorefrontHostName;
+  }
+
+
+  public void setSignupStorefrontHostName(String signupStorefrontHostName) {
+    this.signupStorefrontHostName = signupStorefrontHostName;
+  }
+
+
+  public Customer signupStorefrontOid(Integer signupStorefrontOid) {
+    
+    this.signupStorefrontOid = signupStorefrontOid;
+    return this;
+  }
+
+   /**
+   * StoreFront oid the customer signed up through (wholesale signup)
+   * @return signupStorefrontOid
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "StoreFront oid the customer signed up through (wholesale signup)")
+
+  public Integer getSignupStorefrontOid() {
+    return signupStorefrontOid;
+  }
+
+
+  public void setSignupStorefrontOid(Integer signupStorefrontOid) {
+    this.signupStorefrontOid = signupStorefrontOid;
+  }
+
+
   public Customer softwareEntitlements(List<CustomerSoftwareEntitlement> softwareEntitlements) {
     
     this.softwareEntitlements = softwareEntitlements;
@@ -2036,6 +2090,8 @@ public class Customer {
         Objects.equals(this.sendSignupNotification, customer.sendSignupNotification) &&
         Objects.equals(this.shipping, customer.shipping) &&
         Objects.equals(this.signupDts, customer.signupDts) &&
+        Objects.equals(this.signupStorefrontHostName, customer.signupStorefrontHostName) &&
+        Objects.equals(this.signupStorefrontOid, customer.signupStorefrontOid) &&
         Objects.equals(this.softwareEntitlements, customer.softwareEntitlements) &&
         Objects.equals(this.suppressBuysafe, customer.suppressBuysafe) &&
         Objects.equals(this.tags, customer.tags) &&
@@ -2051,7 +2107,7 @@ public class Customer {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activity, affiliateOid, allow3rdPartyBilling, allowCod, allowDropShipping, allowPurchaseOrder, allowQuoteRequest, allowSelectionOfAddressType, attachments, autoApproveCod, autoApprovePurchaseOrder, automaticMerchantNotes, billing, birthDate, businessNotes, cards, ccEmails, customerProfileOid, dhlAccountNumber, dhlDutyAccountNumber, doNotSendMail, edi, email, exemptShippingHandlingCharge, fax, fedexAccountNumber, freeShipping, freeShippingMinimum, lastModifiedBy, lastModifiedDts, loyalty, maximumItemCount, merchantId, minimumItemCount, minimumSubtotal, noCoupons, noFreeShipping, noRealtimeCharge, orders, ordersSummary, password, pricingTiers, privacy, properties, qbClass, qbCode, qbTaxExemptionReasonCode, quickbooksOnlineCustomerId, quotes, quotesSummary, referralSource, reviewer, salesRepCode, sendSignupNotification, shipping, signupDts, softwareEntitlements, suppressBuysafe, tags, taxCodes, taxExempt, taxId, terms, trackSeparately, unapproved, upsAccountNumber, websiteUrl);
+    return Objects.hash(activity, affiliateOid, allow3rdPartyBilling, allowCod, allowDropShipping, allowPurchaseOrder, allowQuoteRequest, allowSelectionOfAddressType, attachments, autoApproveCod, autoApprovePurchaseOrder, automaticMerchantNotes, billing, birthDate, businessNotes, cards, ccEmails, customerProfileOid, dhlAccountNumber, dhlDutyAccountNumber, doNotSendMail, edi, email, exemptShippingHandlingCharge, fax, fedexAccountNumber, freeShipping, freeShippingMinimum, lastModifiedBy, lastModifiedDts, loyalty, maximumItemCount, merchantId, minimumItemCount, minimumSubtotal, noCoupons, noFreeShipping, noRealtimeCharge, orders, ordersSummary, password, pricingTiers, privacy, properties, qbClass, qbCode, qbTaxExemptionReasonCode, quickbooksOnlineCustomerId, quotes, quotesSummary, referralSource, reviewer, salesRepCode, sendSignupNotification, shipping, signupDts, signupStorefrontHostName, signupStorefrontOid, softwareEntitlements, suppressBuysafe, tags, taxCodes, taxExempt, taxId, terms, trackSeparately, unapproved, upsAccountNumber, websiteUrl);
   }
 
   @Override
@@ -2114,6 +2170,8 @@ public class Customer {
     sb.append("    sendSignupNotification: ").append(toIndentedString(sendSignupNotification)).append("\n");
     sb.append("    shipping: ").append(toIndentedString(shipping)).append("\n");
     sb.append("    signupDts: ").append(toIndentedString(signupDts)).append("\n");
+    sb.append("    signupStorefrontHostName: ").append(toIndentedString(signupStorefrontHostName)).append("\n");
+    sb.append("    signupStorefrontOid: ").append(toIndentedString(signupStorefrontOid)).append("\n");
     sb.append("    softwareEntitlements: ").append(toIndentedString(softwareEntitlements)).append("\n");
     sb.append("    suppressBuysafe: ").append(toIndentedString(suppressBuysafe)).append("\n");
     sb.append("    tags: ").append(toIndentedString(tags)).append("\n");
@@ -2203,6 +2261,8 @@ public class Customer {
     openapiFields.add("send_signup_notification");
     openapiFields.add("shipping");
     openapiFields.add("signup_dts");
+    openapiFields.add("signup_storefront_host_name");
+    openapiFields.add("signup_storefront_oid");
     openapiFields.add("software_entitlements");
     openapiFields.add("suppress_buysafe");
     openapiFields.add("tags");
@@ -2430,6 +2490,9 @@ public class Customer {
       }
       if (jsonObj.get("signup_dts") != null && !jsonObj.get("signup_dts").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `signup_dts` to be a primitive type in the JSON string but got `%s`", jsonObj.get("signup_dts").toString()));
+      }
+      if (jsonObj.get("signup_storefront_host_name") != null && !jsonObj.get("signup_storefront_host_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `signup_storefront_host_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("signup_storefront_host_name").toString()));
       }
       JsonArray jsonArraysoftwareEntitlements = jsonObj.getAsJsonArray("software_entitlements");
       if (jsonArraysoftwareEntitlements != null) {

@@ -63,6 +63,8 @@
 |**sendSignupNotification** | **Boolean** | Send signup notification, if true during customer creation, will send a notification. |  [optional] |
 |**shipping** | [**List&lt;CustomerShipping&gt;**](CustomerShipping.md) | Shipping addresses for this customer |  [optional] |
 |**signupDts** | **String** | Signup date |  [optional] |
+|**signupStorefrontHostName** | **String** | StoreFront host name the customer signed up through (wholesale signup) |  [optional] |
+|**signupStorefrontOid** | **Integer** | StoreFront oid the customer signed up through (wholesale signup) |  [optional] |
 |**softwareEntitlements** | [**List&lt;CustomerSoftwareEntitlement&gt;**](CustomerSoftwareEntitlement.md) | Software entitlements owned by this customer |  [optional] |
 |**suppressBuysafe** | **Boolean** | Suppress buySAFE (deprecated) |  [optional] |
 |**tags** | [**List&lt;CustomerTag&gt;**](CustomerTag.md) | Tags for this customer |  [optional] |
