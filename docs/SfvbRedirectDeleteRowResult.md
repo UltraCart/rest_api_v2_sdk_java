@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**excludeFromSitemap** | **Boolean** | True when the rule&#39;s source is left out of the generated sitemap, for a backup.  Left out means false. |  [optional] |
 |**hashSha256** | **String** | The rule&#39;s current hash.  Absent when not_found. |  [optional] |
 |**note** | **String** | The rule&#39;s note. |  [optional] |
 |**redirectId** | **Integer** | The rule. |  [optional] |

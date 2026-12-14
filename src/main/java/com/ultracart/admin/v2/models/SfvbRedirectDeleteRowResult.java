@@ -49,6 +49,10 @@ import com.ultracart.admin.v2.util.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SfvbRedirectDeleteRowResult {
+  public static final String SERIALIZED_NAME_EXCLUDE_FROM_SITEMAP = "exclude_from_sitemap";
+  @SerializedName(SERIALIZED_NAME_EXCLUDE_FROM_SITEMAP)
+  private Boolean excludeFromSitemap;
+
   public static final String SERIALIZED_NAME_HASH_SHA256 = "hash_sha256";
   @SerializedName(SERIALIZED_NAME_HASH_SHA256)
   private String hashSha256;
@@ -134,6 +138,29 @@ public class SfvbRedirectDeleteRowResult {
 
   public SfvbRedirectDeleteRowResult() { 
   }
+
+  public SfvbRedirectDeleteRowResult excludeFromSitemap(Boolean excludeFromSitemap) {
+    
+    this.excludeFromSitemap = excludeFromSitemap;
+    return this;
+  }
+
+   /**
+   * True when the rule&#39;s source is left out of the generated sitemap, for a backup.  Left out means false.
+   * @return excludeFromSitemap
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.")
+
+  public Boolean getExcludeFromSitemap() {
+    return excludeFromSitemap;
+  }
+
+
+  public void setExcludeFromSitemap(Boolean excludeFromSitemap) {
+    this.excludeFromSitemap = excludeFromSitemap;
+  }
+
 
   public SfvbRedirectDeleteRowResult hashSha256(String hashSha256) {
     
@@ -329,7 +356,8 @@ public class SfvbRedirectDeleteRowResult {
       return false;
     }
     SfvbRedirectDeleteRowResult sfvbRedirectDeleteRowResult = (SfvbRedirectDeleteRowResult) o;
-    return Objects.equals(this.hashSha256, sfvbRedirectDeleteRowResult.hashSha256) &&
+    return Objects.equals(this.excludeFromSitemap, sfvbRedirectDeleteRowResult.excludeFromSitemap) &&
+        Objects.equals(this.hashSha256, sfvbRedirectDeleteRowResult.hashSha256) &&
         Objects.equals(this.note, sfvbRedirectDeleteRowResult.note) &&
         Objects.equals(this.redirectId, sfvbRedirectDeleteRowResult.redirectId) &&
         Objects.equals(this.result, sfvbRedirectDeleteRowResult.result) &&
@@ -341,13 +369,14 @@ public class SfvbRedirectDeleteRowResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashSha256, note, redirectId, result, source, status, target, type);
+    return Objects.hash(excludeFromSitemap, hashSha256, note, redirectId, result, source, status, target, type);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SfvbRedirectDeleteRowResult {\n");
+    sb.append("    excludeFromSitemap: ").append(toIndentedString(excludeFromSitemap)).append("\n");
     sb.append("    hashSha256: ").append(toIndentedString(hashSha256)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
     sb.append("    redirectId: ").append(toIndentedString(redirectId)).append("\n");
@@ -378,6 +407,7 @@ public class SfvbRedirectDeleteRowResult {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("exclude_from_sitemap");
     openapiFields.add("hash_sha256");
     openapiFields.add("note");
     openapiFields.add("redirect_id");

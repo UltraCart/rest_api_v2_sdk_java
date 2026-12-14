@@ -278324,6 +278324,7 @@ components:
         - hash_sha256: hash_sha256
           result: deletable
           note: note
+          exclude_from_sitemap: true
           source: source
           type: type
           redirect_id: 5
@@ -278332,6 +278333,7 @@ components:
         - hash_sha256: hash_sha256
           result: deletable
           note: note
+          exclude_from_sitemap: true
           source: source
           type: type
           redirect_id: 5
@@ -278401,12 +278403,17 @@ components:
         hash_sha256: hash_sha256
         result: deletable
         note: note
+        exclude_from_sitemap: true
         source: source
         type: type
         redirect_id: 5
         status: status
         target: target
       properties:
+        exclude_from_sitemap:
+          description: "True when the rule's source is left out of the generated sitemap,\
+            \ for a backup.  Left out means false."
+          type: boolean
         hash_sha256:
           description: The rule's current hash.  Absent when not_found.
           type: string
