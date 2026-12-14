@@ -61,6 +61,10 @@ public class SfvbRedirectImportRow {
   @SerializedName(SERIALIZED_NAME_SOURCE)
   private String source;
 
+  public static final String SERIALIZED_NAME_STATUS = "status";
+  @SerializedName(SERIALIZED_NAME_STATUS)
+  private String status;
+
   public static final String SERIALIZED_NAME_TARGET = "target";
   @SerializedName(SERIALIZED_NAME_TARGET)
   private String target;
@@ -137,6 +141,29 @@ public class SfvbRedirectImportRow {
   }
 
 
+  public SfvbRedirectImportRow status(String status) {
+    
+    this.status = status;
+    return this;
+  }
+
+   /**
+   * 301 (permanent) or 302 (temporary).  Left out means 301.
+   * @return status
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "301 (permanent) or 302 (temporary).  Left out means 301.")
+
+  public String getStatus() {
+    return status;
+  }
+
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+
   public SfvbRedirectImportRow target(String target) {
     
     this.target = target;
@@ -173,12 +200,13 @@ public class SfvbRedirectImportRow {
     return Objects.equals(this.excludeFromSitemap, sfvbRedirectImportRow.excludeFromSitemap) &&
         Objects.equals(this.note, sfvbRedirectImportRow.note) &&
         Objects.equals(this.source, sfvbRedirectImportRow.source) &&
+        Objects.equals(this.status, sfvbRedirectImportRow.status) &&
         Objects.equals(this.target, sfvbRedirectImportRow.target);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(excludeFromSitemap, note, source, target);
+    return Objects.hash(excludeFromSitemap, note, source, status, target);
   }
 
   @Override
@@ -188,6 +216,7 @@ public class SfvbRedirectImportRow {
     sb.append("    excludeFromSitemap: ").append(toIndentedString(excludeFromSitemap)).append("\n");
     sb.append("    note: ").append(toIndentedString(note)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -214,6 +243,7 @@ public class SfvbRedirectImportRow {
     openapiFields.add("exclude_from_sitemap");
     openapiFields.add("note");
     openapiFields.add("source");
+    openapiFields.add("status");
     openapiFields.add("target");
 
     // a set of required properties/fields (JSON key names)
@@ -247,6 +277,9 @@ public class SfvbRedirectImportRow {
       }
       if (jsonObj.get("source") != null && !jsonObj.get("source").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source").toString()));
+      }
+      if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
       }
       if (jsonObj.get("target") != null && !jsonObj.get("target").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `target` to be a primitive type in the JSON string but got `%s`", jsonObj.get("target").toString()));

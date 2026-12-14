@@ -57,6 +57,10 @@ public class SfvbStorefront {
   @SerializedName(SERIALIZED_NAME_HOST_NAME)
   private String hostName;
 
+  public static final String SERIALIZED_NAME_LOCKED = "locked";
+  @SerializedName(SERIALIZED_NAME_LOCKED)
+  private Boolean locked;
+
   public static final String SERIALIZED_NAME_STOREFRONT_OID = "storefront_oid";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_OID)
   private Integer storefrontOid;
@@ -110,6 +114,29 @@ public class SfvbStorefront {
   }
 
 
+  public SfvbStorefront locked(Boolean locked) {
+    
+    this.locked = locked;
+    return this;
+  }
+
+   /**
+   * True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.
+   * @return locked
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.")
+
+  public Boolean getLocked() {
+    return locked;
+  }
+
+
+  public void setLocked(Boolean locked) {
+    this.locked = locked;
+  }
+
+
   public SfvbStorefront storefrontOid(Integer storefrontOid) {
     
     this.storefrontOid = storefrontOid;
@@ -145,12 +172,13 @@ public class SfvbStorefront {
     SfvbStorefront sfvbStorefront = (SfvbStorefront) o;
     return Objects.equals(this.activeThemeOid, sfvbStorefront.activeThemeOid) &&
         Objects.equals(this.hostName, sfvbStorefront.hostName) &&
+        Objects.equals(this.locked, sfvbStorefront.locked) &&
         Objects.equals(this.storefrontOid, sfvbStorefront.storefrontOid);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeThemeOid, hostName, storefrontOid);
+    return Objects.hash(activeThemeOid, hostName, locked, storefrontOid);
   }
 
   @Override
@@ -159,6 +187,7 @@ public class SfvbStorefront {
     sb.append("class SfvbStorefront {\n");
     sb.append("    activeThemeOid: ").append(toIndentedString(activeThemeOid)).append("\n");
     sb.append("    hostName: ").append(toIndentedString(hostName)).append("\n");
+    sb.append("    locked: ").append(toIndentedString(locked)).append("\n");
     sb.append("    storefrontOid: ").append(toIndentedString(storefrontOid)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -184,6 +213,7 @@ public class SfvbStorefront {
     openapiFields = new HashSet<String>();
     openapiFields.add("active_theme_oid");
     openapiFields.add("host_name");
+    openapiFields.add("locked");
     openapiFields.add("storefront_oid");
 
     // a set of required properties/fields (JSON key names)

@@ -278441,10 +278441,12 @@ components:
         - note: note
           exclude_from_sitemap: true
           source: source
+          status: status
           target: target
         - note: note
           exclude_from_sitemap: true
           source: source
+          status: status
           target: target
       properties:
         plan_hash:
@@ -278611,6 +278613,7 @@ components:
         note: note
         exclude_from_sitemap: true
         source: source
+        status: status
         target: target
       properties:
         exclude_from_sitemap:
@@ -278622,6 +278625,9 @@ components:
           type: string
         source:
           description: The path to catch.
+          type: string
+        status:
+          description: 301 (permanent) or 302 (temporary).  Left out means 301.
           type: string
         target:
           description: Where to send it.
@@ -278730,8 +278736,9 @@ components:
             \ everything below."
           type: string
         status:
-          description: Updates only.  301 turns an admin rule into a permanent redirect.  Leave
-            empty to keep the rule's status.  New rules are always 301.
+          description: "301 (permanent) or 302 (temporary).  On a create, left out\
+            \ means 301.  On an update, left out keeps the rule's status, and 301\
+            \ or 302 switches it.  A rewrite can't be written here."
           type: string
         target:
           description: "A path on the storefront, or a URL on one of its own hosts."
@@ -281190,6 +281197,7 @@ components:
       example:
         active_theme_oid: 0
         storefront_oid: 6
+        locked: true
         host_name: host_name
       properties:
         active_theme_oid:
@@ -281199,6 +281207,12 @@ components:
         host_name:
           description: Host name of the storefront.
           type: string
+        locked:
+          description: "True when the storefront is locked, so the public sees the\
+            \ coming soon page.  Left out means false.  The merchant locks and unlocks\
+            \ it in the admin, on the StoreFront General tab.  The unlock password\
+            \ is never returned."
+          type: boolean
         storefront_oid:
           description: StoreFront oid.
           format: int32
@@ -281209,9 +281223,11 @@ components:
         storefronts:
         - active_theme_oid: 0
           storefront_oid: 6
+          locked: true
           host_name: host_name
         - active_theme_oid: 0
           storefront_oid: 6
+          locked: true
           host_name: host_name
       properties:
         storefronts:
@@ -287852,9 +287868,11 @@ components:
         storefronts:
         - active_theme_oid: 0
           storefront_oid: 6
+          locked: true
           host_name: host_name
         - active_theme_oid: 0
           storefront_oid: 6
+          locked: true
           host_name: host_name
         acting_as_user: true
         cli_version:
