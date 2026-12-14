@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.269</version>
+    <version>4.1.270</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.269"
+     implementation "com.ultracart:rest-sdk:4.1.270"
   }
 ```
 
@@ -618,7 +618,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**getSfvbItemPreorderChildren**](docs/SfvbApi.md#getSfvbItemPreorderChildren) | **GET** /sfvb/storefronts/{storefront_oid}/items/preorder/children | Read the pre-order flag and ETA of a parent item&#39;s variations
 *SfvbApi* | [**getSfvbItemPricing**](docs/SfvbApi.md#getSfvbItemPricing) | **GET** /sfvb/storefronts/{storefront_oid}/items/pricing | Read what an item charges
 *SfvbApi* | [**getSfvbItemRelated**](docs/SfvbApi.md#getSfvbItemRelated) | **GET** /sfvb/storefronts/{storefront_oid}/items/related | Read an item&#39;s related items
-*SfvbApi* | [**getSfvbItemTranslations**](docs/SfvbApi.md#getSfvbItemTranslations) | **GET** /sfvb/storefronts/{storefront_oid}/items/translations | Read an item&#39;s title and extended description translations
+*SfvbApi* | [**getSfvbItemTranslations**](docs/SfvbApi.md#getSfvbItemTranslations) | **GET** /sfvb/storefronts/{storefront_oid}/items/translations | Read an item&#39;s title, extended description and text attribute translations
 *SfvbApi* | [**getSfvbItemVariations**](docs/SfvbApi.md#getSfvbItemVariations) | **GET** /sfvb/storefronts/{storefront_oid}/items/variations | Read an item&#39;s variations
 *SfvbApi* | [**getSfvbLibraryEntry**](docs/SfvbApi.md#getSfvbLibraryEntry) | **GET** /sfvb/storefronts/{storefront_oid}/library/{library_oid} | Read one library entry including its CJSON
 *SfvbApi* | [**getSfvbLibraryHistory**](docs/SfvbApi.md#getSfvbLibraryHistory) | **GET** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/history | List a library entry&#39;s published revisions
@@ -737,7 +737,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**putSfvbItemPricing**](docs/SfvbApi.md#putSfvbItemPricing) | **PUT** /sfvb/storefronts/{storefront_oid}/items/pricing | Change what an item charges
 *SfvbApi* | [**putSfvbItemRelated**](docs/SfvbApi.md#putSfvbItemRelated) | **PUT** /sfvb/storefronts/{storefront_oid}/items/related | Replace an item&#39;s related items
 *SfvbApi* | [**putSfvbItemSeo**](docs/SfvbApi.md#putSfvbItemSeo) | **PUT** /sfvb/storefronts/{storefront_oid}/items/seo | Change an item&#39;s search metadata
-*SfvbApi* | [**putSfvbItemTranslation**](docs/SfvbApi.md#putSfvbItemTranslation) | **PUT** /sfvb/storefronts/{storefront_oid}/items/translations | Set or remove one hand translation of an item&#39;s title or extended description
+*SfvbApi* | [**putSfvbItemTranslation**](docs/SfvbApi.md#putSfvbItemTranslation) | **PUT** /sfvb/storefronts/{storefront_oid}/items/translations | Set or remove one hand translation of an item&#39;s title, extended description or text attribute
 *SfvbApi* | [**putSfvbItemVariations**](docs/SfvbApi.md#putSfvbItemVariations) | **PUT** /sfvb/storefronts/{storefront_oid}/items/variations | Change an item&#39;s variations
 *SfvbApi* | [**putSfvbMenu**](docs/SfvbApi.md#putSfvbMenu) | **PUT** /sfvb/storefronts/{storefront_oid}/menus/{code} | Replace a store menu&#39;s entries
 *SfvbApi* | [**putSfvbPageAttributes**](docs/SfvbApi.md#putSfvbPageAttributes) | **PUT** /sfvb/storefronts/{storefront_oid}/pages/attributes | Change a page&#39;s attributes
@@ -2652,6 +2652,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.270 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.269 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.268 | 12/11/2026 | customer api - expose signup storefront oid and hostname |
 | 4.1.267 | 12/08/2026 | sfvb internal testing |

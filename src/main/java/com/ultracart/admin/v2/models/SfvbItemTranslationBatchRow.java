@@ -53,56 +53,9 @@ public class SfvbItemTranslationBatchRow {
   @SerializedName(SERIALIZED_NAME_CURRENT_SHA256)
   private String currentSha256;
 
-  /**
-   * title or extended_description.
-   */
-  @JsonAdapter(FieldEnum.Adapter.class)
-  public enum FieldEnum {
-    TITLE("title"),
-    
-    EXTENDED_DESCRIPTION("extended_description");
-
-    private String value;
-
-    FieldEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static FieldEnum fromValue(String value) {
-      for (FieldEnum b : FieldEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<FieldEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final FieldEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public FieldEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return FieldEnum.fromValue(value);
-      }
-    }
-  }
-
   public static final String SERIALIZED_NAME_FIELD = "field";
   @SerializedName(SERIALIZED_NAME_FIELD)
-  private FieldEnum field;
+  private String field;
 
   public static final String SERIALIZED_NAME_LANGUAGE = "language";
   @SerializedName(SERIALIZED_NAME_LANGUAGE)
@@ -146,25 +99,25 @@ public class SfvbItemTranslationBatchRow {
   }
 
 
-  public SfvbItemTranslationBatchRow field(FieldEnum field) {
+  public SfvbItemTranslationBatchRow field(String field) {
     
     this.field = field;
     return this;
   }
 
    /**
-   * title or extended_description.
+   * title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
    * @return field
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "title or extended_description.")
+  @ApiModelProperty(value = "title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.")
 
-  public FieldEnum getField() {
+  public String getField() {
     return field;
   }
 
 
-  public void setField(FieldEnum field) {
+  public void setField(String field) {
     this.field = field;
   }
 
