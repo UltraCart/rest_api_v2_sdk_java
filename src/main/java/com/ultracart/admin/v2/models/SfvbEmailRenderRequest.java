@@ -67,6 +67,10 @@ public class SfvbEmailRenderRequest {
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   private String orderId;
 
+  public static final String SERIALIZED_NAME_SMS_CONTENT = "sms_content";
+  @SerializedName(SERIALIZED_NAME_SMS_CONTENT)
+  private String smsContent;
+
   public SfvbEmailRenderRequest() { 
   }
 
@@ -170,6 +174,29 @@ public class SfvbEmailRenderRequest {
   }
 
 
+  public SfvbEmailRenderRequest smsContent(String smsContent) {
+    
+    this.smsContent = smsContent;
+    return this;
+  }
+
+   /**
+   * For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.
+   * @return smsContent
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.")
+
+  public String getSmsContent() {
+    return smsContent;
+  }
+
+
+  public void setSmsContent(String smsContent) {
+    this.smsContent = smsContent;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -183,12 +210,13 @@ public class SfvbEmailRenderRequest {
     return Objects.equals(this.cartItemIds, sfvbEmailRenderRequest.cartItemIds) &&
         Objects.equals(this.cjson, sfvbEmailRenderRequest.cjson) &&
         Objects.equals(this.customerName, sfvbEmailRenderRequest.customerName) &&
-        Objects.equals(this.orderId, sfvbEmailRenderRequest.orderId);
+        Objects.equals(this.orderId, sfvbEmailRenderRequest.orderId) &&
+        Objects.equals(this.smsContent, sfvbEmailRenderRequest.smsContent);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cartItemIds, cjson, customerName, orderId);
+    return Objects.hash(cartItemIds, cjson, customerName, orderId, smsContent);
   }
 
   @Override
@@ -199,6 +227,7 @@ public class SfvbEmailRenderRequest {
     sb.append("    cjson: ").append(toIndentedString(cjson)).append("\n");
     sb.append("    customerName: ").append(toIndentedString(customerName)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
+    sb.append("    smsContent: ").append(toIndentedString(smsContent)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -225,6 +254,7 @@ public class SfvbEmailRenderRequest {
     openapiFields.add("cjson");
     openapiFields.add("customer_name");
     openapiFields.add("order_id");
+    openapiFields.add("sms_content");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -264,6 +294,9 @@ public class SfvbEmailRenderRequest {
       }
       if (jsonObj.get("order_id") != null && !jsonObj.get("order_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `order_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("order_id").toString()));
+      }
+      if (jsonObj.get("sms_content") != null && !jsonObj.get("sms_content").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sms_content` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sms_content").toString()));
       }
   }
 

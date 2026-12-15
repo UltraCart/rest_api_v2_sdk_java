@@ -31475,8 +31475,11 @@ paths:
         \ such as receipt_html.vm, or its display name.  The sender is shared by every\
         \ storefront on the same screen branding theme (sender_shared_with); a sender\
         \ that sends through the merchant's own mail server shows smtp true and never\
-        \ its credentials.  hash_sha256 is the If-Match for an update.  The template\
-        \ itself is a theme file.\n"
+        \ its credentials.  sms, left out for an email that can't send one, is its\
+        \ text message, with enabled, phone_number, content (the stock message while\
+        \ none is saved, content_is_stock), the tokens it can use and max_length.\
+        \  hash_sha256 is the If-Match for an update.  The template itself is a theme\
+        \ file.\n"
       operationId: getSfvbTransactionalEmail
       parameters:
       - in: path
@@ -31546,7 +31549,8 @@ paths:
       - ultraCartOauth:
         - sfvb_read
       - ultraCartSimpleApiKey: []
-      summary: "Read a transactional email's subject, delivery options and sender"
+      summary: "Read a transactional email's subject, delivery options, sender and\
+        \ text message"
       tags:
       - sfvb
       x-accepts: application/json
@@ -31558,7 +31562,10 @@ paths:
         \ and shows the change without writing or using an approval.  Delivery options\
         \ are named by name.  A sender change reaches every storefront on the same\
         \ screen branding theme, and is refused for one that sends through the merchant's\
-        \ own mail server.\n"
+        \ own mail server.  sms_content may use only the email's own tokens.  sms_phone_number\
+        \ must be on the account's Twilio account.  Turning sms_enabled on with no\
+        \ number uses the storefront's SMS number, and with no message saves the stock\
+        \ one.\n"
       operationId: updateSfvbTransactionalEmail
       parameters:
       - in: path
@@ -31665,7 +31672,8 @@ paths:
       - ultraCartOauth:
         - sfvb_write
       - ultraCartSimpleApiKey: []
-      summary: "Change a transactional email's subject, delivery options or sender"
+      summary: "Change a transactional email's subject, delivery options, sender or\
+        \ text message"
       tags:
       - sfvb
       x-codegen-request-body-name: transactional_email_update_request
@@ -31678,7 +31686,11 @@ paths:
         \ or saved.  file_name is the template file, such as receipt_html.vm, or the\
         \ display name.  Give cjson to render an unsaved draft of the email's body\
         \ container in place of the saved one.  The order must be a test order.  Without\
-        \ one the email renders with a made up order.\n"
+        \ one the email renders with a made up order.  For an email that can send\
+        \ a text message, sms is that message for the same order (the saved one, the\
+        \ stock one, or sms_content as a draft) with its length, segments, encoding\
+        \ and any tokens that came out empty; it is sent to no one and its links aren't\
+        \ shortened.\n"
       operationId: renderSfvbTransactionalEmail
       parameters:
       - in: path
@@ -263924,6 +263936,9 @@ components:
           record_name_in_custom_field: 7
           conversion_pixel: conversion_pixel
         transactional_email:
+          sms_phone_number: sms_phone_number
+          sms_content: sms_content
+          sms_enabled: true
           sending_domain_uuid: sending_domain_uuid
           subject: subject
           delivery_options:
@@ -268844,6 +268859,7 @@ components:
       type: object
     SfvbEmailRenderRequest:
       example:
+        sms_content: sms_content
         cart_item_ids:
         - cart_item_ids
         - cart_item_ids
@@ -268870,6 +268886,10 @@ components:
         order_id:
           description: "A test order to render the email with.  Real orders are refused.\
             \  Without one, an order email renders with a made up order."
+          type: string
+        sms_content:
+          description: "For a transactional email, a draft text message to render\
+            \ instead of the saved one.  Nothing is saved."
           type: string
       type: object
     SfvbEmailRenderResponse:
@@ -268903,6 +268923,18 @@ components:
           - did_you_mean
           message: message
         order_source: order_source
+        sms:
+          notes:
+          - notes
+          - notes
+          empty_tokens:
+          - empty_tokens
+          - empty_tokens
+          draft: true
+          length: 0
+          text: text
+          encoding: encoding
+          segments: 6
         html: html
         text: text
         order_id: order_id
@@ -268979,6 +269011,8 @@ components:
           description: "The preview text an inbox shows after the subject, when the\
             \ email has one."
           type: string
+        sms:
+          $ref: '#/components/schemas/SfvbEmailRenderSms'
         subject:
           description: The subject line.
           type: string
@@ -268993,6 +269027,50 @@ components:
           items:
             $ref: '#/components/schemas/SfvbErrorDetail'
           type: array
+      type: object
+    SfvbEmailRenderSms:
+      example:
+        notes:
+        - notes
+        - notes
+        empty_tokens:
+        - empty_tokens
+        - empty_tokens
+        draft: true
+        length: 0
+        text: text
+        encoding: encoding
+        segments: 6
+      properties:
+        draft:
+          description: True when sms_content was rendered instead of the saved message.
+          type: boolean
+        empty_tokens:
+          description: Tokens the message uses that came out empty for this order.
+          items:
+            type: string
+          type: array
+        encoding:
+          description: "GSM-7, or UCS-2 when a character isn't in the GSM alphabet\
+            \ (fewer characters fit in each message)."
+          type: string
+        length:
+          description: Its length in characters.
+          format: int32
+          type: integer
+        notes:
+          description: What to know about this preview.
+          items:
+            type: string
+          type: array
+        segments:
+          description: How many messages it is sent as; carriers bill each.
+          format: int32
+          type: integer
+        text:
+          description: The message with its tokens filled in.  Links are shown in
+            full; a send shortens them.
+          type: string
       type: object
     SfvbEmailReviewRequest:
       example:
@@ -283645,7 +283723,8 @@ components:
         to: to
       properties:
         field:
-          description: "subject, option, sending_domain_uuid, sending_user or sending_name."
+          description: "subject, option, sending_domain_uuid, sending_user, sending_name,\
+            \ sms_enabled, sms_phone_number or sms_content."
           type: string
         from:
           description: The value before.
@@ -283711,6 +283790,15 @@ components:
         file_name: file_name
         subject: subject
         name: name
+        sms:
+          content_is_stock: true
+          phone_number: phone_number
+          tokens:
+          - tokens
+          - tokens
+          content: content
+          enabled: true
+          max_length: 0
         delivery_options:
         - name: name
           description: description
@@ -283731,8 +283819,8 @@ components:
           description: "The HTML template file, such as receipt_html.vm."
           type: string
         hash_sha256:
-          description: "The hash of the subject, the options and the sender.  Send\
-            \ it as If-Match to change them."
+          description: "The hash of the subject, the options, the sender and the text\
+            \ message.  Send it as If-Match to change them."
           type: string
         name:
           description: "The display name, such as Order - Receipt."
@@ -283745,6 +283833,8 @@ components:
           items:
             type: string
           type: array
+        sms:
+          $ref: '#/components/schemas/SfvbTransactionalSms'
         subject:
           description: The subject line.
           type: string
@@ -283774,6 +283864,15 @@ components:
           file_name: file_name
           subject: subject
           name: name
+          sms:
+            content_is_stock: true
+            phone_number: phone_number
+            tokens:
+            - tokens
+            - tokens
+            content: content
+            enabled: true
+            max_length: 0
           delivery_options:
           - name: name
             description: description
@@ -283824,6 +283923,9 @@ components:
       type: object
     SfvbTransactionalEmailUpdateRequest:
       example:
+        sms_phone_number: sms_phone_number
+        sms_content: sms_content
+        sms_enabled: true
         sending_domain_uuid: sending_domain_uuid
         subject: subject
         delivery_options:
@@ -283855,6 +283957,18 @@ components:
         sending_user:
           description: The part of the from address before the at sign.
           type: string
+        sms_content:
+          description: "The text message, using only this notification's tokens."
+          type: string
+        sms_enabled:
+          description: "True to send the text message, false to stop.  Turning it\
+            \ on with no number uses the storefront's SMS number, and with no message\
+            \ saves the stock one."
+          type: boolean
+        sms_phone_number:
+          description: A phone number (E.164) on the account's Twilio account to send
+            the text from.
+          type: string
         subject:
           description: "The subject line, 1 to 150 characters."
           type: string
@@ -283879,6 +283993,42 @@ components:
           description: "True when it sends through the merchant's own mail server,\
             \ which only the admin changes.  Its credentials are never returned."
           type: boolean
+      type: object
+    SfvbTransactionalSms:
+      example:
+        content_is_stock: true
+        phone_number: phone_number
+        tokens:
+        - tokens
+        - tokens
+        content: content
+        enabled: true
+        max_length: 0
+      properties:
+        content:
+          description: "The message, with handlebar tokens such as {{orderId}}.  The\
+            \ stock message when none is saved yet."
+          type: string
+        content_is_stock:
+          description: True when content is the stock message because none is saved.  Turning
+            the text on saves it.
+          type: boolean
+        enabled:
+          description: "True when the text is sent.  It goes to the order's phone\
+            \ number (cell, then shipping, then billing)."
+          type: boolean
+        max_length:
+          description: "The longest message allowed, in characters."
+          format: int32
+          type: integer
+        phone_number:
+          description: "The Twilio phone number (E.164) it is sent from, or none yet."
+          type: string
+        tokens:
+          description: The handlebar tokens this notification's message can use.
+          items:
+            type: string
+          type: array
       type: object
     SfvbUpsellItemLogic:
       example:

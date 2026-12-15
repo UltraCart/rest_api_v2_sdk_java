@@ -20,6 +20,7 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.ultracart.admin.v2.models.SfvbEmailRenderSms;
 import com.ultracart.admin.v2.models.SfvbErrorDetail;
 import com.ultracart.admin.v2.models.SfvbValidationResponse;
 import io.swagger.annotations.ApiModel;
@@ -72,6 +73,10 @@ public class SfvbEmailRenderResponse {
   public static final String SERIALIZED_NAME_PREVIEW_TEXT = "preview_text";
   @SerializedName(SERIALIZED_NAME_PREVIEW_TEXT)
   private String previewText;
+
+  public static final String SERIALIZED_NAME_SMS = "sms";
+  @SerializedName(SERIALIZED_NAME_SMS)
+  private SfvbEmailRenderSms sms;
 
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
@@ -207,6 +212,29 @@ public class SfvbEmailRenderResponse {
   }
 
 
+  public SfvbEmailRenderResponse sms(SfvbEmailRenderSms sms) {
+    
+    this.sms = sms;
+    return this;
+  }
+
+   /**
+   * Get sms
+   * @return sms
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public SfvbEmailRenderSms getSms() {
+    return sms;
+  }
+
+
+  public void setSms(SfvbEmailRenderSms sms) {
+    this.sms = sms;
+  }
+
+
   public SfvbEmailRenderResponse subject(String subject) {
     
     this.subject = subject;
@@ -322,6 +350,7 @@ public class SfvbEmailRenderResponse {
         Objects.equals(this.orderId, sfvbEmailRenderResponse.orderId) &&
         Objects.equals(this.orderSource, sfvbEmailRenderResponse.orderSource) &&
         Objects.equals(this.previewText, sfvbEmailRenderResponse.previewText) &&
+        Objects.equals(this.sms, sfvbEmailRenderResponse.sms) &&
         Objects.equals(this.subject, sfvbEmailRenderResponse.subject) &&
         Objects.equals(this.text, sfvbEmailRenderResponse.text) &&
         Objects.equals(this.validation, sfvbEmailRenderResponse.validation) &&
@@ -330,7 +359,7 @@ public class SfvbEmailRenderResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(draft, html, orderId, orderSource, previewText, subject, text, validation, warnings);
+    return Objects.hash(draft, html, orderId, orderSource, previewText, sms, subject, text, validation, warnings);
   }
 
   @Override
@@ -342,6 +371,7 @@ public class SfvbEmailRenderResponse {
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
     sb.append("    orderSource: ").append(toIndentedString(orderSource)).append("\n");
     sb.append("    previewText: ").append(toIndentedString(previewText)).append("\n");
+    sb.append("    sms: ").append(toIndentedString(sms)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    validation: ").append(toIndentedString(validation)).append("\n");
@@ -373,6 +403,7 @@ public class SfvbEmailRenderResponse {
     openapiFields.add("order_id");
     openapiFields.add("order_source");
     openapiFields.add("preview_text");
+    openapiFields.add("sms");
     openapiFields.add("subject");
     openapiFields.add("text");
     openapiFields.add("validation");
@@ -415,6 +446,10 @@ public class SfvbEmailRenderResponse {
       }
       if (jsonObj.get("preview_text") != null && !jsonObj.get("preview_text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `preview_text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("preview_text").toString()));
+      }
+      // validate the optional field `sms`
+      if (jsonObj.getAsJsonObject("sms") != null) {
+        SfvbEmailRenderSms.validateJsonObject(jsonObj.getAsJsonObject("sms"));
       }
       if (jsonObj.get("subject") != null && !jsonObj.get("subject").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `subject` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject").toString()));

@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.ultracart.admin.v2.models.SfvbTransactionalDeliveryOption;
 import com.ultracart.admin.v2.models.SfvbTransactionalSender;
+import com.ultracart.admin.v2.models.SfvbTransactionalSms;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -76,6 +77,10 @@ public class SfvbTransactionalEmailDetail {
   public static final String SERIALIZED_NAME_SENDER_SHARED_WITH = "sender_shared_with";
   @SerializedName(SERIALIZED_NAME_SENDER_SHARED_WITH)
   private List<String> senderSharedWith = null;
+
+  public static final String SERIALIZED_NAME_SMS = "sms";
+  @SerializedName(SERIALIZED_NAME_SMS)
+  private SfvbTransactionalSms sms;
 
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
@@ -145,11 +150,11 @@ public class SfvbTransactionalEmailDetail {
   }
 
    /**
-   * The hash of the subject, the options and the sender.  Send it as If-Match to change them.
+   * The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.
    * @return hashSha256
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "The hash of the subject, the options and the sender.  Send it as If-Match to change them.")
+  @ApiModelProperty(value = "The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.")
 
   public String getHashSha256() {
     return hashSha256;
@@ -238,6 +243,29 @@ public class SfvbTransactionalEmailDetail {
   }
 
 
+  public SfvbTransactionalEmailDetail sms(SfvbTransactionalSms sms) {
+    
+    this.sms = sms;
+    return this;
+  }
+
+   /**
+   * Get sms
+   * @return sms
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public SfvbTransactionalSms getSms() {
+    return sms;
+  }
+
+
+  public void setSms(SfvbTransactionalSms sms) {
+    this.sms = sms;
+  }
+
+
   public SfvbTransactionalEmailDetail subject(String subject) {
     
     this.subject = subject;
@@ -277,12 +305,13 @@ public class SfvbTransactionalEmailDetail {
         Objects.equals(this.name, sfvbTransactionalEmailDetail.name) &&
         Objects.equals(this.sender, sfvbTransactionalEmailDetail.sender) &&
         Objects.equals(this.senderSharedWith, sfvbTransactionalEmailDetail.senderSharedWith) &&
+        Objects.equals(this.sms, sfvbTransactionalEmailDetail.sms) &&
         Objects.equals(this.subject, sfvbTransactionalEmailDetail.subject);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deliveryOptions, fileName, hashSha256, name, sender, senderSharedWith, subject);
+    return Objects.hash(deliveryOptions, fileName, hashSha256, name, sender, senderSharedWith, sms, subject);
   }
 
   @Override
@@ -295,6 +324,7 @@ public class SfvbTransactionalEmailDetail {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    sender: ").append(toIndentedString(sender)).append("\n");
     sb.append("    senderSharedWith: ").append(toIndentedString(senderSharedWith)).append("\n");
+    sb.append("    sms: ").append(toIndentedString(sms)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -324,6 +354,7 @@ public class SfvbTransactionalEmailDetail {
     openapiFields.add("name");
     openapiFields.add("sender");
     openapiFields.add("sender_shared_with");
+    openapiFields.add("sms");
     openapiFields.add("subject");
 
     // a set of required properties/fields (JSON key names)
@@ -380,6 +411,10 @@ public class SfvbTransactionalEmailDetail {
       // ensure the json data is an array
       if (jsonObj.get("sender_shared_with") != null && !jsonObj.get("sender_shared_with").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `sender_shared_with` to be an array in the JSON string but got `%s`", jsonObj.get("sender_shared_with").toString()));
+      }
+      // validate the optional field `sms`
+      if (jsonObj.getAsJsonObject("sms") != null) {
+        SfvbTransactionalSms.validateJsonObject(jsonObj.getAsJsonObject("sms"));
       }
       if (jsonObj.get("subject") != null && !jsonObj.get("subject").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `subject` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject").toString()));

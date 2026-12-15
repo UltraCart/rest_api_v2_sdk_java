@@ -27124,8 +27124,8 @@ public class SfvbApi {
     }
 
     /**
-     * Read a transactional email&#39;s subject, delivery options and sender
-     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant&#39;s own mail server shows smtp true and never its credentials.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
+     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant&#39;s own mail server shows smtp true and never its credentials.  sms, left out for an email that can&#39;t send one, is its text message, with enabled, phone_number, content (the stock message while none is saved, content_is_stock), the tokens it can use and max_length.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @return SfvbTransactionalEmailResponse
@@ -27146,8 +27146,8 @@ public class SfvbApi {
     }
 
     /**
-     * Read a transactional email&#39;s subject, delivery options and sender
-     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant&#39;s own mail server shows smtp true and never its credentials.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
+     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant&#39;s own mail server shows smtp true and never its credentials.  sms, left out for an email that can&#39;t send one, is its text message, with enabled, phone_number, content (the stock message while none is saved, content_is_stock), the tokens it can use and max_length.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @return ApiResponse&lt;SfvbTransactionalEmailResponse&gt;
@@ -27169,8 +27169,8 @@ public class SfvbApi {
     }
 
     /**
-     * Read a transactional email&#39;s subject, delivery options and sender (asynchronously)
-     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant&#39;s own mail server shows smtp true and never its credentials.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
+     * Read a transactional email&#39;s subject, delivery options, sender and text message (asynchronously)
+     * file_name is the template file from the transactional email list, such as receipt_html.vm, or its display name.  The sender is shared by every storefront on the same screen branding theme (sender_shared_with); a sender that sends through the merchant&#39;s own mail server shows smtp true and never its credentials.  sms, left out for an email that can&#39;t send one, is its text message, with enabled, phone_number, content (the stock message while none is saved, content_is_stock), the tokens it can use and max_length.  hash_sha256 is the If-Match for an update.  The template itself is a theme file. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -42464,7 +42464,7 @@ public class SfvbApi {
 
     /**
      * Render a transactional email without sending it
-     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email&#39;s body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order. 
+     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email&#39;s body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order.  For an email that can send a text message, sms is that message for the same order (the saved one, the stock one, or sms_content as a draft) with its length, segments, encoding and any tokens that came out empty; it is sent to no one and its links aren&#39;t shortened. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param emailRenderRequest What to render the email with (required)
@@ -42488,7 +42488,7 @@ public class SfvbApi {
 
     /**
      * Render a transactional email without sending it
-     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email&#39;s body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order. 
+     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email&#39;s body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order.  For an email that can send a text message, sms is that message for the same order (the saved one, the stock one, or sms_content as a draft) with its length, segments, encoding and any tokens that came out empty; it is sent to no one and its links aren&#39;t shortened. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param emailRenderRequest What to render the email with (required)
@@ -42513,7 +42513,7 @@ public class SfvbApi {
 
     /**
      * Render a transactional email without sending it (asynchronously)
-     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email&#39;s body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order. 
+     * Renders a transactional email, such as the order receipt, exactly as it is sent, and returns the subject, HTML and text.  Nothing is sent or saved.  file_name is the template file, such as receipt_html.vm, or the display name.  Give cjson to render an unsaved draft of the email&#39;s body container in place of the saved one.  The order must be a test order.  Without one the email renders with a made up order.  For an email that can send a text message, sms is that message for the same order (the saved one, the stock one, or sms_content as a draft) with its length, segments, encoding and any tokens that came out empty; it is sent to no one and its links aren&#39;t shortened. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param emailRenderRequest What to render the email with (required)
@@ -51672,8 +51672,8 @@ public class SfvbApi {
     }
 
     /**
-     * Change a transactional email&#39;s subject, delivery options or sender
-     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email&#39;s hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant&#39;s own mail server. 
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
+     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email&#39;s hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant&#39;s own mail server.  sms_content may use only the email&#39;s own tokens.  sms_phone_number must be on the account&#39;s Twilio account.  Turning sms_enabled on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param ifMatch The email&#39;s hash_sha256 from the last read.  Required; 428 when absent, 412 when stale. (required)
@@ -51701,8 +51701,8 @@ public class SfvbApi {
     }
 
     /**
-     * Change a transactional email&#39;s subject, delivery options or sender
-     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email&#39;s hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant&#39;s own mail server. 
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
+     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email&#39;s hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant&#39;s own mail server.  sms_content may use only the email&#39;s own tokens.  sms_phone_number must be on the account&#39;s Twilio account.  Turning sms_enabled on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param ifMatch The email&#39;s hash_sha256 from the last read.  Required; 428 when absent, 412 when stale. (required)
@@ -51731,8 +51731,8 @@ public class SfvbApi {
     }
 
     /**
-     * Change a transactional email&#39;s subject, delivery options or sender (asynchronously)
-     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email&#39;s hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant&#39;s own mail server. 
+     * Change a transactional email&#39;s subject, delivery options, sender or text message (asynchronously)
+     * A field left out stays as it is.  It goes to every matching order from the moment it is saved, so every change needs sfvb_publish, the email&#39;s hash_sha256 as If-Match, and an approved transactional_email.update request for exactly this change (params.path the template file).  dry_run checks and shows the change without writing or using an approval.  Delivery options are named by name.  A sender change reaches every storefront on the same screen branding theme, and is refused for one that sends through the merchant&#39;s own mail server.  sms_content may use only the email&#39;s own tokens.  sms_phone_number must be on the account&#39;s Twilio account.  Turning sms_enabled on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one. 
      * @param storefrontOid  (required)
      * @param fileName  (required)
      * @param ifMatch The email&#39;s hash_sha256 from the last read.  Required; 428 when absent, 412 when stale. (required)

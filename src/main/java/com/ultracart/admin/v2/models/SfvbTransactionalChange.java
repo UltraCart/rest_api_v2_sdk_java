@@ -75,11 +75,11 @@ public class SfvbTransactionalChange {
   }
 
    /**
-   * subject, option, sending_domain_uuid, sending_user or sending_name.
+   * subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.
    * @return field
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "subject, option, sending_domain_uuid, sending_user or sending_name.")
+  @ApiModelProperty(value = "subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.")
 
   public String getField() {
     return field;

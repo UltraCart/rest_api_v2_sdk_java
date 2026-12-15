@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.271</version>
+    <version>4.1.272</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.271"
+     implementation "com.ultracart:rest-sdk:4.1.272"
   }
 ```
 
@@ -664,7 +664,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**getSfvbTrackingProvider**](docs/SfvbApi.md#getSfvbTrackingProvider) | **GET** /sfvb/storefronts/{storefront_oid}/tracking/providers/{provider} | Read one tracking provider
 *SfvbApi* | [**getSfvbTrackingProviders**](docs/SfvbApi.md#getSfvbTrackingProviders) | **GET** /sfvb/storefronts/{storefront_oid}/tracking/providers | List a storefront&#39;s tracking providers
 *SfvbApi* | [**getSfvbTrackingSettings**](docs/SfvbApi.md#getSfvbTrackingSettings) | **GET** /sfvb/storefronts/{storefront_oid}/tracking | Read a storefront&#39;s privacy rules and advanced conversion settings
-*SfvbApi* | [**getSfvbTransactionalEmail**](docs/SfvbApi.md#getSfvbTransactionalEmail) | **GET** /sfvb/storefronts/{storefront_oid}/transactional_emails/{file_name} | Read a transactional email&#39;s subject, delivery options and sender
+*SfvbApi* | [**getSfvbTransactionalEmail**](docs/SfvbApi.md#getSfvbTransactionalEmail) | **GET** /sfvb/storefronts/{storefront_oid}/transactional_emails/{file_name} | Read a transactional email&#39;s subject, delivery options, sender and text message
 *SfvbApi* | [**getSfvbTransactionalEmails**](docs/SfvbApi.md#getSfvbTransactionalEmails) | **GET** /sfvb/storefronts/{storefront_oid}/transactional_emails | List the transactional emails a storefront sends
 *SfvbApi* | [**getSfvbUpsellOffer**](docs/SfvbApi.md#getSfvbUpsellOffer) | **GET** /sfvb/storefronts/{storefront_oid}/upsell_offers/{upsell_offer_oid} | Get an upsell offer
 *SfvbApi* | [**getSfvbUpsellPath**](docs/SfvbApi.md#getSfvbUpsellPath) | **GET** /sfvb/storefronts/{storefront_oid}/upsell_paths/{upsell_path_oid} | Get an upsell path
@@ -806,7 +806,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**updateSfvbTrackingHtml**](docs/SfvbApi.md#updateSfvbTrackingHtml) | **PUT** /sfvb/storefronts/{storefront_oid}/tracking/html/{slot} | Write one custom tracking HTML slot
 *SfvbApi* | [**updateSfvbTrackingPrivacy**](docs/SfvbApi.md#updateSfvbTrackingPrivacy) | **PUT** /sfvb/storefronts/{storefront_oid}/tracking/privacy | Change a storefront&#39;s privacy rules
 *SfvbApi* | [**updateSfvbTrackingProvider**](docs/SfvbApi.md#updateSfvbTrackingProvider) | **PUT** /sfvb/storefronts/{storefront_oid}/tracking/providers/{provider} | Change one tracking provider
-*SfvbApi* | [**updateSfvbTransactionalEmail**](docs/SfvbApi.md#updateSfvbTransactionalEmail) | **PUT** /sfvb/storefronts/{storefront_oid}/transactional_emails/{file_name} | Change a transactional email&#39;s subject, delivery options or sender
+*SfvbApi* | [**updateSfvbTransactionalEmail**](docs/SfvbApi.md#updateSfvbTransactionalEmail) | **PUT** /sfvb/storefronts/{storefront_oid}/transactional_emails/{file_name} | Change a transactional email&#39;s subject, delivery options, sender or text message
 *SfvbApi* | [**updateSfvbUpsellOffer**](docs/SfvbApi.md#updateSfvbUpsellOffer) | **PUT** /sfvb/storefronts/{storefront_oid}/upsell_offers/{upsell_offer_oid} | Update an upsell offer
 *SfvbApi* | [**updateSfvbUpsellPath**](docs/SfvbApi.md#updateSfvbUpsellPath) | **PUT** /sfvb/storefronts/{storefront_oid}/upsell_paths/{upsell_path_oid} | Update an upsell path
 *SfvbApi* | [**updateSfvbUtmShortcode**](docs/SfvbApi.md#updateSfvbUtmShortcode) | **PUT** /sfvb/storefronts/{storefront_oid}/utm_shortcodes/{shortcode_oid} | Change a UTM shortcode
@@ -2154,6 +2154,7 @@ Class | Method | HTTP request | Description
  - [SfvbEmail](docs/SfvbEmail.md)
  - [SfvbEmailRenderRequest](docs/SfvbEmailRenderRequest.md)
  - [SfvbEmailRenderResponse](docs/SfvbEmailRenderResponse.md)
+ - [SfvbEmailRenderSms](docs/SfvbEmailRenderSms.md)
  - [SfvbEmailReviewRequest](docs/SfvbEmailReviewRequest.md)
  - [SfvbEmailUpdateRequest](docs/SfvbEmailUpdateRequest.md)
  - [SfvbErrorDetail](docs/SfvbErrorDetail.md)
@@ -2455,6 +2456,7 @@ Class | Method | HTTP request | Description
  - [SfvbTransactionalEmailUpdateRequest](docs/SfvbTransactionalEmailUpdateRequest.md)
  - [SfvbTransactionalEmailsResponse](docs/SfvbTransactionalEmailsResponse.md)
  - [SfvbTransactionalSender](docs/SfvbTransactionalSender.md)
+ - [SfvbTransactionalSms](docs/SfvbTransactionalSms.md)
  - [SfvbUpsellItemLogic](docs/SfvbUpsellItemLogic.md)
  - [SfvbUpsellItemLogicItem](docs/SfvbUpsellItemLogicItem.md)
  - [SfvbUpsellOffer](docs/SfvbUpsellOffer.md)
@@ -2652,6 +2654,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.272 | 12/15/2026 | storefront cli - transactional sms related methods |
 | 4.1.271 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.270 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.269 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |

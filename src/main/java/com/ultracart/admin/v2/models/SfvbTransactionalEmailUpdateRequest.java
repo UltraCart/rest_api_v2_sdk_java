@@ -72,6 +72,18 @@ public class SfvbTransactionalEmailUpdateRequest {
   @SerializedName(SERIALIZED_NAME_SENDING_USER)
   private String sendingUser;
 
+  public static final String SERIALIZED_NAME_SMS_CONTENT = "sms_content";
+  @SerializedName(SERIALIZED_NAME_SMS_CONTENT)
+  private String smsContent;
+
+  public static final String SERIALIZED_NAME_SMS_ENABLED = "sms_enabled";
+  @SerializedName(SERIALIZED_NAME_SMS_ENABLED)
+  private Boolean smsEnabled;
+
+  public static final String SERIALIZED_NAME_SMS_PHONE_NUMBER = "sms_phone_number";
+  @SerializedName(SERIALIZED_NAME_SMS_PHONE_NUMBER)
+  private String smsPhoneNumber;
+
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
   private String subject;
@@ -202,6 +214,75 @@ public class SfvbTransactionalEmailUpdateRequest {
   }
 
 
+  public SfvbTransactionalEmailUpdateRequest smsContent(String smsContent) {
+    
+    this.smsContent = smsContent;
+    return this;
+  }
+
+   /**
+   * The text message, using only this notification&#39;s tokens.
+   * @return smsContent
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The text message, using only this notification's tokens.")
+
+  public String getSmsContent() {
+    return smsContent;
+  }
+
+
+  public void setSmsContent(String smsContent) {
+    this.smsContent = smsContent;
+  }
+
+
+  public SfvbTransactionalEmailUpdateRequest smsEnabled(Boolean smsEnabled) {
+    
+    this.smsEnabled = smsEnabled;
+    return this;
+  }
+
+   /**
+   * True to send the text message, false to stop.  Turning it on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one.
+   * @return smsEnabled
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.")
+
+  public Boolean getSmsEnabled() {
+    return smsEnabled;
+  }
+
+
+  public void setSmsEnabled(Boolean smsEnabled) {
+    this.smsEnabled = smsEnabled;
+  }
+
+
+  public SfvbTransactionalEmailUpdateRequest smsPhoneNumber(String smsPhoneNumber) {
+    
+    this.smsPhoneNumber = smsPhoneNumber;
+    return this;
+  }
+
+   /**
+   * A phone number (E.164) on the account&#39;s Twilio account to send the text from.
+   * @return smsPhoneNumber
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "A phone number (E.164) on the account's Twilio account to send the text from.")
+
+  public String getSmsPhoneNumber() {
+    return smsPhoneNumber;
+  }
+
+
+  public void setSmsPhoneNumber(String smsPhoneNumber) {
+    this.smsPhoneNumber = smsPhoneNumber;
+  }
+
+
   public SfvbTransactionalEmailUpdateRequest subject(String subject) {
     
     this.subject = subject;
@@ -240,12 +321,15 @@ public class SfvbTransactionalEmailUpdateRequest {
         Objects.equals(this.sendingDomainUuid, sfvbTransactionalEmailUpdateRequest.sendingDomainUuid) &&
         Objects.equals(this.sendingName, sfvbTransactionalEmailUpdateRequest.sendingName) &&
         Objects.equals(this.sendingUser, sfvbTransactionalEmailUpdateRequest.sendingUser) &&
+        Objects.equals(this.smsContent, sfvbTransactionalEmailUpdateRequest.smsContent) &&
+        Objects.equals(this.smsEnabled, sfvbTransactionalEmailUpdateRequest.smsEnabled) &&
+        Objects.equals(this.smsPhoneNumber, sfvbTransactionalEmailUpdateRequest.smsPhoneNumber) &&
         Objects.equals(this.subject, sfvbTransactionalEmailUpdateRequest.subject);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(deliveryOptions, dryRun, sendingDomainUuid, sendingName, sendingUser, subject);
+    return Objects.hash(deliveryOptions, dryRun, sendingDomainUuid, sendingName, sendingUser, smsContent, smsEnabled, smsPhoneNumber, subject);
   }
 
   @Override
@@ -257,6 +341,9 @@ public class SfvbTransactionalEmailUpdateRequest {
     sb.append("    sendingDomainUuid: ").append(toIndentedString(sendingDomainUuid)).append("\n");
     sb.append("    sendingName: ").append(toIndentedString(sendingName)).append("\n");
     sb.append("    sendingUser: ").append(toIndentedString(sendingUser)).append("\n");
+    sb.append("    smsContent: ").append(toIndentedString(smsContent)).append("\n");
+    sb.append("    smsEnabled: ").append(toIndentedString(smsEnabled)).append("\n");
+    sb.append("    smsPhoneNumber: ").append(toIndentedString(smsPhoneNumber)).append("\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -285,6 +372,9 @@ public class SfvbTransactionalEmailUpdateRequest {
     openapiFields.add("sending_domain_uuid");
     openapiFields.add("sending_name");
     openapiFields.add("sending_user");
+    openapiFields.add("sms_content");
+    openapiFields.add("sms_enabled");
+    openapiFields.add("sms_phone_number");
     openapiFields.add("subject");
 
     // a set of required properties/fields (JSON key names)
@@ -333,6 +423,12 @@ public class SfvbTransactionalEmailUpdateRequest {
       }
       if (jsonObj.get("sending_user") != null && !jsonObj.get("sending_user").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `sending_user` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sending_user").toString()));
+      }
+      if (jsonObj.get("sms_content") != null && !jsonObj.get("sms_content").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sms_content` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sms_content").toString()));
+      }
+      if (jsonObj.get("sms_phone_number") != null && !jsonObj.get("sms_phone_number").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sms_phone_number` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sms_phone_number").toString()));
       }
       if (jsonObj.get("subject") != null && !jsonObj.get("subject").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `subject` to be a primitive type in the JSON string but got `%s`", jsonObj.get("subject").toString()));

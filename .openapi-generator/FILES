@@ -1102,6 +1102,7 @@ docs/SfvbElementsResponse.md
 docs/SfvbEmail.md
 docs/SfvbEmailRenderRequest.md
 docs/SfvbEmailRenderResponse.md
+docs/SfvbEmailRenderSms.md
 docs/SfvbEmailReviewRequest.md
 docs/SfvbEmailUpdateRequest.md
 docs/SfvbErrorDetail.md
@@ -1403,6 +1404,7 @@ docs/SfvbTransactionalEmailResponse.md
 docs/SfvbTransactionalEmailUpdateRequest.md
 docs/SfvbTransactionalEmailsResponse.md
 docs/SfvbTransactionalSender.md
+docs/SfvbTransactionalSms.md
 docs/SfvbUpsellItemLogic.md
 docs/SfvbUpsellItemLogicItem.md
 docs/SfvbUpsellOffer.md
@@ -2637,6 +2639,7 @@ src/main/java/com/ultracart/admin/v2/models/SfvbElementsResponse.java
 src/main/java/com/ultracart/admin/v2/models/SfvbEmail.java
 src/main/java/com/ultracart/admin/v2/models/SfvbEmailRenderRequest.java
 src/main/java/com/ultracart/admin/v2/models/SfvbEmailRenderResponse.java
+src/main/java/com/ultracart/admin/v2/models/SfvbEmailRenderSms.java
 src/main/java/com/ultracart/admin/v2/models/SfvbEmailReviewRequest.java
 src/main/java/com/ultracart/admin/v2/models/SfvbEmailUpdateRequest.java
 src/main/java/com/ultracart/admin/v2/models/SfvbErrorDetail.java
@@ -2938,6 +2941,7 @@ src/main/java/com/ultracart/admin/v2/models/SfvbTransactionalEmailResponse.java
 src/main/java/com/ultracart/admin/v2/models/SfvbTransactionalEmailUpdateRequest.java
 src/main/java/com/ultracart/admin/v2/models/SfvbTransactionalEmailsResponse.java
 src/main/java/com/ultracart/admin/v2/models/SfvbTransactionalSender.java
+src/main/java/com/ultracart/admin/v2/models/SfvbTransactionalSms.java
 src/main/java/com/ultracart/admin/v2/models/SfvbUpsellItemLogic.java
 src/main/java/com/ultracart/admin/v2/models/SfvbUpsellItemLogicItem.java
 src/main/java/com/ultracart/admin/v2/models/SfvbUpsellOffer.java
