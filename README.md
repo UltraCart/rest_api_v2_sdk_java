@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.273</version>
+    <version>4.1.274</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.273"
+     implementation "com.ultracart:rest-sdk:4.1.274"
   }
 ```
 
@@ -2670,6 +2670,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.274 | 12/16/2026 | sfvb internal testing |
 | 4.1.273 | 12/16/2026 | sfvb internal testing |
 | 4.1.272 | 12/15/2026 | storefront cli - transactional sms related methods |
 | 4.1.271 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |

@@ -147,7 +147,9 @@ public class SfvbApprovalCreateRequest {
     
     STOREFRONT_CACHE_FLUSH("storefront_cache.flush"),
     
-    CLI_LOCATION("cli.location");
+    CLI_LOCATION("cli.location"),
+    
+    CONTENT_TRANSLATION_BATCH("content.translation_batch");
 
     private String value;
 

@@ -264923,6 +264923,7 @@ components:
           - page.move
           - storefront_cache.flush
           - cli.location
+          - content.translation_batch
           type: string
         affiliate_network:
           $ref: '#/components/schemas/SfvbAffiliateNetworkRequest'
