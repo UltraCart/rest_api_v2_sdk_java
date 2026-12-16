@@ -103,6 +103,10 @@ public class SfvbApprovalParams {
   @SerializedName(SERIALIZED_NAME_NEW_PATH)
   private String newPath;
 
+  public static final String SERIALIZED_NAME_ORDER_IDS = "order_ids";
+  @SerializedName(SERIALIZED_NAME_ORDER_IDS)
+  private List<String> orderIds = null;
+
   public static final String SERIALIZED_NAME_PAGES_MOVED = "pages_moved";
   @SerializedName(SERIALIZED_NAME_PAGES_MOVED)
   private Integer pagesMoved;
@@ -528,6 +532,37 @@ public class SfvbApprovalParams {
   }
 
 
+  public SfvbApprovalParams orderIds(List<String> orderIds) {
+    
+    this.orderIds = orderIds;
+    return this;
+  }
+
+  public SfvbApprovalParams addOrderIdsItem(String orderIdsItem) {
+    if (this.orderIds == null) {
+      this.orderIds = new ArrayList<>();
+    }
+    this.orderIds.add(orderIdsItem);
+    return this;
+  }
+
+   /**
+   * For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval&#39;s storefront.  The approval covers any number of reads of them for one hour.
+   * @return orderIds
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.")
+
+  public List<String> getOrderIds() {
+    return orderIds;
+  }
+
+
+  public void setOrderIds(List<String> orderIds) {
+    this.orderIds = orderIds;
+  }
+
+
   public SfvbApprovalParams pagesMoved(Integer pagesMoved) {
     
     this.pagesMoved = pagesMoved;
@@ -942,6 +977,7 @@ public class SfvbApprovalParams {
         Objects.equals(this.itemCount, sfvbApprovalParams.itemCount) &&
         Objects.equals(this.merchantItemOid, sfvbApprovalParams.merchantItemOid) &&
         Objects.equals(this.newPath, sfvbApprovalParams.newPath) &&
+        Objects.equals(this.orderIds, sfvbApprovalParams.orderIds) &&
         Objects.equals(this.pagesMoved, sfvbApprovalParams.pagesMoved) &&
         Objects.equals(this.path, sfvbApprovalParams.path) &&
         Objects.equals(this.redirectOldUrl, sfvbApprovalParams.redirectOldUrl) &&
@@ -963,7 +999,7 @@ public class SfvbApprovalParams {
 
   @Override
   public int hashCode() {
-    return Objects.hash(affiliateNetworkOid, afterStepUuid, attributeNames, blogPostOid, branchStepUuid, contentSha256, domain, espTwilioUuid, experimentOid, ip, itemCount, merchantItemOid, newPath, pagesMoved, path, redirectOldUrl, requestSha256, rowsSha256, ruleCount, segmentUuid, sequenceUuid, side, slot, stepUuid, trackingProvider, upsellKind, upsellOid, version, widgetId, winnerVariationNumber);
+    return Objects.hash(affiliateNetworkOid, afterStepUuid, attributeNames, blogPostOid, branchStepUuid, contentSha256, domain, espTwilioUuid, experimentOid, ip, itemCount, merchantItemOid, newPath, orderIds, pagesMoved, path, redirectOldUrl, requestSha256, rowsSha256, ruleCount, segmentUuid, sequenceUuid, side, slot, stepUuid, trackingProvider, upsellKind, upsellOid, version, widgetId, winnerVariationNumber);
   }
 
   @Override
@@ -983,6 +1019,7 @@ public class SfvbApprovalParams {
     sb.append("    itemCount: ").append(toIndentedString(itemCount)).append("\n");
     sb.append("    merchantItemOid: ").append(toIndentedString(merchantItemOid)).append("\n");
     sb.append("    newPath: ").append(toIndentedString(newPath)).append("\n");
+    sb.append("    orderIds: ").append(toIndentedString(orderIds)).append("\n");
     sb.append("    pagesMoved: ").append(toIndentedString(pagesMoved)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    redirectOldUrl: ").append(toIndentedString(redirectOldUrl)).append("\n");
@@ -1035,6 +1072,7 @@ public class SfvbApprovalParams {
     openapiFields.add("item_count");
     openapiFields.add("merchant_item_oid");
     openapiFields.add("new_path");
+    openapiFields.add("order_ids");
     openapiFields.add("pages_moved");
     openapiFields.add("path");
     openapiFields.add("redirect_old_url");
@@ -1103,6 +1141,10 @@ public class SfvbApprovalParams {
       }
       if (jsonObj.get("new_path") != null && !jsonObj.get("new_path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `new_path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("new_path").toString()));
+      }
+      // ensure the json data is an array
+      if (jsonObj.get("order_ids") != null && !jsonObj.get("order_ids").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `order_ids` to be an array in the JSON string but got `%s`", jsonObj.get("order_ids").toString()));
       }
       if (jsonObj.get("path") != null && !jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));

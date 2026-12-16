@@ -76,6 +76,7 @@
 | STOREFRONT_CACHE_FLUSH | &quot;storefront_cache.flush&quot; |
 | CLI_LOCATION | &quot;cli.location&quot; |
 | CONTENT_TRANSLATION_BATCH | &quot;content.translation_batch&quot; |
+| ORDER_PII_READ | &quot;order.pii_read&quot; |
 
 
 

@@ -22659,6 +22659,119 @@ paths:
       tags:
       - sfvb
       x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/orders/{order_id}/page_view_history:
+    get:
+      description: "The pages the shopper viewed before buying, in time order, with\
+        \ any upsell closer rows, and one entry per analytics provider event (platform\
+        \ and event id) with its browser pixel and server to server legs, status,\
+        \ response or skip reason, value, currency, items and identity checks.  The\
+        \ order must have been placed on this storefront, and the signed-in user needs\
+        \ the Review Order permission.  Provider events are complete only for sessions\
+        \ from December 1 2026.  Without customer details, page paths keep only marketing\
+        \ parameters, the referrer is its host and payloads are masked; identity_checks\
+        \ still say whether each provider received the order's own email and phone.\
+        \  With an approved order.pii_read naming the order in the Approval-Id header,\
+        \ everything is returned exactly as recorded, including the customer's email;\
+        \ the approval covers any number of reads for one hour and each read is audited.\n"
+      operationId: getSfvbOrderPageViewHistory
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - in: path
+        name: order_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbOrderPageViewHistoryResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "409":
+          $ref: '#/components/responses/409'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_read
+      - ultraCartSimpleApiKey: []
+      summary: Read an order's page view history and the analytics provider events
+        of its session
+      tags:
+      - sfvb
+      x-accepts: application/json
   /sfvb/storefronts/{storefront_oid}/pages:
     get:
       description: "What the pageattribute and pageimage elements render for this\
@@ -264393,6 +264506,9 @@ components:
           content_sha256: content_sha256
           ip: ip
           tracking_provider: tracking_provider
+          order_ids:
+          - order_ids
+          - order_ids
           version: 7
           request_sha256: request_sha256
           blog_post_oid: 5
@@ -264804,6 +264920,9 @@ components:
           content_sha256: content_sha256
           ip: ip
           tracking_provider: tracking_provider
+          order_ids:
+          - order_ids
+          - order_ids
           version: 7
           request_sha256: request_sha256
           blog_post_oid: 5
@@ -264924,6 +265043,7 @@ components:
           - storefront_cache.flush
           - cli.location
           - content.translation_batch
+          - order.pii_read
           type: string
         affiliate_network:
           $ref: '#/components/schemas/SfvbAffiliateNetworkRequest'
@@ -265036,6 +265156,9 @@ components:
         content_sha256: content_sha256
         ip: ip
         tracking_provider: tracking_provider
+        order_ids:
+        - order_ids
+        - order_ids
         version: 7
         request_sha256: request_sha256
         blog_post_oid: 5
@@ -265107,6 +265230,13 @@ components:
           description: "For page.move, where the page goes, exactly as the move will\
             \ send it.  path is the page as it is now."
           type: string
+        order_ids:
+          description: "For order.pii_read, the orders whose customer details the\
+            \ AI agent may read, up to 25, all placed on the approval's storefront.\
+            \  The approval covers any number of reads of them for one hour."
+          items:
+            type: string
+          type: array
         pages_moved:
           description: "For page.move, how many pages move, the page itself included,\
             \ when it was requested.  Set by the server."
@@ -265326,6 +265456,9 @@ components:
             content_sha256: content_sha256
             ip: ip
             tracking_provider: tracking_provider
+            order_ids:
+            - order_ids
+            - order_ids
             version: 7
             request_sha256: request_sha256
             blog_post_oid: 5
@@ -265407,6 +265540,9 @@ components:
             content_sha256: content_sha256
             ip: ip
             tracking_provider: tracking_provider
+            order_ids:
+            - order_ids
+            - order_ids
             version: 7
             request_sha256: request_sha256
             blog_post_oid: 5
@@ -277079,6 +277215,432 @@ components:
           description: The sum of last_30_days.
           format: int32
           type: integer
+      type: object
+    SfvbOrderAnalyticsEvent:
+      example:
+        content_ids: content_ids
+        capi_response: capi_response
+        identity_checks:
+        - field: field
+          form: form
+          kind: kind
+          matches_order: true
+          leg: leg
+        - field: field
+          form: form
+          kind: kind
+          matches_order: true
+          leg: leg
+        platform: platform
+        url: url
+        pixel_fired: true
+        pixel_payload: pixel_payload
+        event_id: event_id
+        capi_status: capi_status
+        num_items: num_items
+        event_name: event_name
+        currency: currency
+        event_dts: event_dts
+        skip_reason: skip_reason
+        value: value
+        capi_payload: capi_payload
+      properties:
+        capi_payload:
+          description: "The server to server payload as JSON.  Identity data is masked\
+            \ unless customer details are approved, when it is exactly as sent."
+          type: string
+        capi_response:
+          description: The provider's response to the server to server send.  Null
+            when skipped.
+          type: string
+        capi_status:
+          description: "The server to server leg's status, SENT, DEDUPED, ERROR or\
+            \ SKIPPED, or null when there was none.  DEDUPED is healthy, the provider\
+            \ merged it with the pixel."
+          type: string
+        content_ids:
+          description: "The content or product ids, as a JSON array."
+          type: string
+        currency:
+          description: The currency of value.
+          type: string
+        event_dts:
+          description: "When the first leg was recorded, as an ISO 8601 date and time."
+          type: string
+        event_id:
+          description: The correlation id shared by the two legs.  A purchase uses
+            the order id.
+          type: string
+        event_name:
+          description: "The provider's event name, such as Purchase or AddToCart."
+          type: string
+        identity_checks:
+          description: "Each email or phone value either leg sent, and whether it\
+            \ matches the order."
+          items:
+            $ref: '#/components/schemas/SfvbOrderIdentityCheck'
+          type: array
+        num_items:
+          description: "The number of items, when the payload has it."
+          type: string
+        pixel_fired:
+          description: True when the browser pixel leg was recorded.
+          type: boolean
+        pixel_payload:
+          description: "The browser pixel payload as JSON.  Identity data is masked,\
+            \ and UltraCart's own underscore keys are dropped, unless customer details\
+            \ are approved, when it is exactly as recorded."
+          type: string
+        platform:
+          description: "The provider, such as Facebook, GA4, TikTok, Pinterest, BingAds,\
+            \ Klaviyo, Northbeam, TagManager, Iterable, Converge or Snapchat."
+          type: string
+        skip_reason:
+          description: "Why the server to server send was deliberately not made, when\
+            \ capi_status is SKIPPED."
+          type: string
+        url:
+          description: "The page the event was sent from, without its query string."
+          type: string
+        value:
+          description: "The event value, read the same way for every provider."
+          type: string
+      type: object
+    SfvbOrderIdentityCheck:
+      example:
+        field: field
+        form: form
+        kind: kind
+        matches_order: true
+        leg: leg
+      properties:
+        field:
+          description: "Where in the payload, as a dotted path."
+          type: string
+        form:
+          description: hashed (SHA-256) or plain.
+          type: string
+        kind:
+          description: email or phone.
+          type: string
+        leg:
+          description: "pixel for the browser pixel payload, capi for the server to\
+            \ server payload."
+          type: string
+        matches_order:
+          description: "True when the value is the order's own email or phone (hashed\
+            \ values are compared with the hash of the order's), false when it is\
+            \ not, null when the order has no value of that kind."
+          type: boolean
+      type: object
+    SfvbOrderPageView:
+      example:
+        path: path
+        view_dts: view_dts
+        kind: kind
+        host: host
+        meta_data:
+        - name: name
+          value_hidden: true
+          value: value
+        - name: name
+          value_hidden: true
+          value: value
+        params:
+        - name: name
+          value_hidden: true
+          value: value
+        - name: name
+          value_hidden: true
+          value: value
+        url: url
+        time_on_page_seconds: 0
+      properties:
+        host:
+          description: The host name of the page.  Null on an upsell_closer row.
+          type: string
+        kind:
+          description: "page, checkout, receipt or upsell_closer.  An upsell_closer\
+            \ row is the abandoned cart closer turning the cart into this order (or\
+            \ failing to), not a page."
+          type: string
+        meta_data:
+          description: "Meta data recorded with the page view, or the upsell closer's\
+            \ payment, route and error."
+          items:
+            $ref: '#/components/schemas/SfvbOrderPageViewParam'
+          type: array
+        params:
+          description: The query string parameters.  Sign in and cart tokens are always
+            hidden.
+          items:
+            $ref: '#/components/schemas/SfvbOrderPageViewParam'
+          type: array
+        path:
+          description: "The path of the page, without the query string.  On an upsell_closer\
+            \ row, what the closer did."
+          type: string
+        time_on_page_seconds:
+          description: "Seconds on the page, when the browser reported it."
+          format: int32
+          type: integer
+        url:
+          description: "The whole URL as recorded, with its query string.  Only with\
+            \ a customer details approval; null otherwise."
+          type: string
+        view_dts:
+          description: "When, as an ISO 8601 date and time."
+          type: string
+      type: object
+    SfvbOrderPageViewHistoryResponse:
+      example:
+        pii_included: true
+        summary:
+          entry_source: entry_source
+          event_count: 5
+          identity_mismatch_count: 2
+          referrer_host: referrer_host
+          pages_viewed: 7
+          session_span_seconds: 9
+          error_count: 5
+          capi_count: 1
+          skip_count: 3
+          platforms:
+          - platforms
+          - platforms
+        session_found: true
+        storefront_oid: 6
+        analytics_events_available: true
+        approval_id: approval_id
+        session_start_dts: session_start_dts
+        referrer: referrer
+        approval_expires_dts: approval_expires_dts
+        page_views:
+        - path: path
+          view_dts: view_dts
+          kind: kind
+          host: host
+          meta_data:
+          - name: name
+            value_hidden: true
+            value: value
+          - name: name
+            value_hidden: true
+            value: value
+          params:
+          - name: name
+            value_hidden: true
+            value: value
+          - name: name
+            value_hidden: true
+            value: value
+          url: url
+          time_on_page_seconds: 0
+        - path: path
+          view_dts: view_dts
+          kind: kind
+          host: host
+          meta_data:
+          - name: name
+            value_hidden: true
+            value: value
+          - name: name
+            value_hidden: true
+            value: value
+          params:
+          - name: name
+            value_hidden: true
+            value: value
+          - name: name
+            value_hidden: true
+            value: value
+          url: url
+          time_on_page_seconds: 0
+        customer_email: customer_email
+        hint: hint
+        analytics_events:
+        - content_ids: content_ids
+          capi_response: capi_response
+          identity_checks:
+          - field: field
+            form: form
+            kind: kind
+            matches_order: true
+            leg: leg
+          - field: field
+            form: form
+            kind: kind
+            matches_order: true
+            leg: leg
+          platform: platform
+          url: url
+          pixel_fired: true
+          pixel_payload: pixel_payload
+          event_id: event_id
+          capi_status: capi_status
+          num_items: num_items
+          event_name: event_name
+          currency: currency
+          event_dts: event_dts
+          skip_reason: skip_reason
+          value: value
+          capi_payload: capi_payload
+        - content_ids: content_ids
+          capi_response: capi_response
+          identity_checks:
+          - field: field
+            form: form
+            kind: kind
+            matches_order: true
+            leg: leg
+          - field: field
+            form: form
+            kind: kind
+            matches_order: true
+            leg: leg
+          platform: platform
+          url: url
+          pixel_fired: true
+          pixel_payload: pixel_payload
+          event_id: event_id
+          capi_status: capi_status
+          num_items: num_items
+          event_name: event_name
+          currency: currency
+          event_dts: event_dts
+          skip_reason: skip_reason
+          value: value
+          capi_payload: capi_payload
+        order_id: order_id
+      properties:
+        analytics_events:
+          description: One per platform and event id.
+          items:
+            $ref: '#/components/schemas/SfvbOrderAnalyticsEvent'
+          type: array
+        analytics_events_available:
+          description: "False when analytics provider events are not recorded completely\
+            \ for this session, which is the case for sessions that started before\
+            \ December 1 2026 (America New York time)."
+          type: boolean
+        approval_expires_dts:
+          description: "When that approval stops covering reads, as an ISO 8601 date\
+            \ and time."
+          type: string
+        approval_id:
+          description: "The approval that covered this read, when pii_included is\
+            \ true."
+          type: string
+        customer_email:
+          description: The order's email.  Only with a customer details approval.
+          type: string
+        hint:
+          description: "What to read next, or why something is missing."
+          type: string
+        order_id:
+          description: The order.
+          type: string
+        page_views:
+          description: "Pages in time order, then any upsell closer rows."
+          items:
+            $ref: '#/components/schemas/SfvbOrderPageView'
+          type: array
+        pii_included:
+          description: "True when a customer details approval covered this read, so\
+            \ URLs, the referrer, meta data and payloads are exactly as recorded and\
+            \ customer_email is set."
+          type: boolean
+        referrer:
+          description: The full referring URL.  Only with a customer details approval;
+            summary.referrer_host has the host.
+          type: string
+        session_found:
+          description: "False when no analytics session could be found for the order,\
+            \ for example an order placed without the storefront's tracking or one\
+            \ whose session has not been processed yet."
+          type: boolean
+        session_start_dts:
+          description: "When the session started, as an ISO 8601 date and time."
+          type: string
+        storefront_oid:
+          description: The storefront the order belongs to.
+          format: int32
+          type: integer
+        summary:
+          $ref: '#/components/schemas/SfvbOrderPageViewHistorySummary'
+      type: object
+    SfvbOrderPageViewHistorySummary:
+      example:
+        entry_source: entry_source
+        event_count: 5
+        identity_mismatch_count: 2
+        referrer_host: referrer_host
+        pages_viewed: 7
+        session_span_seconds: 9
+        error_count: 5
+        capi_count: 1
+        skip_count: 3
+        platforms:
+        - platforms
+        - platforms
+      properties:
+        capi_count:
+          description: "Events with a server to server leg, including errors and skips."
+          format: int32
+          type: integer
+        entry_source:
+          description: "The first utm_source seen, or Direct."
+          type: string
+        error_count:
+          description: Events whose server to server send failed.
+          format: int32
+          type: integer
+        event_count:
+          description: Analytics provider events.
+          format: int32
+          type: integer
+        identity_mismatch_count:
+          description: Identity values sent that do not match the order.
+          format: int32
+          type: integer
+        pages_viewed:
+          description: "Pages viewed, not counting upsell closer rows."
+          format: int32
+          type: integer
+        platforms:
+          description: The providers with at least one event.
+          items:
+            type: string
+          type: array
+        referrer_host:
+          description: "The host the session came from, or null for a direct visit."
+          type: string
+        session_span_seconds:
+          description: Seconds from the first row to the last.
+          format: int64
+          type: integer
+        skip_count:
+          description: Events whose server to server send was deliberately skipped.
+          format: int32
+          type: integer
+      type: object
+    SfvbOrderPageViewParam:
+      example:
+        name: name
+        value_hidden: true
+        value: value
+      properties:
+        name:
+          description: The parameter or meta data name.
+          type: string
+        value:
+          description: The value.  Null when value_hidden is true.
+          type: string
+        value_hidden:
+          description: True when the value is left out because it may identify the
+            shopper.  Without a customer details approval only known marketing parameters
+            (utm_ and the ad click ids) keep their values.
+          type: boolean
       type: object
     SfvbPageAttribute:
       example:

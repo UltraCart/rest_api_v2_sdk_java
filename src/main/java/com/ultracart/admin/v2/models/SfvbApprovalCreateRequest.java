@@ -149,7 +149,9 @@ public class SfvbApprovalCreateRequest {
     
     CLI_LOCATION("cli.location"),
     
-    CONTENT_TRANSLATION_BATCH("content.translation_batch");
+    CONTENT_TRANSLATION_BATCH("content.translation_batch"),
+    
+    ORDER_PII_READ("order.pii_read");
 
     private String value;
 

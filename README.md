@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.274</version>
+    <version>4.1.275</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.274"
+     implementation "com.ultracart:rest-sdk:4.1.275"
   }
 ```
 
@@ -633,6 +633,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**getSfvbNotFoundEntry**](docs/SfvbApi.md#getSfvbNotFoundEntry) | **GET** /sfvb/storefronts/{storefront_oid}/not_found/{not_found_id} | Read one 404 path with its recent hits
 *SfvbApi* | [**getSfvbNotFoundPage**](docs/SfvbApi.md#getSfvbNotFoundPage) | **GET** /sfvb/storefronts/{storefront_oid}/not_found_page | What renders the storefront&#39;s 404 page
 *SfvbApi* | [**getSfvbNotFoundSummary**](docs/SfvbApi.md#getSfvbNotFoundSummary) | **GET** /sfvb/storefronts/{storefront_oid}/not_found/summary | The 404 log&#39;s trend
+*SfvbApi* | [**getSfvbOrderPageViewHistory**](docs/SfvbApi.md#getSfvbOrderPageViewHistory) | **GET** /sfvb/storefronts/{storefront_oid}/orders/{order_id}/page_view_history | Read an order&#39;s page view history and the analytics provider events of its session
 *SfvbApi* | [**getSfvbPage**](docs/SfvbApi.md#getSfvbPage) | **GET** /sfvb/storefronts/{storefront_oid}/pages | Read a page&#39;s attributes and images
 *SfvbApi* | [**getSfvbPageBlogPosts**](docs/SfvbApi.md#getSfvbPageBlogPosts) | **GET** /sfvb/storefronts/{storefront_oid}/pages/blog_posts | Read the blog posts assigned to a page
 *SfvbApi* | [**getSfvbPageItems**](docs/SfvbApi.md#getSfvbPageItems) | **GET** /sfvb/storefronts/{storefront_oid}/pages/items | Read the items assigned to a page
@@ -2311,6 +2312,12 @@ Class | Method | HTTP request | Description
  - [SfvbNotFoundPage](docs/SfvbNotFoundPage.md)
  - [SfvbNotFoundResponse](docs/SfvbNotFoundResponse.md)
  - [SfvbNotFoundSummary](docs/SfvbNotFoundSummary.md)
+ - [SfvbOrderAnalyticsEvent](docs/SfvbOrderAnalyticsEvent.md)
+ - [SfvbOrderIdentityCheck](docs/SfvbOrderIdentityCheck.md)
+ - [SfvbOrderPageView](docs/SfvbOrderPageView.md)
+ - [SfvbOrderPageViewHistoryResponse](docs/SfvbOrderPageViewHistoryResponse.md)
+ - [SfvbOrderPageViewHistorySummary](docs/SfvbOrderPageViewHistorySummary.md)
+ - [SfvbOrderPageViewParam](docs/SfvbOrderPageViewParam.md)
  - [SfvbPageAttribute](docs/SfvbPageAttribute.md)
  - [SfvbPageAttributeUpdate](docs/SfvbPageAttributeUpdate.md)
  - [SfvbPageAttributeUpdateRequest](docs/SfvbPageAttributeUpdateRequest.md)
@@ -2670,6 +2677,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.275 | 12/16/2026 | sfvb internal testing |
 | 4.1.274 | 12/16/2026 | sfvb internal testing |
 | 4.1.273 | 12/16/2026 | sfvb internal testing |
 | 4.1.272 | 12/15/2026 | storefront cli - transactional sms related methods |

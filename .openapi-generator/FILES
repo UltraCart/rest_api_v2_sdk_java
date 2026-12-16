@@ -1251,6 +1251,12 @@ docs/SfvbNotFoundHit.md
 docs/SfvbNotFoundPage.md
 docs/SfvbNotFoundResponse.md
 docs/SfvbNotFoundSummary.md
+docs/SfvbOrderAnalyticsEvent.md
+docs/SfvbOrderIdentityCheck.md
+docs/SfvbOrderPageView.md
+docs/SfvbOrderPageViewHistoryResponse.md
+docs/SfvbOrderPageViewHistorySummary.md
+docs/SfvbOrderPageViewParam.md
 docs/SfvbPageAttribute.md
 docs/SfvbPageAttributeUpdate.md
 docs/SfvbPageAttributeUpdateRequest.md
@@ -2796,6 +2802,12 @@ src/main/java/com/ultracart/admin/v2/models/SfvbNotFoundHit.java
 src/main/java/com/ultracart/admin/v2/models/SfvbNotFoundPage.java
 src/main/java/com/ultracart/admin/v2/models/SfvbNotFoundResponse.java
 src/main/java/com/ultracart/admin/v2/models/SfvbNotFoundSummary.java
+src/main/java/com/ultracart/admin/v2/models/SfvbOrderAnalyticsEvent.java
+src/main/java/com/ultracart/admin/v2/models/SfvbOrderIdentityCheck.java
+src/main/java/com/ultracart/admin/v2/models/SfvbOrderPageView.java
+src/main/java/com/ultracart/admin/v2/models/SfvbOrderPageViewHistoryResponse.java
+src/main/java/com/ultracart/admin/v2/models/SfvbOrderPageViewHistorySummary.java
+src/main/java/com/ultracart/admin/v2/models/SfvbOrderPageViewParam.java
 src/main/java/com/ultracart/admin/v2/models/SfvbPageAttribute.java
 src/main/java/com/ultracart/admin/v2/models/SfvbPageAttributeUpdate.java
 src/main/java/com/ultracart/admin/v2/models/SfvbPageAttributeUpdateRequest.java
