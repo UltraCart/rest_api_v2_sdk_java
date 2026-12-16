@@ -26,6 +26,7 @@ import com.ultracart.admin.v2.models.SfvbCommsProviderImportRequest;
 import com.ultracart.admin.v2.models.SfvbCommsSegmentWriteRequest;
 import com.ultracart.admin.v2.models.SfvbCommsSettingsUpdateRequest;
 import com.ultracart.admin.v2.models.SfvbCommsTestPostcardRequest;
+import com.ultracart.admin.v2.models.SfvbContentTranslationBatchRow;
 import com.ultracart.admin.v2.models.SfvbExperimentStartRequest;
 import com.ultracart.admin.v2.models.SfvbFlowBackfillRequest;
 import com.ultracart.admin.v2.models.SfvbItemAttributeBatchRow;
@@ -205,6 +206,10 @@ public class SfvbApprovalCreateRequest {
   public static final String SERIALIZED_NAME_CONTENT = "content";
   @SerializedName(SERIALIZED_NAME_CONTENT)
   private String content;
+
+  public static final String SERIALIZED_NAME_CONTENT_TRANSLATION_ROWS = "content_translation_rows";
+  @SerializedName(SERIALIZED_NAME_CONTENT_TRANSLATION_ROWS)
+  private List<SfvbContentTranslationBatchRow> contentTranslationRows = null;
 
   public static final String SERIALIZED_NAME_DELEGATE_EMAIL = "delegate_email";
   @SerializedName(SERIALIZED_NAME_DELEGATE_EMAIL)
@@ -397,6 +402,37 @@ public class SfvbApprovalCreateRequest {
 
   public void setContent(String content) {
     this.content = content;
+  }
+
+
+  public SfvbApprovalCreateRequest contentTranslationRows(List<SfvbContentTranslationBatchRow> contentTranslationRows) {
+    
+    this.contentTranslationRows = contentTranslationRows;
+    return this;
+  }
+
+  public SfvbApprovalCreateRequest addContentTranslationRowsItem(SfvbContentTranslationBatchRow contentTranslationRowsItem) {
+    if (this.contentTranslationRows == null) {
+      this.contentTranslationRows = new ArrayList<>();
+    }
+    this.contentTranslationRows.add(contentTranslationRowsItem);
+    return this;
+  }
+
+   /**
+   * For content.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.
+   * @return contentTranslationRows
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.")
+
+  public List<SfvbContentTranslationBatchRow> getContentTranslationRows() {
+    return contentTranslationRows;
+  }
+
+
+  public void setContentTranslationRows(List<SfvbContentTranslationBatchRow> contentTranslationRows) {
+    this.contentTranslationRows = contentTranslationRows;
   }
 
 
@@ -884,6 +920,7 @@ public class SfvbApprovalCreateRequest {
         Objects.equals(this.commsListImport, sfvbApprovalCreateRequest.commsListImport) &&
         Objects.equals(this.commsSettings, sfvbApprovalCreateRequest.commsSettings) &&
         Objects.equals(this.content, sfvbApprovalCreateRequest.content) &&
+        Objects.equals(this.contentTranslationRows, sfvbApprovalCreateRequest.contentTranslationRows) &&
         Objects.equals(this.delegateEmail, sfvbApprovalCreateRequest.delegateEmail) &&
         Objects.equals(this.experimentStart, sfvbApprovalCreateRequest.experimentStart) &&
         Objects.equals(this.flowBackfill, sfvbApprovalCreateRequest.flowBackfill) &&
@@ -907,7 +944,7 @@ public class SfvbApprovalCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, affiliateNetwork, commsListImport, commsSettings, content, delegateEmail, experimentStart, flowBackfill, itemAttributeRows, itemDefaultPageRows, itemPreorder, itemPreorderChildren, itemPricing, itemTranslationRows, itemVariations, params, postcardTestMail, reason, redirectRows, segmentUpdate, siteSeo, smartAttribution, trackingProvider, transactionalEmail);
+    return Objects.hash(action, affiliateNetwork, commsListImport, commsSettings, content, contentTranslationRows, delegateEmail, experimentStart, flowBackfill, itemAttributeRows, itemDefaultPageRows, itemPreorder, itemPreorderChildren, itemPricing, itemTranslationRows, itemVariations, params, postcardTestMail, reason, redirectRows, segmentUpdate, siteSeo, smartAttribution, trackingProvider, transactionalEmail);
   }
 
   @Override
@@ -919,6 +956,7 @@ public class SfvbApprovalCreateRequest {
     sb.append("    commsListImport: ").append(toIndentedString(commsListImport)).append("\n");
     sb.append("    commsSettings: ").append(toIndentedString(commsSettings)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
+    sb.append("    contentTranslationRows: ").append(toIndentedString(contentTranslationRows)).append("\n");
     sb.append("    delegateEmail: ").append(toIndentedString(delegateEmail)).append("\n");
     sb.append("    experimentStart: ").append(toIndentedString(experimentStart)).append("\n");
     sb.append("    flowBackfill: ").append(toIndentedString(flowBackfill)).append("\n");
@@ -965,6 +1003,7 @@ public class SfvbApprovalCreateRequest {
     openapiFields.add("comms_list_import");
     openapiFields.add("comms_settings");
     openapiFields.add("content");
+    openapiFields.add("content_translation_rows");
     openapiFields.add("delegate_email");
     openapiFields.add("experiment_start");
     openapiFields.add("flow_backfill");
@@ -1028,6 +1067,18 @@ public class SfvbApprovalCreateRequest {
       }
       if (jsonObj.get("content") != null && !jsonObj.get("content").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `content` to be a primitive type in the JSON string but got `%s`", jsonObj.get("content").toString()));
+      }
+      JsonArray jsonArraycontentTranslationRows = jsonObj.getAsJsonArray("content_translation_rows");
+      if (jsonArraycontentTranslationRows != null) {
+        // ensure the json data is an array
+        if (!jsonObj.get("content_translation_rows").isJsonArray()) {
+          throw new IllegalArgumentException(String.format("Expected the field `content_translation_rows` to be an array in the JSON string but got `%s`", jsonObj.get("content_translation_rows").toString()));
+        }
+
+        // validate the optional field `content_translation_rows` (array)
+        for (int i = 0; i < jsonArraycontentTranslationRows.size(); i++) {
+          SfvbContentTranslationBatchRow.validateJsonObject(jsonArraycontentTranslationRows.get(i).getAsJsonObject());
+        };
       }
       if (jsonObj.get("delegate_email") != null && !jsonObj.get("delegate_email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `delegate_email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("delegate_email").toString()));

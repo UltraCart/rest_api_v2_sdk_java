@@ -6442,6 +6442,248 @@ paths:
       x-codegen-request-body-name: blog_post_request
       x-content-type: application/json; charset=UTF-8
       x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch:
+    post:
+      description: "Stores exactly the change rows of a dry run, given its plan_hash,\
+        \ each with its current_sha256, the same way the admin's translation dialog\
+        \ saves.  A row whose field gained a hand translation since the dry run is\
+        \ skipped, never overwritten, and one that changed otherwise is skipped as\
+        \ stale.  An apply stops starting new writes after about 40 seconds and answers\
+        \ the rows it did not reach as deferred.  Needs sfvb_publish and the approval\
+        \ of the person who signed in the CLI, an approved content.translation_batch\
+        \ request for exactly these rows in the Approval-Id header.\n"
+      operationId: updateSfvbBlogPostTranslationBatch
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - description: The approval_id of an approved content.translation_batch request
+          for exactly these rows.  Required.  See POST /sfvb/approvals.
+        in: header
+        name: Approval-Id
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/SfvbContentTranslationBatchRequest'
+        description: The dry run's change rows and plan_hash
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationBatchResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "409":
+          $ref: '#/components/responses/409'
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 410: Your authorized application has been disabled\
+            \ by UltraCart"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "412":
+          $ref: '#/components/responses/412'
+        "413":
+          $ref: '#/components/responses/413'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_write
+      - ultraCartSimpleApiKey: []
+      summary: Store hand translations across many blog posts in one call
+      tags:
+      - sfvb
+      x-codegen-request-body-name: content_translation_batch_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch/dry_run:
+    post:
+      description: "Checks up to 100 rows on up to 25 blog posts and answers each\
+        \ as change, skipped_hand (a hand translation is already there), not_found\
+        \ or invalid, with what shoppers see now and a current_sha256, plus a plan_hash\
+        \ over the change rows.  Stores nothing.\n"
+      operationId: dryRunSfvbBlogPostTranslationBatch
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/SfvbContentTranslationBatchRequest'
+        description: The rows
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationBatchResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "413":
+          $ref: '#/components/responses/413'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_write
+      - ultraCartSimpleApiKey: []
+      summary: Check hand translations across many blog posts without storing them
+      tags:
+      - sfvb
+      x-codegen-request-body-name: content_translation_batch_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
   /sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}:
     delete:
       description: |
@@ -6929,6 +7171,226 @@ paths:
       tags:
       - sfvb
       x-codegen-request-body-name: blog_post_image_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations:
+    get:
+      description: "For the title, body and excerpt, the English and, per language\
+        \ enabled on the storefront (or the one asked for), what shoppers see (hand,\
+        \ machine, pending or none), what the admin's translation dialog shows, and\
+        \ whether a hand translation is there, which a batch never overwrites.  hash_sha256\
+        \ is the If-Match for a change.\n"
+      operationId: getSfvbBlogPostTranslations
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - in: path
+        name: blog_post_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - in: query
+        name: language
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationsResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_read
+      - ultraCartSimpleApiKey: []
+      summary: "Read a blog post's title, body and excerpt translations"
+      tags:
+      - sfvb
+      x-accepts: application/json
+    put:
+      description: "Stores the text as a hand translation in the given language, the\
+        \ same way the admin's translation dialog saves.  An empty text removes the\
+        \ translation so machine translation fills it again.  The language must be\
+        \ enabled on the storefront.  The text gets the HTML safety check.  Shoppers\
+        \ see it at once.  Needs sfvb_publish.\n"
+      operationId: putSfvbBlogPostTranslation
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - in: path
+        name: blog_post_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - description: "hash_sha256 from the last read of the translations.  Required;\
+          \ 428 when absent, 412 when stale."
+        in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/SfvbContentTranslationWriteRequest'
+        description: The translation
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationsResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "412":
+          $ref: '#/components/responses/412'
+        "428":
+          $ref: '#/components/responses/428'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_write
+      - ultraCartSimpleApiKey: []
+      summary: "Set or remove one hand translation of a blog post's title, body or\
+        \ excerpt"
+      tags:
+      - sfvb
+      x-codegen-request-body-name: blog_post_translation_write_request
       x-content-type: application/json; charset=UTF-8
       x-accepts: application/json
   /sfvb/storefronts/{storefront_oid}/campaign_folders:
@@ -23959,6 +24421,463 @@ paths:
       tags:
       - sfvb
       x-codegen-request-body-name: page_settings_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/pages/translations:
+    get:
+      description: "For the title, the description and each text or HTML page attribute\
+        \ with a value (field is the word attribute, a colon and the attribute's name),\
+        \ the English and, per language enabled on the storefront (or the one asked\
+        \ for), what shoppers see (hand, machine, pending or none), what the admin's\
+        \ translation dialog shows, and whether a hand translation is there, which\
+        \ a batch never overwrites.  hash_sha256 is the If-Match for a change.  A\
+        \ page attribute's translation shows only where the template renders it with\
+        \ getAttributeI18N.\n"
+      operationId: getSfvbPageTranslations
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - in: query
+        name: path
+        schema:
+          type: string
+      - in: query
+        name: language
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationsResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_read
+      - ultraCartSimpleApiKey: []
+      summary: "Read a page's title, description and text attribute translations"
+      tags:
+      - sfvb
+      x-accepts: application/json
+    put:
+      description: "Stores the text as a hand translation in the given language, the\
+        \ same way the admin's translation dialog saves.  The page is named by path\
+        \ in the body.  An empty text removes the translation so machine translation\
+        \ fills it again.  The language must be enabled on the storefront.  The text\
+        \ gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish.\n"
+      operationId: putSfvbPageTranslation
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - description: "hash_sha256 from the last read of the translations.  Required;\
+          \ 428 when absent, 412 when stale."
+        in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/SfvbContentTranslationWriteRequest'
+        description: The translation
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationsResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "412":
+          $ref: '#/components/responses/412'
+        "428":
+          $ref: '#/components/responses/428'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_write
+      - ultraCartSimpleApiKey: []
+      summary: "Set or remove one hand translation of a page's title, description\
+        \ or text attribute"
+      tags:
+      - sfvb
+      x-codegen-request-body-name: page_translation_write_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/pages/translations/batch:
+    post:
+      description: "Stores exactly the change rows of a dry run, given its plan_hash,\
+        \ each with its current_sha256, the same way the admin's translation dialog\
+        \ saves.  A row whose field gained a hand translation since the dry run is\
+        \ skipped, never overwritten, and one that changed otherwise is skipped as\
+        \ stale.  An apply stops starting new writes after about 40 seconds and answers\
+        \ the rows it did not reach as deferred.  Needs sfvb_publish and the approval\
+        \ of the person who signed in the CLI, an approved content.translation_batch\
+        \ request for exactly these rows in the Approval-Id header.\n"
+      operationId: updateSfvbPageTranslationBatch
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      - description: The approval_id of an approved content.translation_batch request
+          for exactly these rows.  Required.  See POST /sfvb/approvals.
+        in: header
+        name: Approval-Id
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/SfvbContentTranslationBatchRequest'
+        description: The dry run's change rows and plan_hash
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationBatchResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "409":
+          $ref: '#/components/responses/409'
+        "410":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 410: Your authorized application has been disabled\
+            \ by UltraCart"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "412":
+          $ref: '#/components/responses/412'
+        "413":
+          $ref: '#/components/responses/413'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_write
+      - ultraCartSimpleApiKey: []
+      summary: Store hand translations across many pages in one call
+      tags:
+      - sfvb
+      x-codegen-request-body-name: content_translation_batch_request
+      x-content-type: application/json; charset=UTF-8
+      x-accepts: application/json
+  /sfvb/storefronts/{storefront_oid}/pages/translations/batch/dry_run:
+    post:
+      description: "Checks up to 100 rows on up to 25 pages and answers each as change,\
+        \ skipped_hand (a hand translation is already there), not_found or invalid,\
+        \ with what shoppers see now and a current_sha256, plus a plan_hash over the\
+        \ change rows.  Stores nothing.\n"
+      operationId: dryRunSfvbPageTranslationBatch
+      parameters:
+      - in: path
+        name: storefront_oid
+        required: true
+        schema:
+          format: int32
+          type: integer
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/SfvbContentTranslationBatchRequest'
+        description: The rows
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SfvbContentTranslationBatchResponse'
+          description: Successful response
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 400: bad request input such as invalid json"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 401: invalid credentials supplied"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 403: forbidden"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 404: not found"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "413":
+          $ref: '#/components/responses/413'
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 429: you have exceeded the allowed API call rate\
+            \ limit for your application."
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+          description: "Status Code 500: any server side error.  the body will contain\
+            \ a generic server error message"
+          headers:
+            UC-REST-ERROR:
+              description: Contains human readable error message
+              schema:
+                type: string
+      security:
+      - ultraCartOauth:
+        - sfvb_write
+      - ultraCartSimpleApiKey: []
+      summary: Check hand translations across many pages without storing them
+      tags:
+      - sfvb
+      x-codegen-request-body-name: content_translation_batch_request
       x-content-type: application/json; charset=UTF-8
       x-accepts: application/json
   /sfvb/storefronts/{storefront_oid}/postcards/{postcard_uuid}/tracking:
@@ -263635,16 +264554,12 @@ components:
       type: object
     SfvbApprovalCreateRequest:
       example:
-        item_preorder:
-          eta: eta
-          clear_eta: true
-          preorder: true
         reason: reason
         redirect_rows:
         - hash_sha256: hash_sha256
-          redirect_id: 9
+          redirect_id: 6
         - hash_sha256: hash_sha256
-          redirect_id: 9
+          redirect_id: 6
         comms_settings:
           marketing_sender:
             sending_domain_uuid: sending_domain_uuid
@@ -263663,6 +264578,102 @@ components:
             name: name
             address_line_2: address_line_2
             state: state
+        content_translation_rows:
+        - blog_post_oid: 9
+          path: path
+          field: field
+          current_sha256: current_sha256
+          language: language
+          text: text
+        - blog_post_oid: 9
+          path: path
+          field: field
+          current_sha256: current_sha256
+          language: language
+          text: text
+        comms_list_import:
+          provider: provider
+          dry_run: true
+          list_ids:
+          - list_ids
+          - list_ids
+        content: content
+        flow_backfill:
+          flow_uuid: flow_uuid
+          relative_to_event: true
+          order_days_old: 4
+          dry_run: true
+        segment_update:
+          filter_profile_equation_json: filter_profile_equation_json
+          folder_uuid: folder_uuid
+          name: name
+        delegate_email: delegate_email
+        item_attribute_rows:
+        - merchant_item_id: merchant_item_id
+          name: name
+          current_sha256: current_sha256
+          expected_value: expected_value
+          type: type
+          value: value
+          merchant_item_oid: 7
+        - merchant_item_id: merchant_item_id
+          name: name
+          current_sha256: current_sha256
+          expected_value: expected_value
+          type: type
+          value: value
+          merchant_item_oid: 7
+        action: file.delete
+        postcard_test_mail:
+          mail_card: true
+          address2: address2
+          city: city
+          address1: address1
+          cart_item_ids:
+          - cart_item_ids
+          - cart_item_ids
+          name: name
+          dry_run: true
+          state: state
+          postal_code: postal_code
+          order_id: order_id
+        item_translation_rows:
+        - merchant_item_id: merchant_item_id
+          field: field
+          current_sha256: current_sha256
+          language: language
+          text: text
+          merchant_item_oid: 5
+        - merchant_item_id: merchant_item_id
+          field: field
+          current_sha256: current_sha256
+          language: language
+          text: text
+          merchant_item_oid: 5
+        affiliate_network:
+          if_not_fired_affiliate_oid: 5
+          if_not_fired: process
+          remove_empty_pixel_parameters: true
+          network_name: network_name
+          parameter_value: parameter_value
+          stomp_previous_cookie: true
+          parameter_name: parameter_name
+          unset:
+          - unset
+          - unset
+          assign_to_affiliate_oid: 0
+          record_fire_in_custom_field: 2
+          conversion_type: custom
+          commission: 6.027456183070403
+          dry_run: true
+          cookie_lifetime_days: 1
+          fire_percentage: 5.962133916683182
+          record_name_in_custom_field: 7
+          conversion_pixel: conversion_pixel
+        item_preorder:
+          eta: eta
+          clear_eta: true
+          preorder: true
         site_seo:
           dry_run: true
           canonical: true
@@ -263675,13 +264686,13 @@ components:
           widget_id: widget_id
           variations:
           - path: path
-            traffic_percentage: 3
+            traffic_percentage: 2
             name: name
           - path: path
-            traffic_percentage: 3
+            traffic_percentage: 2
             name: name
           optimization_type: optimization_type
-          duration_days: 9
+          duration_days: 3
           name: name
           slot: slot
           type: type
@@ -263699,10 +264710,10 @@ components:
         tracking_provider:
           wholesale_tiers:
           - account_number: account_number
-            pricing_tier_oid: 6
+            pricing_tier_oid: 5
             name: name
           - account_number: account_number
-            pricing_tier_oid: 6
+            pricing_tier_oid: 5
             name: name
           accept_cost: true
           dry_run: true
@@ -263732,12 +264743,6 @@ components:
           - unset
           - unset
           events: "{}"
-        comms_list_import:
-          provider: provider
-          dry_run: true
-          list_ids:
-          - list_ids
-          - list_ids
         item_variations:
           changes:
           - op: op
@@ -263748,7 +264753,7 @@ components:
             values:
             - values
             - values
-            multimedia_oid: 5
+            multimedia_oid: 9
             variation_values:
             - name: name
               value: value
@@ -263766,7 +264771,7 @@ components:
             values:
             - values
             - values
-            multimedia_oid: 5
+            multimedia_oid: 9
             variation_values:
             - name: name
               value: value
@@ -263812,129 +264817,56 @@ components:
           merchant_item_oid: 9
         smart_attribution:
           mode: mode
-          originator_percent: 6.438423552598547
-          lookback_days: 9
-          assist_percent: 6.683562403749608
-          closer_percent: 8.762042012749001
+          originator_percent: 3.5571952270680973
+          lookback_days: 6
+          assist_percent: 8.762042012749001
+          closer_percent: 9.018348186070783
           attribution_model: attribution_model
           platforms:
           - integration_name: integration_name
-            originator_percent: 6.778324963048013
-            integration_id: 1
+            originator_percent: 6.878052220127876
+            integration_id: 2
             platform_type: platform_type
             platform_type_override: true
-            assist_percent: 3.5571952270680973
+            assist_percent: 6.965117697638846
             fire_on_rebill: true
-            closer_percent: 6.965117697638846
-            non_participant_percent: 2.8841621266687802
+            closer_percent: 1.284659006116532
+            non_participant_percent: 6.778324963048013
           - integration_name: integration_name
-            originator_percent: 6.778324963048013
-            integration_id: 1
+            originator_percent: 6.878052220127876
+            integration_id: 2
             platform_type: platform_type
             platform_type_override: true
-            assist_percent: 3.5571952270680973
+            assist_percent: 6.965117697638846
             fire_on_rebill: true
-            closer_percent: 6.965117697638846
-            non_participant_percent: 2.8841621266687802
-        content: content
+            closer_percent: 1.284659006116532
+            non_participant_percent: 6.778324963048013
         item_default_page_rows:
         - merchant_item_id: merchant_item_id
           expected_current_path: expected_current_path
           page_oid: 1
           page_path: page_path
           current_sha256: current_sha256
-          merchant_item_oid: 7
+          merchant_item_oid: 1
         - merchant_item_id: merchant_item_id
           expected_current_path: expected_current_path
           page_oid: 1
           page_path: page_path
           current_sha256: current_sha256
-          merchant_item_oid: 7
-        flow_backfill:
-          flow_uuid: flow_uuid
-          relative_to_event: true
-          order_days_old: 2
-          dry_run: true
-        segment_update:
-          filter_profile_equation_json: filter_profile_equation_json
-          folder_uuid: folder_uuid
-          name: name
-        delegate_email: delegate_email
-        item_attribute_rows:
-        - merchant_item_id: merchant_item_id
-          name: name
-          current_sha256: current_sha256
-          expected_value: expected_value
-          type: type
-          value: value
-          merchant_item_oid: 4
-        - merchant_item_id: merchant_item_id
-          name: name
-          current_sha256: current_sha256
-          expected_value: expected_value
-          type: type
-          value: value
-          merchant_item_oid: 4
+          merchant_item_oid: 1
         item_pricing:
-          cost: 1.0246457001441578
-          sale_cost: 6.84685269835264
-          msrp: 1.4894159098541704
+          cost: 1.4894159098541704
+          sale_cost: 7.457744773683766
+          msrp: 6.84685269835264
           clear_sale: true
           clear_msrp: true
           sale_end: sale_end
           volume_discounts:
-          - cost: 7.457744773683766
-            quantity: 1
-          - cost: 7.457744773683766
-            quantity: 1
+          - cost: 1.1730742509559433
+            quantity: 4
+          - cost: 1.1730742509559433
+            quantity: 4
           sale_start: sale_start
-        action: file.delete
-        postcard_test_mail:
-          mail_card: true
-          address2: address2
-          city: city
-          address1: address1
-          cart_item_ids:
-          - cart_item_ids
-          - cart_item_ids
-          name: name
-          dry_run: true
-          state: state
-          postal_code: postal_code
-          order_id: order_id
-        item_translation_rows:
-        - merchant_item_id: merchant_item_id
-          field: field
-          current_sha256: current_sha256
-          language: language
-          text: text
-          merchant_item_oid: 4
-        - merchant_item_id: merchant_item_id
-          field: field
-          current_sha256: current_sha256
-          language: language
-          text: text
-          merchant_item_oid: 4
-        affiliate_network:
-          if_not_fired_affiliate_oid: 5
-          if_not_fired: process
-          remove_empty_pixel_parameters: true
-          network_name: network_name
-          parameter_value: parameter_value
-          stomp_previous_cookie: true
-          parameter_name: parameter_name
-          unset:
-          - unset
-          - unset
-          assign_to_affiliate_oid: 0
-          record_fire_in_custom_field: 2
-          conversion_type: custom
-          commission: 6.027456183070403
-          dry_run: true
-          cookie_lifetime_days: 1
-          fire_percentage: 5.962133916683182
-          record_name_in_custom_field: 7
-          conversion_pixel: conversion_pixel
         transactional_email:
           sms_phone_number: sms_phone_number
           sms_content: sms_content
@@ -264005,6 +264937,14 @@ components:
             \ 256 KB.  UltraCart reviews it and keeps only its hash, so send the same\
             \ bytes again on the write.  Leave it out for a revert, which names params.version."
           type: string
+        content_translation_rows:
+          description: "For content.translation_batch, exactly the rows the batch\
+            \ will send - the dry run's change rows, each with blog_post_oid or path,\
+            \ field, language, text and current_sha256.  UltraCart keeps only their\
+            \ hash."
+          items:
+            $ref: '#/components/schemas/SfvbContentTranslationBatchRow'
+          type: array
         delegate_email:
           description: "Optional.  The email of a colleague on this account who should\
             \ decide the request instead of the person who signed in.  They must hold\
@@ -268604,6 +269544,408 @@ components:
             \ Selects whether CAN-SPAM footer rules apply."
           type: boolean
       type: object
+    SfvbContentTranslation:
+      example:
+        editor_source: hand
+        language: language
+        hand_protected: true
+        source: hand
+        text: text
+        editor_text: editor_text
+      properties:
+        editor_source:
+          description: "What the admin's translation dialog shows, which a save there\
+            \ copies to shoppers."
+          enum:
+          - hand
+          - machine
+          - none
+          type: string
+        editor_text:
+          description: The text the admin's translation dialog shows.
+          type: string
+        hand_protected:
+          description: True when either store holds a hand translation.  A batch skips
+            this field and language.
+          type: boolean
+        language:
+          description: "The three-letter language code, such as FRE or ESP."
+          type: string
+        source:
+          description: Where shoppers' text comes from now.
+          enum:
+          - hand
+          - machine
+          - pending
+          - none
+          type: string
+        text:
+          description: The text shoppers see in this language.  Absent when pending
+            or none.
+          type: string
+      type: object
+    SfvbContentTranslationBatchRequest:
+      example:
+        plan_hash: plan_hash
+        rows:
+        - blog_post_oid: 9
+          path: path
+          field: field
+          current_sha256: current_sha256
+          language: language
+          text: text
+        - blog_post_oid: 9
+          path: path
+          field: field
+          current_sha256: current_sha256
+          language: language
+          text: text
+      properties:
+        plan_hash:
+          description: "From the dry run.  Required to apply, with exactly the rows\
+            \ the dry run answered as change."
+          type: string
+        rows:
+          description: "Up to 100 rows on up to 25 blog posts or pages.  Each one,\
+            \ field and language at most once."
+          items:
+            $ref: '#/components/schemas/SfvbContentTranslationBatchRow'
+          type: array
+      type: object
+    SfvbContentTranslationBatchResponse:
+      example:
+        deferred: 6
+        skipped_hand: 9
+        languages:
+        - languages
+        - languages
+        applied: true
+        change: 0
+        plan_hash: plan_hash
+        error: 1
+        rows:
+        - result: change
+          blog_post_oid: 2
+          path: path
+          field: field
+          current_source: hand
+          current_sha256: current_sha256
+          language: language
+          row: 7
+          message: message
+        - result: change
+          blog_post_oid: 2
+          path: path
+          field: field
+          current_source: hand
+          current_sha256: current_sha256
+          language: language
+          row: 7
+          message: message
+        subject_count: 2
+        total: 4
+        stale: 3
+        invalid: 5
+        fields:
+        - fields
+        - fields
+        not_found: 5
+        updated: 7
+      properties:
+        applied:
+          description: True after an apply.
+          type: boolean
+        change:
+          description: "Rows that would be stored, from a dry run."
+          format: int32
+          type: integer
+        deferred:
+          description: Rows the apply ran out of time for.  Nothing about them changed;
+            send them again as a new batch.
+          format: int32
+          type: integer
+        error:
+          description: "Rows that could not be stored, after an apply."
+          format: int32
+          type: integer
+        fields:
+          description: "The fields of the rows that would be stored, or were."
+          items:
+            type: string
+          type: array
+        invalid:
+          description: Rows refused by the checks.
+          format: int32
+          type: integer
+        languages:
+          description: "The languages of the rows that would be stored, or were."
+          items:
+            type: string
+          type: array
+        not_found:
+          description: Rows naming a blog post or page that does not exist on this
+            storefront.
+          format: int32
+          type: integer
+        plan_hash:
+          description: "The hash of the rows answered as change, with their current_sha256.\
+            \  Apply exactly those rows with this hash."
+          type: string
+        rows:
+          description: "One result per row, in request order."
+          items:
+            $ref: '#/components/schemas/SfvbContentTranslationBatchRowResult'
+          type: array
+        skipped_hand:
+          description: Rows left alone because a hand translation is already there.
+          format: int32
+          type: integer
+        stale:
+          description: Rows skipped because the translation changed since the dry
+            run.
+          format: int32
+          type: integer
+        subject_count:
+          description: "Distinct blog posts or pages with at least one row that would\
+            \ be stored, or was."
+          format: int32
+          type: integer
+        total:
+          description: Rows checked.
+          format: int32
+          type: integer
+        updated:
+          description: "Rows stored, after an apply."
+          format: int32
+          type: integer
+      type: object
+    SfvbContentTranslationBatchRow:
+      example:
+        blog_post_oid: 9
+        path: path
+        field: field
+        current_sha256: current_sha256
+        language: language
+        text: text
+      properties:
+        blog_post_oid:
+          description: "The blog post, on the batch for blog posts."
+          format: int32
+          type: integer
+        current_sha256:
+          description: The current_sha256 the dry run answered for this row.  Required
+            to apply.
+          type: string
+        field:
+          description: "For a blog post title, body or excerpt.  For a page title,\
+            \ description, or the word attribute, a colon and a page attribute's name,\
+            \ for a text or HTML page attribute.  A page attribute's translation shows\
+            \ only where the template renders it with getAttributeI18N."
+          type: string
+        language:
+          description: "The language code.  To apply, send the code the dry run answered."
+          type: string
+        path:
+          description: "The page path, such as /shop/, on the batch for pages."
+          type: string
+        text:
+          description: The hand translation.  Must not be empty.
+          type: string
+      type: object
+    SfvbContentTranslationBatchRowResult:
+      example:
+        result: change
+        blog_post_oid: 2
+        path: path
+        field: field
+        current_source: hand
+        current_sha256: current_sha256
+        language: language
+        row: 7
+        message: message
+      properties:
+        blog_post_oid:
+          description: "The blog post, on the batch for blog posts."
+          format: int32
+          type: integer
+        current_sha256:
+          description: The state of this field and language now.  Send it back to
+            apply.
+          type: string
+        current_source:
+          description: What shoppers see now in this language.
+          enum:
+          - hand
+          - machine
+          - pending
+          - none
+          type: string
+        field:
+          description: "The field, normalized."
+          type: string
+        language:
+          description: The language code.
+          type: string
+        message:
+          description: "Why a row is invalid, skipped, stale, error or deferred."
+          type: string
+        path:
+          description: "The page path, normalized, on the batch for pages."
+          type: string
+        result:
+          description: "change from a dry run, updated after an apply, skipped_hand\
+            \ (a hand translation is there and is never overwritten), stale (changed\
+            \ since the dry run), not_found, invalid, error when it could not be stored,\
+            \ or deferred when the apply ran out of time before reaching it (nothing\
+            \ changed, send it again)."
+          enum:
+          - change
+          - skipped_hand
+          - updated
+          - stale
+          - not_found
+          - invalid
+          - error
+          - deferred
+          type: string
+        row:
+          description: "The row's position in the request, from 1."
+          format: int32
+          type: integer
+      type: object
+    SfvbContentTranslationField:
+      example:
+        field: field
+        translations:
+        - editor_source: hand
+          language: language
+          hand_protected: true
+          source: hand
+          text: text
+          editor_text: editor_text
+        - editor_source: hand
+          language: language
+          hand_protected: true
+          source: hand
+          text: text
+          editor_text: editor_text
+        english_text: english_text
+      properties:
+        english_text:
+          description: "The English text of the field, the source of every translation."
+          type: string
+        field:
+          description: "For a blog post title, body or excerpt.  For a page title,\
+            \ description, or the word attribute, a colon and a page attribute's name,\
+            \ for a text or HTML page attribute.  A page attribute's translation shows\
+            \ only where the template renders it with getAttributeI18N."
+          type: string
+        translations:
+          description: "One entry per language, in the order of languages."
+          items:
+            $ref: '#/components/schemas/SfvbContentTranslation'
+          type: array
+      type: object
+    SfvbContentTranslationsResponse:
+      example:
+        hash_sha256: hash_sha256
+        blog_post_oid: 0
+        path: path
+        languages:
+        - languages
+        - languages
+        catalog_group_oid: 6
+        fields:
+        - field: field
+          translations:
+          - editor_source: hand
+            language: language
+            hand_protected: true
+            source: hand
+            text: text
+            editor_text: editor_text
+          - editor_source: hand
+            language: language
+            hand_protected: true
+            source: hand
+            text: text
+            editor_text: editor_text
+          english_text: english_text
+        - field: field
+          translations:
+          - editor_source: hand
+            language: language
+            hand_protected: true
+            source: hand
+            text: text
+            editor_text: editor_text
+          - editor_source: hand
+            language: language
+            hand_protected: true
+            source: hand
+            text: text
+            editor_text: editor_text
+          english_text: english_text
+      properties:
+        blog_post_oid:
+          description: "The blog post, when reading a blog post."
+          format: int32
+          type: integer
+        catalog_group_oid:
+          description: "The page's catalog group oid, when reading a page."
+          format: int32
+          type: integer
+        fields:
+          description: "A blog post's title, body and excerpt, or a page's title,\
+            \ description and each text or HTML attribute with a value."
+          items:
+            $ref: '#/components/schemas/SfvbContentTranslationField'
+          type: array
+        hash_sha256:
+          description: "Over the English and every enabled language of every field,\
+            \ even when one language was asked for.  Send it as If-Match to change\
+            \ a translation."
+          type: string
+        languages:
+          description: "The languages reported - the storefront's enabled languages\
+            \ other than English, or the one asked for."
+          items:
+            type: string
+          type: array
+        path:
+          description: "The page path, when reading a page."
+          type: string
+      type: object
+    SfvbContentTranslationWriteRequest:
+      example:
+        blog_post_oid: 0
+        path: path
+        field: field
+        language: language
+        text: text
+      properties:
+        blog_post_oid:
+          description: "The blog post, on the batch for blog posts."
+          format: int32
+          type: integer
+        field:
+          description: "For a blog post title, body or excerpt.  For a page title,\
+            \ description, or the word attribute, a colon and a page attribute's name,\
+            \ for a text or HTML page attribute.  A page attribute's translation shows\
+            \ only where the template renders it with getAttributeI18N."
+          type: string
+        language:
+          description: "The language code, such as FRE, or its two-letter code.  Must\
+            \ be enabled on the storefront."
+          type: string
+        path:
+          description: "The page path, such as /shop/, when writing a page."
+          type: string
+        text:
+          description: The hand translation.  An empty string removes the translation
+            in both stores so machine translation fills it again.
+          type: string
+      type: object
     SfvbDocsGap:
       example:
         received_at: received_at
@@ -269793,13 +271135,13 @@ components:
         widget_id: widget_id
         variations:
         - path: path
-          traffic_percentage: 3
+          traffic_percentage: 2
           name: name
         - path: path
-          traffic_percentage: 3
+          traffic_percentage: 2
           name: name
         optimization_type: optimization_type
-        duration_days: 9
+        duration_days: 3
         name: name
         slot: slot
         type: type
@@ -269851,7 +271193,7 @@ components:
     SfvbExperimentStartVariation:
       example:
         path: path
-        traffic_percentage: 3
+        traffic_percentage: 2
         name: name
       properties:
         name:
@@ -270865,7 +272207,7 @@ components:
       example:
         flow_uuid: flow_uuid
         relative_to_event: true
-        order_days_old: 2
+        order_days_old: 4
         dry_run: true
       properties:
         dry_run:
@@ -271620,14 +272962,14 @@ components:
           expected_value: expected_value
           type: type
           value: value
-          merchant_item_oid: 4
+          merchant_item_oid: 7
         - merchant_item_id: merchant_item_id
           name: name
           current_sha256: current_sha256
           expected_value: expected_value
           type: type
           value: value
-          merchant_item_oid: 4
+          merchant_item_oid: 7
       properties:
         plan_hash:
           description: "From the dry run.  Required to apply, with exactly the rows\
@@ -271733,7 +273075,7 @@ components:
         expected_value: expected_value
         type: type
         value: value
-        merchant_item_oid: 4
+        merchant_item_oid: 7
       properties:
         current_sha256:
           description: The current_sha256 the dry run answered for this row.  Required
@@ -272100,13 +273442,13 @@ components:
           page_oid: 1
           page_path: page_path
           current_sha256: current_sha256
-          merchant_item_oid: 7
+          merchant_item_oid: 1
         - merchant_item_id: merchant_item_id
           expected_current_path: expected_current_path
           page_oid: 1
           page_path: page_path
           current_sha256: current_sha256
-          merchant_item_oid: 7
+          merchant_item_oid: 1
       properties:
         rows:
           description: "Up to 2,000 rows on up to 200 items."
@@ -272263,7 +273605,7 @@ components:
         page_oid: 1
         page_path: page_path
         current_sha256: current_sha256
-        merchant_item_oid: 7
+        merchant_item_oid: 1
       properties:
         current_sha256:
           description: The dry run's current_sha256 for the item.  Required on an
@@ -272754,10 +274096,10 @@ components:
         msrp: 1.4658129805029452
         sale_end: sale_end
         volume_discounts:
-        - cost: 7.457744773683766
-          quantity: 1
-        - cost: 7.457744773683766
-          quantity: 1
+        - cost: 1.1730742509559433
+          quantity: 4
+        - cost: 1.1730742509559433
+          quantity: 4
         sale_active: true
         sale_start: sale_start
         currency_code: currency_code
@@ -272806,17 +274148,17 @@ components:
       type: object
     SfvbItemPricingRequest:
       example:
-        cost: 1.0246457001441578
-        sale_cost: 6.84685269835264
-        msrp: 1.4894159098541704
+        cost: 1.4894159098541704
+        sale_cost: 7.457744773683766
+        msrp: 6.84685269835264
         clear_sale: true
         clear_msrp: true
         sale_end: sale_end
         volume_discounts:
-        - cost: 7.457744773683766
-          quantity: 1
-        - cost: 7.457744773683766
-          quantity: 1
+        - cost: 1.1730742509559433
+          quantity: 4
+        - cost: 1.1730742509559433
+          quantity: 4
         sale_start: sale_start
       properties:
         clear_msrp:
@@ -273227,13 +274569,13 @@ components:
           current_sha256: current_sha256
           language: language
           text: text
-          merchant_item_oid: 4
+          merchant_item_oid: 5
         - merchant_item_id: merchant_item_id
           field: field
           current_sha256: current_sha256
           language: language
           text: text
-          merchant_item_oid: 4
+          merchant_item_oid: 5
       properties:
         plan_hash:
           description: "From the dry run.  Required to apply, with exactly the rows\
@@ -273359,7 +274701,7 @@ components:
         current_sha256: current_sha256
         language: language
         text: text
-        merchant_item_oid: 4
+        merchant_item_oid: 5
       properties:
         current_sha256:
           description: The current_sha256 the dry run answered for this row.  Required
@@ -273611,7 +274953,7 @@ components:
         values:
         - values
         - values
-        multimedia_oid: 5
+        multimedia_oid: 9
         variation_values:
         - name: name
           value: value
@@ -273853,7 +275195,7 @@ components:
           values:
           - values
           - values
-          multimedia_oid: 5
+          multimedia_oid: 9
           variation_values:
           - name: name
             value: value
@@ -273871,7 +275213,7 @@ components:
           values:
           - values
           - values
-          multimedia_oid: 5
+          multimedia_oid: 9
           variation_values:
           - name: name
             value: value
@@ -274015,8 +275357,8 @@ components:
       type: object
     SfvbItemVolumeDiscount:
       example:
-        cost: 7.457744773683766
-        quantity: 1
+        cost: 1.1730742509559433
+        quantity: 4
       properties:
         cost:
           description: "The unit price at that quantity, in the item's currency."
@@ -278375,9 +279717,9 @@ components:
         plan_hash: plan_hash
         rows:
         - hash_sha256: hash_sha256
-          redirect_id: 9
+          redirect_id: 6
         - hash_sha256: hash_sha256
-          redirect_id: 9
+          redirect_id: 6
       properties:
         plan_hash:
           description: From the dry run of exactly these rows.  Required to delete.
@@ -278465,7 +279807,7 @@ components:
     SfvbRedirectDeleteRow:
       example:
         hash_sha256: hash_sha256
-        redirect_id: 9
+        redirect_id: 6
       properties:
         hash_sha256:
           description: "The hash_sha256 you read.  Optional on a dry run, which reports\
@@ -280954,23 +282296,23 @@ components:
         originator_percent: 5.962133916683182
         available_platforms:
         - integration_name: integration_name
-          originator_percent: 6.778324963048013
-          integration_id: 1
+          originator_percent: 6.878052220127876
+          integration_id: 2
           platform_type: platform_type
           platform_type_override: true
-          assist_percent: 3.5571952270680973
+          assist_percent: 6.965117697638846
           fire_on_rebill: true
-          closer_percent: 6.965117697638846
-          non_participant_percent: 2.8841621266687802
+          closer_percent: 1.284659006116532
+          non_participant_percent: 6.778324963048013
         - integration_name: integration_name
-          originator_percent: 6.778324963048013
-          integration_id: 1
+          originator_percent: 6.878052220127876
+          integration_id: 2
           platform_type: platform_type
           platform_type_override: true
-          assist_percent: 3.5571952270680973
+          assist_percent: 6.965117697638846
           fire_on_rebill: true
-          closer_percent: 6.965117697638846
-          non_participant_percent: 2.8841621266687802
+          closer_percent: 1.284659006116532
+          non_participant_percent: 6.778324963048013
         lookback_days: 1
         assist_percent: 0.8008281904610115
         closer_percent: 6.027456183070403
@@ -280978,23 +282320,23 @@ components:
         attribution_model: attribution_model
         platforms:
         - integration_name: integration_name
-          originator_percent: 6.778324963048013
-          integration_id: 1
+          originator_percent: 6.878052220127876
+          integration_id: 2
           platform_type: platform_type
           platform_type_override: true
-          assist_percent: 3.5571952270680973
+          assist_percent: 6.965117697638846
           fire_on_rebill: true
-          closer_percent: 6.965117697638846
-          non_participant_percent: 2.8841621266687802
+          closer_percent: 1.284659006116532
+          non_participant_percent: 6.778324963048013
         - integration_name: integration_name
-          originator_percent: 6.778324963048013
-          integration_id: 1
+          originator_percent: 6.878052220127876
+          integration_id: 2
           platform_type: platform_type
           platform_type_override: true
-          assist_percent: 3.5571952270680973
+          assist_percent: 6.965117697638846
           fire_on_rebill: true
-          closer_percent: 6.965117697638846
-          non_participant_percent: 2.8841621266687802
+          closer_percent: 1.284659006116532
+          non_participant_percent: 6.778324963048013
       properties:
         assist_percent:
           description: "The global assist credit, 0 to 1."
@@ -281046,14 +282388,14 @@ components:
     SfvbSmartAttributionPlatform:
       example:
         integration_name: integration_name
-        originator_percent: 6.778324963048013
-        integration_id: 1
+        originator_percent: 6.878052220127876
+        integration_id: 2
         platform_type: platform_type
         platform_type_override: true
-        assist_percent: 3.5571952270680973
+        assist_percent: 6.965117697638846
         fire_on_rebill: true
-        closer_percent: 6.965117697638846
-        non_participant_percent: 2.8841621266687802
+        closer_percent: 1.284659006116532
+        non_participant_percent: 6.778324963048013
       properties:
         assist_percent:
           description: "This platform's assist credit, 0 to 1.  Used only when platform_type_override\
@@ -281098,30 +282440,30 @@ components:
     SfvbSmartAttributionRequest:
       example:
         mode: mode
-        originator_percent: 6.438423552598547
-        lookback_days: 9
-        assist_percent: 6.683562403749608
-        closer_percent: 8.762042012749001
+        originator_percent: 3.5571952270680973
+        lookback_days: 6
+        assist_percent: 8.762042012749001
+        closer_percent: 9.018348186070783
         attribution_model: attribution_model
         platforms:
         - integration_name: integration_name
-          originator_percent: 6.778324963048013
-          integration_id: 1
+          originator_percent: 6.878052220127876
+          integration_id: 2
           platform_type: platform_type
           platform_type_override: true
-          assist_percent: 3.5571952270680973
+          assist_percent: 6.965117697638846
           fire_on_rebill: true
-          closer_percent: 6.965117697638846
-          non_participant_percent: 2.8841621266687802
+          closer_percent: 1.284659006116532
+          non_participant_percent: 6.778324963048013
         - integration_name: integration_name
-          originator_percent: 6.778324963048013
-          integration_id: 1
+          originator_percent: 6.878052220127876
+          integration_id: 2
           platform_type: platform_type
           platform_type_override: true
-          assist_percent: 3.5571952270680973
+          assist_percent: 6.965117697638846
           fire_on_rebill: true
-          closer_percent: 6.965117697638846
-          non_participant_percent: 2.8841621266687802
+          closer_percent: 1.284659006116532
+          non_participant_percent: 6.778324963048013
       properties:
         assist_percent:
           description: "0 to 1, at most 4 decimals."
@@ -283030,10 +284372,10 @@ components:
         admin_path: admin_path
         wholesale_tiers:
         - account_number: account_number
-          pricing_tier_oid: 6
+          pricing_tier_oid: 5
           name: name
         - account_number: account_number
-          pricing_tier_oid: 6
+          pricing_tier_oid: 5
           name: name
         name: name
         consent_supported: true
@@ -283297,10 +284639,10 @@ components:
       example:
         wholesale_tiers:
         - account_number: account_number
-          pricing_tier_oid: 6
+          pricing_tier_oid: 5
           name: name
         - account_number: account_number
-          pricing_tier_oid: 6
+          pricing_tier_oid: 5
           name: name
         accept_cost: true
         dry_run: true
@@ -283487,10 +284829,10 @@ components:
           admin_path: admin_path
           wholesale_tiers:
           - account_number: account_number
-            pricing_tier_oid: 6
+            pricing_tier_oid: 5
             name: name
           - account_number: account_number
-            pricing_tier_oid: 6
+            pricing_tier_oid: 5
             name: name
           name: name
           consent_supported: true
@@ -283566,10 +284908,10 @@ components:
           admin_path: admin_path
           wholesale_tiers:
           - account_number: account_number
-            pricing_tier_oid: 6
+            pricing_tier_oid: 5
             name: name
           - account_number: account_number
-            pricing_tier_oid: 6
+            pricing_tier_oid: 5
             name: name
           name: name
           consent_supported: true
@@ -283700,7 +285042,7 @@ components:
     SfvbTrackingWholesaleTier:
       example:
         account_number: account_number
-        pricing_tier_oid: 6
+        pricing_tier_oid: 5
         name: name
       properties:
         account_number:
