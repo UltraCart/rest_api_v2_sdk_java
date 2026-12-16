@@ -6407,7 +6407,7 @@ The admin&#39;s 404 charts: hits per day for 30 and 7 days and per hour for 24 h
 
 <a name="getSfvbOrderPageViewHistory"></a>
 # **getSfvbOrderPageViewHistory**
-> SfvbOrderPageViewHistoryResponse getSfvbOrderPageViewHistory(storefrontOid, orderId)
+> SfvbOrderPageViewHistoryResponse getSfvbOrderPageViewHistory(storefrontOid, orderId, approvalId)
 
 Read an order&#39;s page view history and the analytics provider events of its session
 
@@ -6425,6 +6425,7 @@ The pages the shopper viewed before buying, in time order, with any upsell close
 |------------- | ------------- | ------------- | -------------|
 | **storefrontOid** | **Integer**|  | |
 | **orderId** | **String**|  | |
+| **approvalId** | **String**| The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. | [optional] |
 
 ### Return type
 

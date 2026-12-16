@@ -22262,6 +22262,7 @@ public class SfvbApi {
      * Build call for getSfvbOrderPageViewHistory
      * @param storefrontOid  (required)
      * @param orderId  (required)
+     * @param approvalId The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -22278,7 +22279,7 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call getSfvbOrderPageViewHistoryCall(Integer storefrontOid, String orderId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getSfvbOrderPageViewHistoryCall(Integer storefrontOid, String orderId, String approvalId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -22305,6 +22306,10 @@ public class SfvbApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (approvalId != null) {
+            localVarHeaderParams.put("Approval-Id", localVarApiClient.parameterToString(approvalId));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -22326,7 +22331,7 @@ public class SfvbApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getSfvbOrderPageViewHistoryValidateBeforeCall(Integer storefrontOid, String orderId, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getSfvbOrderPageViewHistoryValidateBeforeCall(Integer storefrontOid, String orderId, String approvalId, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'storefrontOid' is set
         if (storefrontOid == null) {
@@ -22339,7 +22344,7 @@ public class SfvbApi {
         }
         
 
-        okhttp3.Call localVarCall = getSfvbOrderPageViewHistoryCall(storefrontOid, orderId, _callback);
+        okhttp3.Call localVarCall = getSfvbOrderPageViewHistoryCall(storefrontOid, orderId, approvalId, _callback);
         return localVarCall;
 
     }
@@ -22349,6 +22354,7 @@ public class SfvbApi {
      * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order&#39;s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer&#39;s email; the approval covers any number of reads for one hour and each read is audited. 
      * @param storefrontOid  (required)
      * @param orderId  (required)
+     * @param approvalId The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      * @return SfvbOrderPageViewHistoryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -22364,8 +22370,8 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public SfvbOrderPageViewHistoryResponse getSfvbOrderPageViewHistory(Integer storefrontOid, String orderId) throws ApiException {
-        ApiResponse<SfvbOrderPageViewHistoryResponse> localVarResp = getSfvbOrderPageViewHistoryWithHttpInfo(storefrontOid, orderId);
+    public SfvbOrderPageViewHistoryResponse getSfvbOrderPageViewHistory(Integer storefrontOid, String orderId, String approvalId) throws ApiException {
+        ApiResponse<SfvbOrderPageViewHistoryResponse> localVarResp = getSfvbOrderPageViewHistoryWithHttpInfo(storefrontOid, orderId, approvalId);
         return localVarResp.getData();
     }
 
@@ -22374,6 +22380,7 @@ public class SfvbApi {
      * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order&#39;s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer&#39;s email; the approval covers any number of reads for one hour and each read is audited. 
      * @param storefrontOid  (required)
      * @param orderId  (required)
+     * @param approvalId The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      * @return ApiResponse&lt;SfvbOrderPageViewHistoryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -22389,8 +22396,8 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public ApiResponse<SfvbOrderPageViewHistoryResponse> getSfvbOrderPageViewHistoryWithHttpInfo(Integer storefrontOid, String orderId) throws ApiException {
-        okhttp3.Call localVarCall = getSfvbOrderPageViewHistoryValidateBeforeCall(storefrontOid, orderId, null);
+    public ApiResponse<SfvbOrderPageViewHistoryResponse> getSfvbOrderPageViewHistoryWithHttpInfo(Integer storefrontOid, String orderId, String approvalId) throws ApiException {
+        okhttp3.Call localVarCall = getSfvbOrderPageViewHistoryValidateBeforeCall(storefrontOid, orderId, approvalId, null);
         Type localVarReturnType = new TypeToken<SfvbOrderPageViewHistoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -22400,6 +22407,7 @@ public class SfvbApi {
      * The pages the shopper viewed before buying, in time order, with any upsell closer rows, and one entry per analytics provider event (platform and event id) with its browser pixel and server to server legs, status, response or skip reason, value, currency, items and identity checks.  The order must have been placed on this storefront, and the signed-in user needs the Review Order permission.  Provider events are complete only for sessions from December 1 2026.  Without customer details, page paths keep only marketing parameters, the referrer is its host and payloads are masked; identity_checks still say whether each provider received the order&#39;s own email and phone.  With an approved order.pii_read naming the order in the Approval-Id header, everything is returned exactly as recorded, including the customer&#39;s email; the approval covers any number of reads for one hour and each read is audited. 
      * @param storefrontOid  (required)
      * @param orderId  (required)
+     * @param approvalId The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -22416,9 +22424,9 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call getSfvbOrderPageViewHistoryAsync(Integer storefrontOid, String orderId, final ApiCallback<SfvbOrderPageViewHistoryResponse> _callback) throws ApiException {
+    public okhttp3.Call getSfvbOrderPageViewHistoryAsync(Integer storefrontOid, String orderId, String approvalId, final ApiCallback<SfvbOrderPageViewHistoryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getSfvbOrderPageViewHistoryValidateBeforeCall(storefrontOid, orderId, _callback);
+        okhttp3.Call localVarCall = getSfvbOrderPageViewHistoryValidateBeforeCall(storefrontOid, orderId, approvalId, _callback);
         Type localVarReturnType = new TypeToken<SfvbOrderPageViewHistoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -22686,6 +22686,13 @@ paths:
         required: true
         schema:
           type: string
+      - description: "The approval_id of an approved order.pii_read request naming\
+          \ this order, to include customer details.  Optional; without it nothing\
+          \ that may identify the shopper is returned.  See POST /sfvb/approvals."
+        in: header
+        name: Approval-Id
+        schema:
+          type: string
       responses:
         "200":
           content:
