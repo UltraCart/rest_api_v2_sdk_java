@@ -11,6 +11,7 @@
 |**blogPostTemplate** | **String** | Template that renders the blog posts under this page.  Omitted when not set. |  [optional] |
 |**catalogGroupOid** | **Integer** | The page&#39;s id.  It stays the same when the page is moved or renamed, where the path and the page folder&#39;s id do not.  The page read accepts it in place of path. |  [optional] |
 |**description** | **String** | The page description, the text a page template renders as the page&#39;s description.  Omitted when empty. |  [optional] |
+|**dryRun** | **Boolean** | True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0. |  [optional] |
 |**excludeFromSitemap** | **Boolean** | True when the page is left out of the sitemap and marked noindex. |  [optional] |
 |**groupTemplate** | **String** | Template file that renders the page itself, a bare .vm name found anywhere in the active theme. |  [optional] |
 |**itemTemplate** | **String** | Template file that renders the item pages under this page. |  [optional] |

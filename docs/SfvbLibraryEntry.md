@@ -11,7 +11,10 @@
 |**cjson** | **String** | The fragment&#39;s CJSON.  Omitted from search results to keep them terse; fetch a single entry to get it. |  [optional] |
 |**contentManifest** | [**SfvbLibraryContentManifest**](SfvbLibraryContentManifest.md) |  |  [optional] |
 |**description** | **String** | What this fragment is for. |  [optional] |
+|**dryRun** | **Boolean** | True when this was a dry run.  Nothing was saved and library_oid is 0. |  [optional] |
+|**externalKey** | **String** | The owner&#39;s key for this entry in another system.  Present only for users on the owner&#39;s merchant account. |  [optional] |
 |**hashSha256** | **String** | Hash of the draft&#39;s writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner. |  [optional] |
+|**labels** | **List&lt;String&gt;** | The owner&#39;s own labels.  Present only for users on the owner&#39;s merchant account. |  [optional] |
 |**lastModifiedDts** | **String** | When the draft was last saved, ISO 8601. |  [optional] |
 |**libraryOid** | **Integer** | Library entry oid. |  [optional] |
 |**name** | **String** | Entry name. |  [optional] |

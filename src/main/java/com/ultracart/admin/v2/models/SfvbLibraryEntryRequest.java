@@ -62,6 +62,14 @@ public class SfvbLibraryEntryRequest {
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
 
+  public static final String SERIALIZED_NAME_EXTERNAL_KEY = "external_key";
+  @SerializedName(SERIALIZED_NAME_EXTERNAL_KEY)
+  private String externalKey;
+
+  public static final String SERIALIZED_NAME_LABELS = "labels";
+  @SerializedName(SERIALIZED_NAME_LABELS)
+  private List<String> labels = null;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   private String name;
@@ -128,6 +136,60 @@ public class SfvbLibraryEntryRequest {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+
+  public SfvbLibraryEntryRequest externalKey(String externalKey) {
+    
+    this.externalKey = externalKey;
+    return this;
+  }
+
+   /**
+   * Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.
+   * @return externalKey
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.")
+
+  public String getExternalKey() {
+    return externalKey;
+  }
+
+
+  public void setExternalKey(String externalKey) {
+    this.externalKey = externalKey;
+  }
+
+
+  public SfvbLibraryEntryRequest labels(List<String> labels) {
+    
+    this.labels = labels;
+    return this;
+  }
+
+  public SfvbLibraryEntryRequest addLabelsItem(String labelsItem) {
+    if (this.labels == null) {
+      this.labels = new ArrayList<>();
+    }
+    this.labels.add(labelsItem);
+    return this;
+  }
+
+   /**
+   * Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.
+   * @return labels
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.")
+
+  public List<String> getLabels() {
+    return labels;
+  }
+
+
+  public void setLabels(List<String> labels) {
+    this.labels = labels;
   }
 
 
@@ -266,6 +328,8 @@ public class SfvbLibraryEntryRequest {
     SfvbLibraryEntryRequest sfvbLibraryEntryRequest = (SfvbLibraryEntryRequest) o;
     return Objects.equals(this.cjson, sfvbLibraryEntryRequest.cjson) &&
         Objects.equals(this.description, sfvbLibraryEntryRequest.description) &&
+        Objects.equals(this.externalKey, sfvbLibraryEntryRequest.externalKey) &&
+        Objects.equals(this.labels, sfvbLibraryEntryRequest.labels) &&
         Objects.equals(this.name, sfvbLibraryEntryRequest.name) &&
         Objects.equals(this.parameters, sfvbLibraryEntryRequest.parameters) &&
         Objects.equals(this.screenshot, sfvbLibraryEntryRequest.screenshot) &&
@@ -275,7 +339,7 @@ public class SfvbLibraryEntryRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cjson, description, name, parameters, screenshot, shareWithAccount, taxonomy);
+    return Objects.hash(cjson, description, externalKey, labels, name, parameters, screenshot, shareWithAccount, taxonomy);
   }
 
   @Override
@@ -284,6 +348,8 @@ public class SfvbLibraryEntryRequest {
     sb.append("class SfvbLibraryEntryRequest {\n");
     sb.append("    cjson: ").append(toIndentedString(cjson)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    externalKey: ").append(toIndentedString(externalKey)).append("\n");
+    sb.append("    labels: ").append(toIndentedString(labels)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    parameters: ").append(toIndentedString(parameters)).append("\n");
     sb.append("    screenshot: ").append(toIndentedString(screenshot)).append("\n");
@@ -313,6 +379,8 @@ public class SfvbLibraryEntryRequest {
     openapiFields = new HashSet<String>();
     openapiFields.add("cjson");
     openapiFields.add("description");
+    openapiFields.add("external_key");
+    openapiFields.add("labels");
     openapiFields.add("name");
     openapiFields.add("parameters");
     openapiFields.add("screenshot");
@@ -350,6 +418,13 @@ public class SfvbLibraryEntryRequest {
       }
       if (jsonObj.get("description") != null && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if (jsonObj.get("external_key") != null && !jsonObj.get("external_key").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `external_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("external_key").toString()));
+      }
+      // ensure the json data is an array
+      if (jsonObj.get("labels") != null && !jsonObj.get("labels").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `labels` to be an array in the JSON string but got `%s`", jsonObj.get("labels").toString()));
       }
       if (jsonObj.get("name") != null && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));

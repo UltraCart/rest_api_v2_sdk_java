@@ -71,9 +71,21 @@ public class SfvbLibraryEntry {
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
 
+  public static final String SERIALIZED_NAME_DRY_RUN = "dry_run";
+  @SerializedName(SERIALIZED_NAME_DRY_RUN)
+  private Boolean dryRun;
+
+  public static final String SERIALIZED_NAME_EXTERNAL_KEY = "external_key";
+  @SerializedName(SERIALIZED_NAME_EXTERNAL_KEY)
+  private String externalKey;
+
   public static final String SERIALIZED_NAME_HASH_SHA256 = "hash_sha256";
   @SerializedName(SERIALIZED_NAME_HASH_SHA256)
   private String hashSha256;
+
+  public static final String SERIALIZED_NAME_LABELS = "labels";
+  @SerializedName(SERIALIZED_NAME_LABELS)
+  private List<String> labels = null;
 
   public static final String SERIALIZED_NAME_LAST_MODIFIED_DTS = "last_modified_dts";
   @SerializedName(SERIALIZED_NAME_LAST_MODIFIED_DTS)
@@ -299,6 +311,52 @@ public class SfvbLibraryEntry {
   }
 
 
+  public SfvbLibraryEntry dryRun(Boolean dryRun) {
+    
+    this.dryRun = dryRun;
+    return this;
+  }
+
+   /**
+   * True when this was a dry run.  Nothing was saved and library_oid is 0.
+   * @return dryRun
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True when this was a dry run.  Nothing was saved and library_oid is 0.")
+
+  public Boolean getDryRun() {
+    return dryRun;
+  }
+
+
+  public void setDryRun(Boolean dryRun) {
+    this.dryRun = dryRun;
+  }
+
+
+  public SfvbLibraryEntry externalKey(String externalKey) {
+    
+    this.externalKey = externalKey;
+    return this;
+  }
+
+   /**
+   * The owner&#39;s key for this entry in another system.  Present only for users on the owner&#39;s merchant account.
+   * @return externalKey
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The owner's key for this entry in another system.  Present only for users on the owner's merchant account.")
+
+  public String getExternalKey() {
+    return externalKey;
+  }
+
+
+  public void setExternalKey(String externalKey) {
+    this.externalKey = externalKey;
+  }
+
+
   public SfvbLibraryEntry hashSha256(String hashSha256) {
     
     this.hashSha256 = hashSha256;
@@ -319,6 +377,37 @@ public class SfvbLibraryEntry {
 
   public void setHashSha256(String hashSha256) {
     this.hashSha256 = hashSha256;
+  }
+
+
+  public SfvbLibraryEntry labels(List<String> labels) {
+    
+    this.labels = labels;
+    return this;
+  }
+
+  public SfvbLibraryEntry addLabelsItem(String labelsItem) {
+    if (this.labels == null) {
+      this.labels = new ArrayList<>();
+    }
+    this.labels.add(labelsItem);
+    return this;
+  }
+
+   /**
+   * The owner&#39;s own labels.  Present only for users on the owner&#39;s merchant account.
+   * @return labels
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The owner's own labels.  Present only for users on the owner's merchant account.")
+
+  public List<String> getLabels() {
+    return labels;
+  }
+
+
+  public void setLabels(List<String> labels) {
+    this.labels = labels;
   }
 
 
@@ -820,7 +909,10 @@ public class SfvbLibraryEntry {
         Objects.equals(this.cjson, sfvbLibraryEntry.cjson) &&
         Objects.equals(this.contentManifest, sfvbLibraryEntry.contentManifest) &&
         Objects.equals(this.description, sfvbLibraryEntry.description) &&
+        Objects.equals(this.dryRun, sfvbLibraryEntry.dryRun) &&
+        Objects.equals(this.externalKey, sfvbLibraryEntry.externalKey) &&
         Objects.equals(this.hashSha256, sfvbLibraryEntry.hashSha256) &&
+        Objects.equals(this.labels, sfvbLibraryEntry.labels) &&
         Objects.equals(this.lastModifiedDts, sfvbLibraryEntry.lastModifiedDts) &&
         Objects.equals(this.libraryOid, sfvbLibraryEntry.libraryOid) &&
         Objects.equals(this.name, sfvbLibraryEntry.name) &&
@@ -845,7 +937,7 @@ public class SfvbLibraryEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bookmarked, cjson, contentManifest, description, hashSha256, lastModifiedDts, libraryOid, name, owned, parameters, publishedRevisionNumber, referencedFiles, retired, revisionNumber, screenshotHeight, screenshotKey, screenshotSha256, screenshotStale, screenshotWidth, shareWithAccount, sharedWith, taxonomy, thumbnailKey, visibility, widgetType);
+    return Objects.hash(bookmarked, cjson, contentManifest, description, dryRun, externalKey, hashSha256, labels, lastModifiedDts, libraryOid, name, owned, parameters, publishedRevisionNumber, referencedFiles, retired, revisionNumber, screenshotHeight, screenshotKey, screenshotSha256, screenshotStale, screenshotWidth, shareWithAccount, sharedWith, taxonomy, thumbnailKey, visibility, widgetType);
   }
 
   @Override
@@ -856,7 +948,10 @@ public class SfvbLibraryEntry {
     sb.append("    cjson: ").append(toIndentedString(cjson)).append("\n");
     sb.append("    contentManifest: ").append(toIndentedString(contentManifest)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
+    sb.append("    externalKey: ").append(toIndentedString(externalKey)).append("\n");
     sb.append("    hashSha256: ").append(toIndentedString(hashSha256)).append("\n");
+    sb.append("    labels: ").append(toIndentedString(labels)).append("\n");
     sb.append("    lastModifiedDts: ").append(toIndentedString(lastModifiedDts)).append("\n");
     sb.append("    libraryOid: ").append(toIndentedString(libraryOid)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
@@ -903,7 +998,10 @@ public class SfvbLibraryEntry {
     openapiFields.add("cjson");
     openapiFields.add("content_manifest");
     openapiFields.add("description");
+    openapiFields.add("dry_run");
+    openapiFields.add("external_key");
     openapiFields.add("hash_sha256");
+    openapiFields.add("labels");
     openapiFields.add("last_modified_dts");
     openapiFields.add("library_oid");
     openapiFields.add("name");
@@ -961,8 +1059,15 @@ public class SfvbLibraryEntry {
       if (jsonObj.get("description") != null && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
       }
+      if (jsonObj.get("external_key") != null && !jsonObj.get("external_key").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `external_key` to be a primitive type in the JSON string but got `%s`", jsonObj.get("external_key").toString()));
+      }
       if (jsonObj.get("hash_sha256") != null && !jsonObj.get("hash_sha256").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `hash_sha256` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hash_sha256").toString()));
+      }
+      // ensure the json data is an array
+      if (jsonObj.get("labels") != null && !jsonObj.get("labels").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `labels` to be an array in the JSON string but got `%s`", jsonObj.get("labels").toString()));
       }
       if (jsonObj.get("last_modified_dts") != null && !jsonObj.get("last_modified_dts").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `last_modified_dts` to be a primitive type in the JSON string but got `%s`", jsonObj.get("last_modified_dts").toString()));

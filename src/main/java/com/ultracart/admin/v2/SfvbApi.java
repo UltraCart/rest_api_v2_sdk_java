@@ -3119,6 +3119,7 @@ public class SfvbApi {
      * Build call for createSfvbLibraryEntry
      * @param storefrontOid  (required)
      * @param libraryEntry The entry (required)
+     * @param dryRun  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3135,7 +3136,7 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call createSfvbLibraryEntryCall(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createSfvbLibraryEntryCall(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, Boolean dryRun, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3161,6 +3162,10 @@ public class SfvbApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (dryRun != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dry_run", dryRun));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -3182,7 +3187,7 @@ public class SfvbApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSfvbLibraryEntryValidateBeforeCall(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call createSfvbLibraryEntryValidateBeforeCall(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, Boolean dryRun, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'storefrontOid' is set
         if (storefrontOid == null) {
@@ -3195,16 +3200,17 @@ public class SfvbApi {
         }
         
 
-        okhttp3.Call localVarCall = createSfvbLibraryEntryCall(storefrontOid, libraryEntry, _callback);
+        okhttp3.Call localVarCall = createSfvbLibraryEntryCall(storefrontOid, libraryEntry, dryRun, _callback);
         return localVarCall;
 
     }
 
     /**
      * Save a fragment to the library
-     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
      * @param storefrontOid  (required)
      * @param libraryEntry The entry (required)
+     * @param dryRun  (optional)
      * @return SfvbLibraryEntry
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3220,16 +3226,17 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public SfvbLibraryEntry createSfvbLibraryEntry(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry) throws ApiException {
-        ApiResponse<SfvbLibraryEntry> localVarResp = createSfvbLibraryEntryWithHttpInfo(storefrontOid, libraryEntry);
+    public SfvbLibraryEntry createSfvbLibraryEntry(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, Boolean dryRun) throws ApiException {
+        ApiResponse<SfvbLibraryEntry> localVarResp = createSfvbLibraryEntryWithHttpInfo(storefrontOid, libraryEntry, dryRun);
         return localVarResp.getData();
     }
 
     /**
      * Save a fragment to the library
-     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
      * @param storefrontOid  (required)
      * @param libraryEntry The entry (required)
+     * @param dryRun  (optional)
      * @return ApiResponse&lt;SfvbLibraryEntry&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -3245,17 +3252,18 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public ApiResponse<SfvbLibraryEntry> createSfvbLibraryEntryWithHttpInfo(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry) throws ApiException {
-        okhttp3.Call localVarCall = createSfvbLibraryEntryValidateBeforeCall(storefrontOid, libraryEntry, null);
+    public ApiResponse<SfvbLibraryEntry> createSfvbLibraryEntryWithHttpInfo(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, Boolean dryRun) throws ApiException {
+        okhttp3.Call localVarCall = createSfvbLibraryEntryValidateBeforeCall(storefrontOid, libraryEntry, dryRun, null);
         Type localVarReturnType = new TypeToken<SfvbLibraryEntry>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Save a fragment to the library (asynchronously)
-     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+     * Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
      * @param storefrontOid  (required)
      * @param libraryEntry The entry (required)
+     * @param dryRun  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3272,9 +3280,9 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call createSfvbLibraryEntryAsync(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, final ApiCallback<SfvbLibraryEntry> _callback) throws ApiException {
+    public okhttp3.Call createSfvbLibraryEntryAsync(Integer storefrontOid, SfvbLibraryEntryRequest libraryEntry, Boolean dryRun, final ApiCallback<SfvbLibraryEntry> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createSfvbLibraryEntryValidateBeforeCall(storefrontOid, libraryEntry, _callback);
+        okhttp3.Call localVarCall = createSfvbLibraryEntryValidateBeforeCall(storefrontOid, libraryEntry, dryRun, _callback);
         Type localVarReturnType = new TypeToken<SfvbLibraryEntry>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -31880,6 +31888,7 @@ public class SfvbApi {
      * Build call for insertSfvbPage
      * @param storefrontOid  (required)
      * @param pageCreateRequest The page to create (required)
+     * @param dryRun  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -31895,7 +31904,7 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call insertSfvbPageCall(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call insertSfvbPageCall(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, Boolean dryRun, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -31921,6 +31930,10 @@ public class SfvbApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (dryRun != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dry_run", dryRun));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -31942,7 +31955,7 @@ public class SfvbApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call insertSfvbPageValidateBeforeCall(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call insertSfvbPageValidateBeforeCall(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, Boolean dryRun, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'storefrontOid' is set
         if (storefrontOid == null) {
@@ -31955,16 +31968,17 @@ public class SfvbApi {
         }
         
 
-        okhttp3.Call localVarCall = insertSfvbPageCall(storefrontOid, pageCreateRequest, _callback);
+        okhttp3.Call localVarCall = insertSfvbPageCall(storefrontOid, pageCreateRequest, dryRun, _callback);
         return localVarCall;
 
     }
 
     /**
      * Create a page
-     * Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+     * Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
      * @param storefrontOid  (required)
      * @param pageCreateRequest The page to create (required)
+     * @param dryRun  (optional)
      * @return SfvbPageResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -31979,16 +31993,17 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public SfvbPageResponse insertSfvbPage(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest) throws ApiException {
-        ApiResponse<SfvbPageResponse> localVarResp = insertSfvbPageWithHttpInfo(storefrontOid, pageCreateRequest);
+    public SfvbPageResponse insertSfvbPage(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, Boolean dryRun) throws ApiException {
+        ApiResponse<SfvbPageResponse> localVarResp = insertSfvbPageWithHttpInfo(storefrontOid, pageCreateRequest, dryRun);
         return localVarResp.getData();
     }
 
     /**
      * Create a page
-     * Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+     * Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
      * @param storefrontOid  (required)
      * @param pageCreateRequest The page to create (required)
+     * @param dryRun  (optional)
      * @return ApiResponse&lt;SfvbPageResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -32003,17 +32018,18 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public ApiResponse<SfvbPageResponse> insertSfvbPageWithHttpInfo(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = insertSfvbPageValidateBeforeCall(storefrontOid, pageCreateRequest, null);
+    public ApiResponse<SfvbPageResponse> insertSfvbPageWithHttpInfo(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, Boolean dryRun) throws ApiException {
+        okhttp3.Call localVarCall = insertSfvbPageValidateBeforeCall(storefrontOid, pageCreateRequest, dryRun, null);
         Type localVarReturnType = new TypeToken<SfvbPageResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Create a page (asynchronously)
-     * Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+     * Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
      * @param storefrontOid  (required)
      * @param pageCreateRequest The page to create (required)
+     * @param dryRun  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -32029,9 +32045,9 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call insertSfvbPageAsync(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, final ApiCallback<SfvbPageResponse> _callback) throws ApiException {
+    public okhttp3.Call insertSfvbPageAsync(Integer storefrontOid, SfvbPageCreateRequest pageCreateRequest, Boolean dryRun, final ApiCallback<SfvbPageResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = insertSfvbPageValidateBeforeCall(storefrontOid, pageCreateRequest, _callback);
+        okhttp3.Call localVarCall = insertSfvbPageValidateBeforeCall(storefrontOid, pageCreateRequest, dryRun, _callback);
         Type localVarReturnType = new TypeToken<SfvbPageResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -45604,6 +45620,8 @@ public class SfvbApi {
      * @param search  (optional)
      * @param pageNumber  (optional)
      * @param resultsPerPage  (optional)
+     * @param label Only entries with this label, ignoring case (optional)
+     * @param externalKey Only the entry with exactly this external key (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -45619,7 +45637,7 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call searchSfvbLibraryCall(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call searchSfvbLibraryCall(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, String label, String externalKey, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -45661,6 +45679,14 @@ public class SfvbApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("results_per_page", resultsPerPage));
         }
 
+        if (label != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("label", label));
+        }
+
+        if (externalKey != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("external_key", externalKey));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -45682,7 +45708,7 @@ public class SfvbApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call searchSfvbLibraryValidateBeforeCall(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call searchSfvbLibraryValidateBeforeCall(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, String label, String externalKey, final ApiCallback _callback) throws ApiException {
         
         // verify the required parameter 'storefrontOid' is set
         if (storefrontOid == null) {
@@ -45690,19 +45716,21 @@ public class SfvbApi {
         }
         
 
-        okhttp3.Call localVarCall = searchSfvbLibraryCall(storefrontOid, segment, search, pageNumber, resultsPerPage, _callback);
+        okhttp3.Call localVarCall = searchSfvbLibraryCall(storefrontOid, segment, search, pageNumber, resultsPerPage, label, externalKey, _callback);
         return localVarCall;
 
     }
 
     /**
      * Search the element library
-     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
      * @param storefrontOid  (required)
      * @param segment  (optional)
      * @param search  (optional)
      * @param pageNumber  (optional)
      * @param resultsPerPage  (optional)
+     * @param label Only entries with this label, ignoring case (optional)
+     * @param externalKey Only the entry with exactly this external key (optional)
      * @return SfvbLibraryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -45717,19 +45745,21 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public SfvbLibraryResponse searchSfvbLibrary(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage) throws ApiException {
-        ApiResponse<SfvbLibraryResponse> localVarResp = searchSfvbLibraryWithHttpInfo(storefrontOid, segment, search, pageNumber, resultsPerPage);
+    public SfvbLibraryResponse searchSfvbLibrary(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, String label, String externalKey) throws ApiException {
+        ApiResponse<SfvbLibraryResponse> localVarResp = searchSfvbLibraryWithHttpInfo(storefrontOid, segment, search, pageNumber, resultsPerPage, label, externalKey);
         return localVarResp.getData();
     }
 
     /**
      * Search the element library
-     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
      * @param storefrontOid  (required)
      * @param segment  (optional)
      * @param search  (optional)
      * @param pageNumber  (optional)
      * @param resultsPerPage  (optional)
+     * @param label Only entries with this label, ignoring case (optional)
+     * @param externalKey Only the entry with exactly this external key (optional)
      * @return ApiResponse&lt;SfvbLibraryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -45744,20 +45774,22 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public ApiResponse<SfvbLibraryResponse> searchSfvbLibraryWithHttpInfo(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage) throws ApiException {
-        okhttp3.Call localVarCall = searchSfvbLibraryValidateBeforeCall(storefrontOid, segment, search, pageNumber, resultsPerPage, null);
+    public ApiResponse<SfvbLibraryResponse> searchSfvbLibraryWithHttpInfo(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, String label, String externalKey) throws ApiException {
+        okhttp3.Call localVarCall = searchSfvbLibraryValidateBeforeCall(storefrontOid, segment, search, pageNumber, resultsPerPage, label, externalKey, null);
         Type localVarReturnType = new TypeToken<SfvbLibraryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Search the element library (asynchronously)
-     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+     * Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
      * @param storefrontOid  (required)
      * @param segment  (optional)
      * @param search  (optional)
      * @param pageNumber  (optional)
      * @param resultsPerPage  (optional)
+     * @param label Only entries with this label, ignoring case (optional)
+     * @param externalKey Only the entry with exactly this external key (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -45773,9 +45805,9 @@ public class SfvbApi {
         <tr><td> 500 </td><td> Status Code 500: any server side error.  the body will contain a generic server error message </td><td>  * UC-REST-ERROR - Contains human readable error message <br>  </td></tr>
      </table>
      */
-    public okhttp3.Call searchSfvbLibraryAsync(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, final ApiCallback<SfvbLibraryResponse> _callback) throws ApiException {
+    public okhttp3.Call searchSfvbLibraryAsync(Integer storefrontOid, String segment, String search, Integer pageNumber, Integer resultsPerPage, String label, String externalKey, final ApiCallback<SfvbLibraryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = searchSfvbLibraryValidateBeforeCall(storefrontOid, segment, search, pageNumber, resultsPerPage, _callback);
+        okhttp3.Call localVarCall = searchSfvbLibraryValidateBeforeCall(storefrontOid, segment, search, pageNumber, resultsPerPage, label, externalKey, _callback);
         Type localVarReturnType = new TypeToken<SfvbLibraryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

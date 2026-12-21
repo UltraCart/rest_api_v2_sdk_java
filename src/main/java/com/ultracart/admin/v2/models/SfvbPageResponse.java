@@ -71,6 +71,10 @@ public class SfvbPageResponse {
   @SerializedName(SERIALIZED_NAME_DESCRIPTION)
   private String description;
 
+  public static final String SERIALIZED_NAME_DRY_RUN = "dry_run";
+  @SerializedName(SERIALIZED_NAME_DRY_RUN)
+  private Boolean dryRun;
+
   public static final String SERIALIZED_NAME_EXCLUDE_FROM_SITEMAP = "exclude_from_sitemap";
   @SerializedName(SERIALIZED_NAME_EXCLUDE_FROM_SITEMAP)
   private Boolean excludeFromSitemap;
@@ -235,6 +239,29 @@ public class SfvbPageResponse {
 
   public void setDescription(String description) {
     this.description = description;
+  }
+
+
+  public SfvbPageResponse dryRun(Boolean dryRun) {
+    
+    this.dryRun = dryRun;
+    return this;
+  }
+
+   /**
+   * True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.
+   * @return dryRun
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.")
+
+  public Boolean getDryRun() {
+    return dryRun;
+  }
+
+
+  public void setDryRun(Boolean dryRun) {
+    this.dryRun = dryRun;
   }
 
 
@@ -636,6 +663,7 @@ public class SfvbPageResponse {
         Objects.equals(this.blogPostTemplate, sfvbPageResponse.blogPostTemplate) &&
         Objects.equals(this.catalogGroupOid, sfvbPageResponse.catalogGroupOid) &&
         Objects.equals(this.description, sfvbPageResponse.description) &&
+        Objects.equals(this.dryRun, sfvbPageResponse.dryRun) &&
         Objects.equals(this.excludeFromSitemap, sfvbPageResponse.excludeFromSitemap) &&
         Objects.equals(this.groupTemplate, sfvbPageResponse.groupTemplate) &&
         Objects.equals(this.itemTemplate, sfvbPageResponse.itemTemplate) &&
@@ -656,7 +684,7 @@ public class SfvbPageResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attributes, blogPostTemplate, catalogGroupOid, description, excludeFromSitemap, groupTemplate, itemTemplate, itemsPerPage, multimedia, pageType, path, redirect, redirectWarnings, reviewTemplate, sortOrder, sortOrderChildGroups, sortOrderChildItems, title, visible, visibleDts);
+    return Objects.hash(attributes, blogPostTemplate, catalogGroupOid, description, dryRun, excludeFromSitemap, groupTemplate, itemTemplate, itemsPerPage, multimedia, pageType, path, redirect, redirectWarnings, reviewTemplate, sortOrder, sortOrderChildGroups, sortOrderChildItems, title, visible, visibleDts);
   }
 
   @Override
@@ -667,6 +695,7 @@ public class SfvbPageResponse {
     sb.append("    blogPostTemplate: ").append(toIndentedString(blogPostTemplate)).append("\n");
     sb.append("    catalogGroupOid: ").append(toIndentedString(catalogGroupOid)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
+    sb.append("    dryRun: ").append(toIndentedString(dryRun)).append("\n");
     sb.append("    excludeFromSitemap: ").append(toIndentedString(excludeFromSitemap)).append("\n");
     sb.append("    groupTemplate: ").append(toIndentedString(groupTemplate)).append("\n");
     sb.append("    itemTemplate: ").append(toIndentedString(itemTemplate)).append("\n");
@@ -709,6 +738,7 @@ public class SfvbPageResponse {
     openapiFields.add("blog_post_template");
     openapiFields.add("catalog_group_oid");
     openapiFields.add("description");
+    openapiFields.add("dry_run");
     openapiFields.add("exclude_from_sitemap");
     openapiFields.add("group_template");
     openapiFields.add("item_template");
