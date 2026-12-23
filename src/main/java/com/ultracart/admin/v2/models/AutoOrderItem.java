@@ -725,11 +725,11 @@ public class AutoOrderItem {
   }
 
    /**
-   * Date/time after which no additional rebills of this item should occur
+   * Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).
    * @return noOrderAfterDts
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "Date/time after which no additional rebills of this item should occur")
+  @ApiModelProperty(value = "Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).")
 
   public String getNoOrderAfterDts() {
     return noOrderAfterDts;
@@ -994,11 +994,11 @@ public class AutoOrderItem {
   }
 
    /**
-   * The number of rebills remaining before this item is complete
+   * Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).
    * @return remainingRepeatCount
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "The number of rebills remaining before this item is complete")
+  @ApiModelProperty(value = "Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).")
 
   public Integer getRemainingRepeatCount() {
     return remainingRepeatCount;

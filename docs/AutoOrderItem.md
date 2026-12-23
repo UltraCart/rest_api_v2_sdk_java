@@ -26,7 +26,7 @@
 |**nextItemId** | **String** | Calculated next item id |  [optional] |
 |**nextPreshipmentNoticeDts** | **String** | The date/time of when the next pre-shipment notice should be sent |  [optional] |
 |**nextShipmentDts** | **String** | Date/time that this item is scheduled to rebill |  [optional] |
-|**noOrderAfterDts** | **String** | Date/time after which no additional rebills of this item should occur |  [optional] |
+|**noOrderAfterDts** | **String** | Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate). |  [optional] |
 |**numberOfRebills** | **Integer** | The number of times this item has rebilled |  [optional] |
 |**options** | [**List&lt;AutoOrderItemOption&gt;**](AutoOrderItemOption.md) | Options associated with this item |  [optional] |
 |**originalItemId** | **String** | The original item id purchased.  This item controls scheduling.  If you wish to modify a schedule, for example, from monthly to yearly, change this item from your monthly item to your yearly item, and then change the next_shipment_dts to your desired date. |  [optional] |
@@ -37,7 +37,7 @@
 |**preshipmentNoticeSent** | **Boolean** | True if the preshipment notice associated with the next rebill has been sent |  [optional] |
 |**properties** | [**List&lt;AutoOrderProperty&gt;**](AutoOrderProperty.md) | Array of property objects |  [optional] |
 |**rebillValue** | **BigDecimal** | The value of the rebills of this item |  [optional] |
-|**remainingRepeatCount** | **Integer** | The number of rebills remaining before this item is complete |  [optional] |
+|**remainingRepeatCount** | **Integer** | Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules). |  [optional] |
 |**simpleSchedule** | [**AutoOrderItemSimpleSchedule**](AutoOrderItemSimpleSchedule.md) |  |  [optional] |
 
 

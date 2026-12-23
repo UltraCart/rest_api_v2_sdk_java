@@ -21,6 +21,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import com.ultracart.admin.v2.models.SfvbSmartAttributionPlatform;
+import com.ultracart.admin.v2.models.SfvbSmartAttributionRecognizedSource;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import java.io.IOException;
@@ -85,13 +86,25 @@ public class SfvbSmartAttribution {
   @SerializedName(SERIALIZED_NAME_MODE)
   private String mode;
 
+  public static final String SERIALIZED_NAME_NAVIGATION_SOURCES = "navigation_sources";
+  @SerializedName(SERIALIZED_NAME_NAVIGATION_SOURCES)
+  private List<String> navigationSources = null;
+
   public static final String SERIALIZED_NAME_ORIGINATOR_PERCENT = "originator_percent";
   @SerializedName(SERIALIZED_NAME_ORIGINATOR_PERCENT)
   private BigDecimal originatorPercent;
 
+  public static final String SERIALIZED_NAME_PAID_MEDIUMS = "paid_mediums";
+  @SerializedName(SERIALIZED_NAME_PAID_MEDIUMS)
+  private List<String> paidMediums = null;
+
   public static final String SERIALIZED_NAME_PLATFORMS = "platforms";
   @SerializedName(SERIALIZED_NAME_PLATFORMS)
   private List<SfvbSmartAttributionPlatform> platforms = null;
+
+  public static final String SERIALIZED_NAME_RECOGNIZED_SOURCES = "recognized_sources";
+  @SerializedName(SERIALIZED_NAME_RECOGNIZED_SOURCES)
+  private List<SfvbSmartAttributionRecognizedSource> recognizedSources = null;
 
   public static final String SERIALIZED_NAME_STOREFRONT_OID = "storefront_oid";
   @SerializedName(SERIALIZED_NAME_STOREFRONT_OID)
@@ -292,6 +305,37 @@ public class SfvbSmartAttribution {
   }
 
 
+  public SfvbSmartAttribution navigationSources(List<String> navigationSources) {
+    
+    this.navigationSources = navigationSources;
+    return this;
+  }
+
+  public SfvbSmartAttribution addNavigationSourcesItem(String navigationSourcesItem) {
+    if (this.navigationSources == null) {
+      this.navigationSources = new ArrayList<>();
+    }
+    this.navigationSources.add(navigationSourcesItem);
+    return this;
+  }
+
+   /**
+   * utm_source values treated as navigation within the storefront&#39;s own site, which take no credit.
+   * @return navigationSources
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "utm_source values treated as navigation within the storefront's own site, which take no credit.")
+
+  public List<String> getNavigationSources() {
+    return navigationSources;
+  }
+
+
+  public void setNavigationSources(List<String> navigationSources) {
+    this.navigationSources = navigationSources;
+  }
+
+
   public SfvbSmartAttribution originatorPercent(BigDecimal originatorPercent) {
     
     this.originatorPercent = originatorPercent;
@@ -312,6 +356,37 @@ public class SfvbSmartAttribution {
 
   public void setOriginatorPercent(BigDecimal originatorPercent) {
     this.originatorPercent = originatorPercent;
+  }
+
+
+  public SfvbSmartAttribution paidMediums(List<String> paidMediums) {
+    
+    this.paidMediums = paidMediums;
+    return this;
+  }
+
+  public SfvbSmartAttribution addPaidMediumsItem(String paidMediumsItem) {
+    if (this.paidMediums == null) {
+      this.paidMediums = new ArrayList<>();
+    }
+    this.paidMediums.add(paidMediumsItem);
+    return this;
+  }
+
+   /**
+   * The utm_medium values that count as paid for a recognized source with needs_paid_medium.
+   * @return paidMediums
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "The utm_medium values that count as paid for a recognized source with needs_paid_medium.")
+
+  public List<String> getPaidMediums() {
+    return paidMediums;
+  }
+
+
+  public void setPaidMediums(List<String> paidMediums) {
+    this.paidMediums = paidMediums;
   }
 
 
@@ -343,6 +418,37 @@ public class SfvbSmartAttribution {
 
   public void setPlatforms(List<SfvbSmartAttributionPlatform> platforms) {
     this.platforms = platforms;
+  }
+
+
+  public SfvbSmartAttribution recognizedSources(List<SfvbSmartAttributionRecognizedSource> recognizedSources) {
+    
+    this.recognizedSources = recognizedSources;
+    return this;
+  }
+
+  public SfvbSmartAttribution addRecognizedSourcesItem(SfvbSmartAttributionRecognizedSource recognizedSourcesItem) {
+    if (this.recognizedSources == null) {
+      this.recognizedSources = new ArrayList<>();
+    }
+    this.recognizedSources.add(recognizedSourcesItem);
+    return this;
+  }
+
+   /**
+   * Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform&#39;s utm_sources, or counts as organic.
+   * @return recognizedSources
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform's utm_sources, or counts as organic.")
+
+  public List<SfvbSmartAttributionRecognizedSource> getRecognizedSources() {
+    return recognizedSources;
+  }
+
+
+  public void setRecognizedSources(List<SfvbSmartAttributionRecognizedSource> recognizedSources) {
+    this.recognizedSources = recognizedSources;
   }
 
 
@@ -387,14 +493,17 @@ public class SfvbSmartAttribution {
         Objects.equals(this.hashSha256, sfvbSmartAttribution.hashSha256) &&
         Objects.equals(this.lookbackDays, sfvbSmartAttribution.lookbackDays) &&
         Objects.equals(this.mode, sfvbSmartAttribution.mode) &&
+        Objects.equals(this.navigationSources, sfvbSmartAttribution.navigationSources) &&
         Objects.equals(this.originatorPercent, sfvbSmartAttribution.originatorPercent) &&
+        Objects.equals(this.paidMediums, sfvbSmartAttribution.paidMediums) &&
         Objects.equals(this.platforms, sfvbSmartAttribution.platforms) &&
+        Objects.equals(this.recognizedSources, sfvbSmartAttribution.recognizedSources) &&
         Objects.equals(this.storefrontOid, sfvbSmartAttribution.storefrontOid);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assistPercent, attributionModel, availablePlatforms, closerPercent, configured, hashSha256, lookbackDays, mode, originatorPercent, platforms, storefrontOid);
+    return Objects.hash(assistPercent, attributionModel, availablePlatforms, closerPercent, configured, hashSha256, lookbackDays, mode, navigationSources, originatorPercent, paidMediums, platforms, recognizedSources, storefrontOid);
   }
 
   @Override
@@ -409,8 +518,11 @@ public class SfvbSmartAttribution {
     sb.append("    hashSha256: ").append(toIndentedString(hashSha256)).append("\n");
     sb.append("    lookbackDays: ").append(toIndentedString(lookbackDays)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
+    sb.append("    navigationSources: ").append(toIndentedString(navigationSources)).append("\n");
     sb.append("    originatorPercent: ").append(toIndentedString(originatorPercent)).append("\n");
+    sb.append("    paidMediums: ").append(toIndentedString(paidMediums)).append("\n");
     sb.append("    platforms: ").append(toIndentedString(platforms)).append("\n");
+    sb.append("    recognizedSources: ").append(toIndentedString(recognizedSources)).append("\n");
     sb.append("    storefrontOid: ").append(toIndentedString(storefrontOid)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -442,8 +554,11 @@ public class SfvbSmartAttribution {
     openapiFields.add("hash_sha256");
     openapiFields.add("lookback_days");
     openapiFields.add("mode");
+    openapiFields.add("navigation_sources");
     openapiFields.add("originator_percent");
+    openapiFields.add("paid_mediums");
     openapiFields.add("platforms");
+    openapiFields.add("recognized_sources");
     openapiFields.add("storefront_oid");
 
     // a set of required properties/fields (JSON key names)
@@ -493,6 +608,14 @@ public class SfvbSmartAttribution {
       if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
       }
+      // ensure the json data is an array
+      if (jsonObj.get("navigation_sources") != null && !jsonObj.get("navigation_sources").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `navigation_sources` to be an array in the JSON string but got `%s`", jsonObj.get("navigation_sources").toString()));
+      }
+      // ensure the json data is an array
+      if (jsonObj.get("paid_mediums") != null && !jsonObj.get("paid_mediums").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `paid_mediums` to be an array in the JSON string but got `%s`", jsonObj.get("paid_mediums").toString()));
+      }
       JsonArray jsonArrayplatforms = jsonObj.getAsJsonArray("platforms");
       if (jsonArrayplatforms != null) {
         // ensure the json data is an array
@@ -503,6 +626,18 @@ public class SfvbSmartAttribution {
         // validate the optional field `platforms` (array)
         for (int i = 0; i < jsonArrayplatforms.size(); i++) {
           SfvbSmartAttributionPlatform.validateJsonObject(jsonArrayplatforms.get(i).getAsJsonObject());
+        };
+      }
+      JsonArray jsonArrayrecognizedSources = jsonObj.getAsJsonArray("recognized_sources");
+      if (jsonArrayrecognizedSources != null) {
+        // ensure the json data is an array
+        if (!jsonObj.get("recognized_sources").isJsonArray()) {
+          throw new IllegalArgumentException(String.format("Expected the field `recognized_sources` to be an array in the JSON string but got `%s`", jsonObj.get("recognized_sources").toString()));
+        }
+
+        // validate the optional field `recognized_sources` (array)
+        for (int i = 0; i < jsonArrayrecognizedSources.size(); i++) {
+          SfvbSmartAttributionRecognizedSource.validateJsonObject(jsonArrayrecognizedSources.get(i).getAsJsonObject());
         };
       }
   }

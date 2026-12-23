@@ -86,6 +86,10 @@ public class SfvbSmartAttributionPlatform {
   @SerializedName(SERIALIZED_NAME_PLATFORM_TYPE_OVERRIDE)
   private Boolean platformTypeOverride;
 
+  public static final String SERIALIZED_NAME_UTM_SOURCES = "utm_sources";
+  @SerializedName(SERIALIZED_NAME_UTM_SOURCES)
+  private String utmSources;
+
   public SfvbSmartAttributionPlatform() { 
   }
 
@@ -188,11 +192,11 @@ public class SfvbSmartAttributionPlatform {
   }
 
    /**
-   * The platform, as Smart Attribution names it, up to 50 characters.
+   * The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.
    * @return integrationName
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "The platform, as Smart Attribution names it, up to 50 characters.")
+  @ApiModelProperty(value = "The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.")
 
   public String getIntegrationName() {
     return integrationName;
@@ -296,6 +300,29 @@ public class SfvbSmartAttributionPlatform {
   }
 
 
+  public SfvbSmartAttributionPlatform utmSources(String utmSources) {
+    
+    this.utmSources = utmSources;
+    return this;
+  }
+
+   /**
+   * Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.
+   * @return utmSources
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.")
+
+  public String getUtmSources() {
+    return utmSources;
+  }
+
+
+  public void setUtmSources(String utmSources) {
+    this.utmSources = utmSources;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -314,12 +341,13 @@ public class SfvbSmartAttributionPlatform {
         Objects.equals(this.nonParticipantPercent, sfvbSmartAttributionPlatform.nonParticipantPercent) &&
         Objects.equals(this.originatorPercent, sfvbSmartAttributionPlatform.originatorPercent) &&
         Objects.equals(this.platformType, sfvbSmartAttributionPlatform.platformType) &&
-        Objects.equals(this.platformTypeOverride, sfvbSmartAttributionPlatform.platformTypeOverride);
+        Objects.equals(this.platformTypeOverride, sfvbSmartAttributionPlatform.platformTypeOverride) &&
+        Objects.equals(this.utmSources, sfvbSmartAttributionPlatform.utmSources);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assistPercent, closerPercent, fireOnRebill, integrationId, integrationName, nonParticipantPercent, originatorPercent, platformType, platformTypeOverride);
+    return Objects.hash(assistPercent, closerPercent, fireOnRebill, integrationId, integrationName, nonParticipantPercent, originatorPercent, platformType, platformTypeOverride, utmSources);
   }
 
   @Override
@@ -335,6 +363,7 @@ public class SfvbSmartAttributionPlatform {
     sb.append("    originatorPercent: ").append(toIndentedString(originatorPercent)).append("\n");
     sb.append("    platformType: ").append(toIndentedString(platformType)).append("\n");
     sb.append("    platformTypeOverride: ").append(toIndentedString(platformTypeOverride)).append("\n");
+    sb.append("    utmSources: ").append(toIndentedString(utmSources)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -366,6 +395,7 @@ public class SfvbSmartAttributionPlatform {
     openapiFields.add("originator_percent");
     openapiFields.add("platform_type");
     openapiFields.add("platform_type_override");
+    openapiFields.add("utm_sources");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -398,6 +428,9 @@ public class SfvbSmartAttributionPlatform {
       }
       if (jsonObj.get("platform_type") != null && !jsonObj.get("platform_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `platform_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("platform_type").toString()));
+      }
+      if (jsonObj.get("utm_sources") != null && !jsonObj.get("utm_sources").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `utm_sources` to be a primitive type in the JSON string but got `%s`", jsonObj.get("utm_sources").toString()));
       }
   }
 

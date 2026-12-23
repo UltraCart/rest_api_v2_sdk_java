@@ -378,11 +378,11 @@ public class ItemAutoOrder {
   }
 
    /**
-   * List of downgrade items presented to customer service representatives
+   * List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
    * @return autoOrderDowngradeItems
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "List of downgrade items presented to customer service representatives")
+  @ApiModelProperty(value = "List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items")
 
   public List<String> getAutoOrderDowngradeItems() {
     return autoOrderDowngradeItems;
@@ -571,11 +571,11 @@ public class ItemAutoOrder {
   }
 
    /**
-   * List of upgrade items presented to customer service representatives
+   * List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
    * @return autoOrderUpgradeItems
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "List of upgrade items presented to customer service representatives")
+  @ApiModelProperty(value = "List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items")
 
   public List<String> getAutoOrderUpgradeItems() {
     return autoOrderUpgradeItems;

@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.277</version>
+    <version>4.1.278</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.277"
+     implementation "com.ultracart:rest-sdk:4.1.278"
   }
 ```
 
@@ -2419,6 +2419,7 @@ Class | Method | HTTP request | Description
  - [SfvbSitemapsResponse](docs/SfvbSitemapsResponse.md)
  - [SfvbSmartAttribution](docs/SfvbSmartAttribution.md)
  - [SfvbSmartAttributionPlatform](docs/SfvbSmartAttributionPlatform.md)
+ - [SfvbSmartAttributionRecognizedSource](docs/SfvbSmartAttributionRecognizedSource.md)
  - [SfvbSmartAttributionRequest](docs/SfvbSmartAttributionRequest.md)
  - [SfvbStepCounts](docs/SfvbStepCounts.md)
  - [SfvbStepDispatchLog](docs/SfvbStepDispatchLog.md)
@@ -2677,6 +2678,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.278 | 12/23/2026 | sfvb internal testing |
 | 4.1.277 | 12/21/2026 | sfvb internal testing |
 | 4.1.276 | 12/16/2026 | sfvb internal testing |
 | 4.1.275 | 12/16/2026 | sfvb internal testing |
