@@ -24,7 +24,7 @@ See https://mvnrepository.com/artifact/com.ultracart/rest-sdk
 <dependency>
     <groupId>com.ultracart</groupId>
     <artifactId>rest-sdk</artifactId>
-    <version>4.1.280</version>
+    <version>4.1.281</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ Add this dependency to your project's build file:
   }
 
   dependencies {
-     implementation "com.ultracart:rest-sdk:4.1.280"
+     implementation "com.ultracart:rest-sdk:4.1.281"
   }
 ```
 
@@ -2700,6 +2700,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.281 | 12/30/2026 | sfvb internal testing |
 | 4.1.280 | 12/30/2026 | sfvb internal testing |
 | 4.1.279 | 12/30/2026 | sfvb internal testing |
 | 4.1.278 | 12/23/2026 | sfvb internal testing |
