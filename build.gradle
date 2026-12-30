@@ -4,7 +4,7 @@ apply plugin: 'java'
 apply plugin: 'com.diffplug.spotless'
 
 group = 'com.ultracart'
-version = '4.1.278'
+version = '4.1.279'
 
 buildscript {
     repositories {
