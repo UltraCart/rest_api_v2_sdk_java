@@ -75,6 +75,14 @@ public class SfvbApprovalParams {
   @SerializedName(SERIALIZED_NAME_CONTENT_SHA256)
   private String contentSha256;
 
+  public static final String SERIALIZED_NAME_COUPON_COUNT = "coupon_count";
+  @SerializedName(SERIALIZED_NAME_COUPON_COUNT)
+  private Integer couponCount;
+
+  public static final String SERIALIZED_NAME_COUPON_OID = "coupon_oid";
+  @SerializedName(SERIALIZED_NAME_COUPON_OID)
+  private Integer couponOid;
+
   public static final String SERIALIZED_NAME_DOMAIN = "domain";
   @SerializedName(SERIALIZED_NAME_DOMAIN)
   private String domain;
@@ -94,6 +102,10 @@ public class SfvbApprovalParams {
   public static final String SERIALIZED_NAME_ITEM_COUNT = "item_count";
   @SerializedName(SERIALIZED_NAME_ITEM_COUNT)
   private Integer itemCount;
+
+  public static final String SERIALIZED_NAME_MERCHANT_CODE_PREFIX = "merchant_code_prefix";
+  @SerializedName(SERIALIZED_NAME_MERCHANT_CODE_PREFIX)
+  private String merchantCodePrefix;
 
   public static final String SERIALIZED_NAME_MERCHANT_ITEM_OID = "merchant_item_oid";
   @SerializedName(SERIALIZED_NAME_MERCHANT_ITEM_OID)
@@ -371,6 +383,52 @@ public class SfvbApprovalParams {
   }
 
 
+  public SfvbApprovalParams couponCount(Integer couponCount) {
+    
+    this.couponCount = couponCount;
+    return this;
+  }
+
+   /**
+   * For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.
+   * @return couponCount
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.")
+
+  public Integer getCouponCount() {
+    return couponCount;
+  }
+
+
+  public void setCouponCount(Integer couponCount) {
+    this.couponCount = couponCount;
+  }
+
+
+  public SfvbApprovalParams couponOid(Integer couponOid) {
+    
+    this.couponOid = couponOid;
+    return this;
+  }
+
+   /**
+   * For coupon.update and coupon.delete, the coupon.
+   * @return couponOid
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For coupon.update and coupon.delete, the coupon.")
+
+  public Integer getCouponOid() {
+    return couponOid;
+  }
+
+
+  public void setCouponOid(Integer couponOid) {
+    this.couponOid = couponOid;
+  }
+
+
   public SfvbApprovalParams domain(String domain) {
     
     this.domain = domain;
@@ -483,6 +541,29 @@ public class SfvbApprovalParams {
 
   public void setItemCount(Integer itemCount) {
     this.itemCount = itemCount;
+  }
+
+
+  public SfvbApprovalParams merchantCodePrefix(String merchantCodePrefix) {
+    
+    this.merchantCodePrefix = merchantCodePrefix;
+    return this;
+  }
+
+   /**
+   * For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.
+   * @return merchantCodePrefix
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.")
+
+  public String getMerchantCodePrefix() {
+    return merchantCodePrefix;
+  }
+
+
+  public void setMerchantCodePrefix(String merchantCodePrefix) {
+    this.merchantCodePrefix = merchantCodePrefix;
   }
 
 
@@ -639,11 +720,11 @@ public class SfvbApprovalParams {
   }
 
    /**
-   * For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.
+   * For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.
    * @return requestSha256
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.")
+  @ApiModelProperty(value = "For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.")
 
   public String getRequestSha256() {
     return requestSha256;
@@ -662,11 +743,11 @@ public class SfvbApprovalParams {
   }
 
    /**
-   * For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
+   * For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
    * @return rowsSha256
   **/
   @javax.annotation.Nullable
-  @ApiModelProperty(value = "For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.")
+  @ApiModelProperty(value = "For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.")
 
   public String getRowsSha256() {
     return rowsSha256;
@@ -970,11 +1051,14 @@ public class SfvbApprovalParams {
         Objects.equals(this.blogPostOid, sfvbApprovalParams.blogPostOid) &&
         Objects.equals(this.branchStepUuid, sfvbApprovalParams.branchStepUuid) &&
         Objects.equals(this.contentSha256, sfvbApprovalParams.contentSha256) &&
+        Objects.equals(this.couponCount, sfvbApprovalParams.couponCount) &&
+        Objects.equals(this.couponOid, sfvbApprovalParams.couponOid) &&
         Objects.equals(this.domain, sfvbApprovalParams.domain) &&
         Objects.equals(this.espTwilioUuid, sfvbApprovalParams.espTwilioUuid) &&
         Objects.equals(this.experimentOid, sfvbApprovalParams.experimentOid) &&
         Objects.equals(this.ip, sfvbApprovalParams.ip) &&
         Objects.equals(this.itemCount, sfvbApprovalParams.itemCount) &&
+        Objects.equals(this.merchantCodePrefix, sfvbApprovalParams.merchantCodePrefix) &&
         Objects.equals(this.merchantItemOid, sfvbApprovalParams.merchantItemOid) &&
         Objects.equals(this.newPath, sfvbApprovalParams.newPath) &&
         Objects.equals(this.orderIds, sfvbApprovalParams.orderIds) &&
@@ -999,7 +1083,7 @@ public class SfvbApprovalParams {
 
   @Override
   public int hashCode() {
-    return Objects.hash(affiliateNetworkOid, afterStepUuid, attributeNames, blogPostOid, branchStepUuid, contentSha256, domain, espTwilioUuid, experimentOid, ip, itemCount, merchantItemOid, newPath, orderIds, pagesMoved, path, redirectOldUrl, requestSha256, rowsSha256, ruleCount, segmentUuid, sequenceUuid, side, slot, stepUuid, trackingProvider, upsellKind, upsellOid, version, widgetId, winnerVariationNumber);
+    return Objects.hash(affiliateNetworkOid, afterStepUuid, attributeNames, blogPostOid, branchStepUuid, contentSha256, couponCount, couponOid, domain, espTwilioUuid, experimentOid, ip, itemCount, merchantCodePrefix, merchantItemOid, newPath, orderIds, pagesMoved, path, redirectOldUrl, requestSha256, rowsSha256, ruleCount, segmentUuid, sequenceUuid, side, slot, stepUuid, trackingProvider, upsellKind, upsellOid, version, widgetId, winnerVariationNumber);
   }
 
   @Override
@@ -1012,11 +1096,14 @@ public class SfvbApprovalParams {
     sb.append("    blogPostOid: ").append(toIndentedString(blogPostOid)).append("\n");
     sb.append("    branchStepUuid: ").append(toIndentedString(branchStepUuid)).append("\n");
     sb.append("    contentSha256: ").append(toIndentedString(contentSha256)).append("\n");
+    sb.append("    couponCount: ").append(toIndentedString(couponCount)).append("\n");
+    sb.append("    couponOid: ").append(toIndentedString(couponOid)).append("\n");
     sb.append("    domain: ").append(toIndentedString(domain)).append("\n");
     sb.append("    espTwilioUuid: ").append(toIndentedString(espTwilioUuid)).append("\n");
     sb.append("    experimentOid: ").append(toIndentedString(experimentOid)).append("\n");
     sb.append("    ip: ").append(toIndentedString(ip)).append("\n");
     sb.append("    itemCount: ").append(toIndentedString(itemCount)).append("\n");
+    sb.append("    merchantCodePrefix: ").append(toIndentedString(merchantCodePrefix)).append("\n");
     sb.append("    merchantItemOid: ").append(toIndentedString(merchantItemOid)).append("\n");
     sb.append("    newPath: ").append(toIndentedString(newPath)).append("\n");
     sb.append("    orderIds: ").append(toIndentedString(orderIds)).append("\n");
@@ -1065,11 +1152,14 @@ public class SfvbApprovalParams {
     openapiFields.add("blog_post_oid");
     openapiFields.add("branch_step_uuid");
     openapiFields.add("content_sha256");
+    openapiFields.add("coupon_count");
+    openapiFields.add("coupon_oid");
     openapiFields.add("domain");
     openapiFields.add("esp_twilio_uuid");
     openapiFields.add("experiment_oid");
     openapiFields.add("ip");
     openapiFields.add("item_count");
+    openapiFields.add("merchant_code_prefix");
     openapiFields.add("merchant_item_oid");
     openapiFields.add("new_path");
     openapiFields.add("order_ids");
@@ -1138,6 +1228,9 @@ public class SfvbApprovalParams {
       }
       if (jsonObj.get("ip") != null && !jsonObj.get("ip").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `ip` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ip").toString()));
+      }
+      if (jsonObj.get("merchant_code_prefix") != null && !jsonObj.get("merchant_code_prefix").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `merchant_code_prefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("merchant_code_prefix").toString()));
       }
       if (jsonObj.get("new_path") != null && !jsonObj.get("new_path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `new_path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("new_path").toString()));

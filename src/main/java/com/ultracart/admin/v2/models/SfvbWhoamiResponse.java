@@ -67,6 +67,10 @@ public class SfvbWhoamiResponse {
   @SerializedName(SERIALIZED_NAME_AUTHENTICATION_TYPE)
   private String authenticationType;
 
+  public static final String SERIALIZED_NAME_CAN_EDIT_COUPONS = "can_edit_coupons";
+  @SerializedName(SERIALIZED_NAME_CAN_EDIT_COUPONS)
+  private Boolean canEditCoupons;
+
   public static final String SERIALIZED_NAME_CAN_EDIT_ITEMS = "can_edit_items";
   @SerializedName(SERIALIZED_NAME_CAN_EDIT_ITEMS)
   private Boolean canEditItems;
@@ -82,6 +86,10 @@ public class SfvbWhoamiResponse {
   public static final String SERIALIZED_NAME_CAN_READ = "can_read";
   @SerializedName(SERIALIZED_NAME_CAN_READ)
   private Boolean canRead;
+
+  public static final String SERIALIZED_NAME_CAN_READ_COUPONS = "can_read_coupons";
+  @SerializedName(SERIALIZED_NAME_CAN_READ_COUPONS)
+  private Boolean canReadCoupons;
 
   public static final String SERIALIZED_NAME_CAN_READ_ITEMS = "can_read_items";
   @SerializedName(SERIALIZED_NAME_CAN_READ_ITEMS)
@@ -203,6 +211,29 @@ public class SfvbWhoamiResponse {
   }
 
 
+  public SfvbWhoamiResponse canEditCoupons(Boolean canEditCoupons) {
+    
+    this.canEditCoupons = canEditCoupons;
+    return this;
+  }
+
+   /**
+   * True when this token may change coupons, each change with an approval.  Needs can_write, and the UltraCart user behind the token must hold Edit Users or Manage Marketing.  A token with no user is judged on its scopes alone.
+   * @return canEditCoupons
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True when this token may change coupons, each change with an approval.  Needs can_write, and the UltraCart user behind the token must hold Edit Users or Manage Marketing.  A token with no user is judged on its scopes alone.")
+
+  public Boolean getCanEditCoupons() {
+    return canEditCoupons;
+  }
+
+
+  public void setCanEditCoupons(Boolean canEditCoupons) {
+    this.canEditCoupons = canEditCoupons;
+  }
+
+
   public SfvbWhoamiResponse canEditItems(Boolean canEditItems) {
     
     this.canEditItems = canEditItems;
@@ -292,6 +323,29 @@ public class SfvbWhoamiResponse {
 
   public void setCanRead(Boolean canRead) {
     this.canRead = canRead;
+  }
+
+
+  public SfvbWhoamiResponse canReadCoupons(Boolean canReadCoupons) {
+    
+    this.canReadCoupons = canReadCoupons;
+    return this;
+  }
+
+   /**
+   * True when this token may read coupons.  Needs can_read, and the UltraCart user behind the token must hold Edit Users or Manage Marketing, as the coupon pages require.  A token with no user is judged on its scopes alone.
+   * @return canReadCoupons
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "True when this token may read coupons.  Needs can_read, and the UltraCart user behind the token must hold Edit Users or Manage Marketing, as the coupon pages require.  A token with no user is judged on its scopes alone.")
+
+  public Boolean getCanReadCoupons() {
+    return canReadCoupons;
+  }
+
+
+  public void setCanReadCoupons(Boolean canReadCoupons) {
+    this.canReadCoupons = canReadCoupons;
   }
 
 
@@ -600,10 +654,12 @@ public class SfvbWhoamiResponse {
     return Objects.equals(this.actingAsUser, sfvbWhoamiResponse.actingAsUser) &&
         Objects.equals(this.applicationName, sfvbWhoamiResponse.applicationName) &&
         Objects.equals(this.authenticationType, sfvbWhoamiResponse.authenticationType) &&
+        Objects.equals(this.canEditCoupons, sfvbWhoamiResponse.canEditCoupons) &&
         Objects.equals(this.canEditItems, sfvbWhoamiResponse.canEditItems) &&
         Objects.equals(this.canPublish, sfvbWhoamiResponse.canPublish) &&
         Objects.equals(this.canPublishPublic, sfvbWhoamiResponse.canPublishPublic) &&
         Objects.equals(this.canRead, sfvbWhoamiResponse.canRead) &&
+        Objects.equals(this.canReadCoupons, sfvbWhoamiResponse.canReadCoupons) &&
         Objects.equals(this.canReadItems, sfvbWhoamiResponse.canReadItems) &&
         Objects.equals(this.canWrite, sfvbWhoamiResponse.canWrite) &&
         Objects.equals(this.cliAccess, sfvbWhoamiResponse.cliAccess) &&
@@ -620,7 +676,7 @@ public class SfvbWhoamiResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(actingAsUser, applicationName, authenticationType, canEditItems, canPublish, canPublishPublic, canRead, canReadItems, canWrite, cliAccess, cliLocation, cliVersion, deviceScope, login, merchantId, scopes, storefronts, storefrontsWithheld, userName);
+    return Objects.hash(actingAsUser, applicationName, authenticationType, canEditCoupons, canEditItems, canPublish, canPublishPublic, canRead, canReadCoupons, canReadItems, canWrite, cliAccess, cliLocation, cliVersion, deviceScope, login, merchantId, scopes, storefronts, storefrontsWithheld, userName);
   }
 
   @Override
@@ -630,10 +686,12 @@ public class SfvbWhoamiResponse {
     sb.append("    actingAsUser: ").append(toIndentedString(actingAsUser)).append("\n");
     sb.append("    applicationName: ").append(toIndentedString(applicationName)).append("\n");
     sb.append("    authenticationType: ").append(toIndentedString(authenticationType)).append("\n");
+    sb.append("    canEditCoupons: ").append(toIndentedString(canEditCoupons)).append("\n");
     sb.append("    canEditItems: ").append(toIndentedString(canEditItems)).append("\n");
     sb.append("    canPublish: ").append(toIndentedString(canPublish)).append("\n");
     sb.append("    canPublishPublic: ").append(toIndentedString(canPublishPublic)).append("\n");
     sb.append("    canRead: ").append(toIndentedString(canRead)).append("\n");
+    sb.append("    canReadCoupons: ").append(toIndentedString(canReadCoupons)).append("\n");
     sb.append("    canReadItems: ").append(toIndentedString(canReadItems)).append("\n");
     sb.append("    canWrite: ").append(toIndentedString(canWrite)).append("\n");
     sb.append("    cliAccess: ").append(toIndentedString(cliAccess)).append("\n");
@@ -671,10 +729,12 @@ public class SfvbWhoamiResponse {
     openapiFields.add("acting_as_user");
     openapiFields.add("application_name");
     openapiFields.add("authentication_type");
+    openapiFields.add("can_edit_coupons");
     openapiFields.add("can_edit_items");
     openapiFields.add("can_publish");
     openapiFields.add("can_publish_public");
     openapiFields.add("can_read");
+    openapiFields.add("can_read_coupons");
     openapiFields.add("can_read_items");
     openapiFields.add("can_write");
     openapiFields.add("cli_access");

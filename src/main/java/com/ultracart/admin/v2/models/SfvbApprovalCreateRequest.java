@@ -27,6 +27,8 @@ import com.ultracart.admin.v2.models.SfvbCommsSegmentWriteRequest;
 import com.ultracart.admin.v2.models.SfvbCommsSettingsUpdateRequest;
 import com.ultracart.admin.v2.models.SfvbCommsTestPostcardRequest;
 import com.ultracart.admin.v2.models.SfvbContentTranslationBatchRow;
+import com.ultracart.admin.v2.models.SfvbCouponItemBatchRequest;
+import com.ultracart.admin.v2.models.SfvbCouponWrite;
 import com.ultracart.admin.v2.models.SfvbExperimentStartRequest;
 import com.ultracart.admin.v2.models.SfvbFlowBackfillRequest;
 import com.ultracart.admin.v2.models.SfvbItemAttributeBatchRow;
@@ -151,7 +153,15 @@ public class SfvbApprovalCreateRequest {
     
     CONTENT_TRANSLATION_BATCH("content.translation_batch"),
     
-    ORDER_PII_READ("order.pii_read");
+    ORDER_PII_READ("order.pii_read"),
+    
+    COUPON_CREATE("coupon.create"),
+    
+    COUPON_UPDATE("coupon.update"),
+    
+    COUPON_DELETE("coupon.delete"),
+    
+    COUPON_ITEM_BATCH("coupon.item_batch");
 
     private String value;
 
@@ -214,6 +224,14 @@ public class SfvbApprovalCreateRequest {
   public static final String SERIALIZED_NAME_CONTENT_TRANSLATION_ROWS = "content_translation_rows";
   @SerializedName(SERIALIZED_NAME_CONTENT_TRANSLATION_ROWS)
   private List<SfvbContentTranslationBatchRow> contentTranslationRows = null;
+
+  public static final String SERIALIZED_NAME_COUPON_ITEM_BATCH = "coupon_item_batch";
+  @SerializedName(SERIALIZED_NAME_COUPON_ITEM_BATCH)
+  private SfvbCouponItemBatchRequest couponItemBatch;
+
+  public static final String SERIALIZED_NAME_COUPON_WRITE = "coupon_write";
+  @SerializedName(SERIALIZED_NAME_COUPON_WRITE)
+  private SfvbCouponWrite couponWrite;
 
   public static final String SERIALIZED_NAME_DELEGATE_EMAIL = "delegate_email";
   @SerializedName(SERIALIZED_NAME_DELEGATE_EMAIL)
@@ -437,6 +455,52 @@ public class SfvbApprovalCreateRequest {
 
   public void setContentTranslationRows(List<SfvbContentTranslationBatchRow> contentTranslationRows) {
     this.contentTranslationRows = contentTranslationRows;
+  }
+
+
+  public SfvbApprovalCreateRequest couponItemBatch(SfvbCouponItemBatchRequest couponItemBatch) {
+    
+    this.couponItemBatch = couponItemBatch;
+    return this;
+  }
+
+   /**
+   * Get couponItemBatch
+   * @return couponItemBatch
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public SfvbCouponItemBatchRequest getCouponItemBatch() {
+    return couponItemBatch;
+  }
+
+
+  public void setCouponItemBatch(SfvbCouponItemBatchRequest couponItemBatch) {
+    this.couponItemBatch = couponItemBatch;
+  }
+
+
+  public SfvbApprovalCreateRequest couponWrite(SfvbCouponWrite couponWrite) {
+    
+    this.couponWrite = couponWrite;
+    return this;
+  }
+
+   /**
+   * Get couponWrite
+   * @return couponWrite
+  **/
+  @javax.annotation.Nullable
+  @ApiModelProperty(value = "")
+
+  public SfvbCouponWrite getCouponWrite() {
+    return couponWrite;
+  }
+
+
+  public void setCouponWrite(SfvbCouponWrite couponWrite) {
+    this.couponWrite = couponWrite;
   }
 
 
@@ -925,6 +989,8 @@ public class SfvbApprovalCreateRequest {
         Objects.equals(this.commsSettings, sfvbApprovalCreateRequest.commsSettings) &&
         Objects.equals(this.content, sfvbApprovalCreateRequest.content) &&
         Objects.equals(this.contentTranslationRows, sfvbApprovalCreateRequest.contentTranslationRows) &&
+        Objects.equals(this.couponItemBatch, sfvbApprovalCreateRequest.couponItemBatch) &&
+        Objects.equals(this.couponWrite, sfvbApprovalCreateRequest.couponWrite) &&
         Objects.equals(this.delegateEmail, sfvbApprovalCreateRequest.delegateEmail) &&
         Objects.equals(this.experimentStart, sfvbApprovalCreateRequest.experimentStart) &&
         Objects.equals(this.flowBackfill, sfvbApprovalCreateRequest.flowBackfill) &&
@@ -948,7 +1014,7 @@ public class SfvbApprovalCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(action, affiliateNetwork, commsListImport, commsSettings, content, contentTranslationRows, delegateEmail, experimentStart, flowBackfill, itemAttributeRows, itemDefaultPageRows, itemPreorder, itemPreorderChildren, itemPricing, itemTranslationRows, itemVariations, params, postcardTestMail, reason, redirectRows, segmentUpdate, siteSeo, smartAttribution, trackingProvider, transactionalEmail);
+    return Objects.hash(action, affiliateNetwork, commsListImport, commsSettings, content, contentTranslationRows, couponItemBatch, couponWrite, delegateEmail, experimentStart, flowBackfill, itemAttributeRows, itemDefaultPageRows, itemPreorder, itemPreorderChildren, itemPricing, itemTranslationRows, itemVariations, params, postcardTestMail, reason, redirectRows, segmentUpdate, siteSeo, smartAttribution, trackingProvider, transactionalEmail);
   }
 
   @Override
@@ -961,6 +1027,8 @@ public class SfvbApprovalCreateRequest {
     sb.append("    commsSettings: ").append(toIndentedString(commsSettings)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    contentTranslationRows: ").append(toIndentedString(contentTranslationRows)).append("\n");
+    sb.append("    couponItemBatch: ").append(toIndentedString(couponItemBatch)).append("\n");
+    sb.append("    couponWrite: ").append(toIndentedString(couponWrite)).append("\n");
     sb.append("    delegateEmail: ").append(toIndentedString(delegateEmail)).append("\n");
     sb.append("    experimentStart: ").append(toIndentedString(experimentStart)).append("\n");
     sb.append("    flowBackfill: ").append(toIndentedString(flowBackfill)).append("\n");
@@ -1008,6 +1076,8 @@ public class SfvbApprovalCreateRequest {
     openapiFields.add("comms_settings");
     openapiFields.add("content");
     openapiFields.add("content_translation_rows");
+    openapiFields.add("coupon_item_batch");
+    openapiFields.add("coupon_write");
     openapiFields.add("delegate_email");
     openapiFields.add("experiment_start");
     openapiFields.add("flow_backfill");
@@ -1083,6 +1153,14 @@ public class SfvbApprovalCreateRequest {
         for (int i = 0; i < jsonArraycontentTranslationRows.size(); i++) {
           SfvbContentTranslationBatchRow.validateJsonObject(jsonArraycontentTranslationRows.get(i).getAsJsonObject());
         };
+      }
+      // validate the optional field `coupon_item_batch`
+      if (jsonObj.getAsJsonObject("coupon_item_batch") != null) {
+        SfvbCouponItemBatchRequest.validateJsonObject(jsonObj.getAsJsonObject("coupon_item_batch"));
+      }
+      // validate the optional field `coupon_write`
+      if (jsonObj.getAsJsonObject("coupon_write") != null) {
+        SfvbCouponWrite.validateJsonObject(jsonObj.getAsJsonObject("coupon_write"));
       }
       if (jsonObj.get("delegate_email") != null && !jsonObj.get("delegate_email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `delegate_email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("delegate_email").toString()));
